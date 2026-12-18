@@ -35,11 +35,13 @@ Layers for Multi-label Classification of Non-Functional Requirements}
 
 \author{Nguyen Hoang Phuc$^{1,*}$ \and Nguyen Le Quynh Giang$^{1}$ \and
 Le Doan Gia Hung$^{1}$ \and Lai Duc Hung$^{1}$\\[2pt]
-{\small $^{1}$FPT University, Ho Chi Minh City, Vietnam}\\
-{\small $^{*}$Corresponding author}\\
-{\small \todo{confirm author list and order for the journal version}}}
+{\small $^{1}$FPT University, Ho Chi Minh City, 700000, Vietnam}\\
+{\small \texttt{nphuc4748@gmail.com}, \texttt{nguyengiang14012005@gmail.com},}\\
+{\small \texttt{lhung291005@gmail.com}, \texttt{hungld@fpt.edu.vn}}\\
+{\small ORCID (Lai Duc Hung): 0009-0000-6774-8046}\\
+{\small $^{*}$Corresponding author}}
 
-\date{Draft v0.1 -- 13 December 2026}
+\date{Draft v0.3 -- 18 December 2026}
 
 \begin{document}
 \maketitle
@@ -101,9 +103,12 @@ In the conference version of this work~\cite{phuc2026fisat} we proposed an
 intrinsically explainable \emph{quantum-inspired} multi-label classifier.
 Requirements were normalised states, labels were projection directions, label
 scores were squared projection amplitudes, and a label interference matrix
-coupled the labels. That paper was candid about the limits of the approach.
-The model was competitive with TF-IDF baselines but not with Sentence-BERT.
-In addition, its decision rule mostly reduced to cosine ranking. The question
+coupled the labels; the best variant fused a contrastive projection with a
+linear SVM. That paper was candid about the limits of the approach. Under
+5-fold cross-validation on NICE, the hybrid model was the strongest
+non-embedding model but did not beat Sentence-BERT, and its advantage over
+TF-IDF baselines was not significant. Its projection ranking reduced to cosine
+ranking, and in the ablation the interference matrix was neutral or harmful. The question
 a reviewer asks of any such model is the one in our title: \emph{is the
 quantum formalism more than a metaphor?}
 
@@ -172,10 +177,21 @@ correspond to three places where quantum structure could in principle matter.
 \end{enumerate}
 
 \paragraph{Relation to the conference paper.}
-The conference paper~\cite{phuc2026fisat} used TF-IDF and Sentence-BERT
-features, rank-one label directions and a single dataset (NICE). All of
-Directions A--C, the second multi-label dataset, the LLM encoders, the
-Bayesian analysis, the ERASER audit and the LLM survey are new. The conference
+The conference paper~\cite{phuc2026fisat} built its quantum-inspired models on
+TF-IDF features (Sentence-BERT and DistilBERT were baselines only), used
+rank-one label directions, and evaluated on one multi-label dataset (NICE, 5-fold
+cross-validation) plus a single-split PROMISE\_exp sanity check. Its
+explanations were tested with a top-3-term deletion test. New in this article
+are the following:
+\begin{itemize}
+  \item the density-matrix/projector model over LLM embeddings with ISO
+  initialisation;
+  \item a second multi-label dataset;
+  \item few-shot and 10$\times$10 protocols;
+  \item Bayesian correlated and hierarchical analyses;
+  \item an ERASER audit with re-encoding, AOPC and a sub-sense validity test;
+  \item the whole of Directions~B and~C.
+\end{itemize} The conference
 model is reproduced here as a baseline (\texttt{fisat\_hybrid\_tfidf}) and as
 the special case \texttt{dm\_k1\_fisat}. \todo{check the journal's required
 percentage of new material and add the formal statement it asks for.}
@@ -245,7 +261,10 @@ $\lvert\cos(x,c_j)\rvert$. Ranking by $s_j$ therefore equals ranking by
 absolute cosine similarity, and the quantum vocabulary adds no modelling power.
 Second, the Born rule is \emph{sign blind}: a requirement pointing away from
 the \textsc{Security} centroid ($\cos=-1$) gets the same score as one aligned
-with it. With raw sentence embeddings this rarely bites, because all
+with it. The conference paper met this problem in its contrastive variant
+($\mu^+-\mu^-$ directions) and patched it by half-wave rectification,
+$\max(0,\braket{c}{\psi})^2$. The rectified variant was the weakest model in
+that study (Macro-F1 0.41). With raw sentence embeddings this rarely bites, because all
 embeddings lie in a narrow cone~\cite{ethayarajh2019contextual}. But that same
 anisotropy makes all cosines similar and the scores poorly separated. Removing
 the anisotropy by mean-centring~\cite{mu2018allbutthetop} fixes the separation
@@ -306,8 +325,9 @@ sub-characteristics that define it. Examples are \textsc{Security}
 $\to$ confidentiality, integrity, authenticity and
 accountability/non-repudiation, and \textsc{Availability} $\to$ availability, uptime schedule and
 recoverability. The descriptions are our own wording, not quotations of the
-standard. Two NICE labels not covered by the standard (\textsc{Legal},
-\textsc{Other}) received hand-written descriptions. Each description is
+standard. The one NICE label that the standard does not cover
+(\textsc{Legal}) received a hand-written description; as in the conference
+paper, the empty \textsc{Other} label is removed. Each description is
 encoded with the same encoder.
 
 Initialisation proceeds as follows. The $k$ sub-senses of label $j$ are seeded
@@ -850,7 +870,7 @@ choice with a measurable accuracy cost, not a free by-product of the quantum
 formalism. We keep the default model in Tables~\ref{tab:full}--\ref{tab:fewshot}
 for comparability with the main experiments. Freezing the mixture weights is
 the recommended setting whenever sub-sense explanations are to be shown to
-users, since it costs no accuracy (Table~\ref{tab:subsense}).--\ref{tab:fewshot} with it.}
+users, since it costs no accuracy (Table~\ref{tab:subsense}).
 
 % ---------------------------------------------------------------------
 \section{Results: Direction B}
@@ -965,7 +985,6 @@ second raises the odds of ``yes'' by a factor of 2.30 (logit $+0.83$
 up to 19.2 for \texttt{phi4-mini}) and strongly negative for
 \texttt{gemma3:4b}. This confirms the item-level result: a position bias whose
 size and even sign depend on the LLM.
-\todo{higher-dimensional quantum models.}
 \todo{human data: 24--30 students on the same three forms; compare humans with
 LLMs.}
 
@@ -1155,7 +1174,7 @@ against equally simple classical controls.
 \label{sec:threats}
 
 \paragraph{Construct validity.} The ISO descriptions are our paraphrases, and
-two NICE labels lie outside the standard. The ISO corpus's own labelling
+one NICE label (\textsc{Legal}) lies outside the standard. The ISO corpus's own labelling
 procedure determines what ``sub-characteristic'' means in
 Section~\ref{sec:results-a}. \todo{as above.}
 
@@ -1197,14 +1216,22 @@ human annotators on the released protocol, more datasets to make the
 few-shot advantage credible, and regularised sub-senses as the default.
 
 \paragraph{Data and code availability.} Code, configuration, per-fold results
-and the Direction~B materials are available at \todo{repository URL / Zenodo
-DOI}. The third-party datasets are redistributed according to their licences.
+and the Direction~B materials (items, forms and all 50{,}400 LLM responses)
+are available in the project repository,
+\url{https://github.com/Lancelot-sys25/Quantum-Inspired-NFR-Classification}.
+\todo{archive a tagged release on Zenodo and add its DOI.} The NICE and ISO/IEC~25010 datasets are licensed CC~BY~4.0 and are not
+stored in the repository. NICE is downloaded by the provided script; the ISO
+corpus is obtained from Mendeley Data following \texttt{data/README.md}.
 
-\paragraph{Acknowledgements.} \todo{funding, compute, ethics approval for
-the human study.}
+\paragraph{Acknowledgements.} \todo{funding, if any; ethics approval for
+the student study in Direction~B.}
 
-\paragraph{Declaration on generative AI.} \todo{state the use of AI assistants
-in code and manuscript preparation, as required by the journal.}
+\paragraph{Declaration on generative AI.} The authors used an AI assistant to
+support implementation, statistical analysis and drafting of this manuscript.
+The authors verified all results and take full responsibility for the content.
+
+\paragraph{Competing interests.} The authors have no competing interests to
+declare that are relevant to the content of this article.
 
 \bibliography{references}
 
