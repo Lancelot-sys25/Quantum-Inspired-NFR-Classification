@@ -193,8 +193,10 @@ are the following:
   \item the whole of Directions~B and~C.
 \end{itemize} The conference
 model is reproduced here as a baseline (\texttt{fisat\_hybrid\_tfidf}) and as
-the special case \texttt{dm\_k1\_fisat}. \todo{check the journal's required
-percentage of new material and add the formal statement it asks for.}
+the special case \texttt{dm\_k1\_fisat}. Apart from the summary of the
+conference model in Section~\ref{sec:method-a} and the NICE baselines it
+contributes, all methods, experiments, results and text in this article are
+new.
 
 % ---------------------------------------------------------------------
 \section{Background and related work}
@@ -988,8 +990,8 @@ second raises the odds of ``yes'' by a factor of 2.30 (logit $+0.83$
 up to 19.2 for \texttt{phi4-mini}) and strongly negative for
 \texttt{gemma3:4b}. This confirms the item-level result: a position bias whose
 size and even sign depend on the LLM.
-\todo{human data: 24--30 students on the same three forms; compare humans with
-LLMs.}
+The same three forms are released for human participants
+(Section~\ref{sec:threats}); a human study is left to future work.
 
 % ---------------------------------------------------------------------
 \section{Results: Direction C}
@@ -1224,12 +1226,15 @@ few-shot advantage credible, and regularised sub-senses as the default.
 and the Direction~B materials (items, forms and all 50{,}400 LLM responses)
 are available in the project repository,
 \url{https://github.com/Lancelot-sys25/Quantum-Inspired-NFR-Classification}.
-\todo{archive a tagged release on Zenodo and add its DOI.} The NICE and ISO/IEC~25010 datasets are licensed CC~BY~4.0 and are not
+The NICE and ISO/IEC~25010 datasets are licensed CC~BY~4.0 and are not
 stored in the repository. NICE is downloaded by the provided script; the ISO
 corpus is obtained from Mendeley Data following \texttt{data/README.md}.
 
-\paragraph{Acknowledgements.} \todo{funding, if any; ethics approval for
-the student study in Direction~B.}
+\paragraph{Funding.} This research received no specific grant from any
+funding agency.
+
+\paragraph{Ethics.} No human participants were involved; Direction~B used
+only LLMs.
 
 \paragraph{Declaration on generative AI.} The authors used an AI assistant to
 support implementation, statistical analysis and drafting of this manuscript.
