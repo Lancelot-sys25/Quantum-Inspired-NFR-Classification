@@ -1,0 +1,5 @@
+model,method,comprehensiveness,sufficiency,mean_full,mean_k,n
+dm_projector,intrinsic,0.2776,0.3595,0.858,4.0,68
+dm_projector,random,0.1266,0.6096,0.858,4.0,68
+llm,random,0.2039,0.8511,0.96,3.675,40
+llm,self,0.3997,0.573,0.96,3.675,40

@@ -1,0 +1,20 @@
+# Extra dependencies for the journal extension (Directions A, B, C).
+# Versions used for the reported results (Python 3.11, Windows, CUDA 12.4).
+-r requirements.txt
+torch==2.6.0
+transformers==5.27.1
+sentence-transformers==6.3.0
+setfit==1.2.0
+peft==0.22.0
+accelerate==1.16.0
+iterative-stratification==0.1.9
+statsmodels==0.15.0
+scipy==1.17.1
+scikit-learn==1.9.1
+pandas==3.1.2
+numpy==2.4.6
+matplotlib==3.11.2
+openpyxl==3.1.5
+tabulate==0.10.0
+# Direction B also needs Ollama (https://ollama.com) with the six models listed in
+# experiments/direction_b/README.md; Direction C needs a CUDA GPU (6 GB is enough for 0.5B/1.5B + LoRA).

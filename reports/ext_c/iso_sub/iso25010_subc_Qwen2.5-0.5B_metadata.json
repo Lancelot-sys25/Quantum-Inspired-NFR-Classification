@@ -1,0 +1,17 @@
+{
+  "dataset": "iso25010_sub",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "heads": [
+    "born_logit",
+    "linear"
+  ],
+  "folds": 5,
+  "max_folds": 3,
+  "epochs": 4,
+  "batch": 8,
+  "lr": 0.0002,
+  "lora_r": 8,
+  "rank": 4,
+  "seed": 42,
+  "out": "reports\\ext_c\\iso_sub"
+}

@@ -18,3 +18,16 @@ experiments and writes:
 
 The raw and generated processed files remain ignored by Git. Their original
 terms and attribution requirements continue to apply.
+
+## Second multi-label dataset (journal extension)
+
+- `data/raw/ISO25010_hierarchical_processed_requirements.xlsx` and
+  `data/raw/ISO25010_taxonomy_nodes.csv` come from *Requirement Classification:
+  Hierarchical Multi-Label Transformer Pipeline*, Mendeley Data,
+  [doi:10.17632/2k7fkxxwbt.1](https://doi.org/10.17632/2k7fkxxwbt.1), CC BY 4.0
+  (zip SHA-256 `a16a4f351a4e63b71bffe8af0d1a465720ae22e378cebbc190fa2dda4008a83e`;
+  files taken from `data/4_splitting/` and `taxonomy/`).
+- `quantum_re_nfr.datasets.load_iso25010` keeps rows with an NFR (2.x) label,
+  drops the PROMISE source and every text that also occurs in NICE, giving
+  4,144 requirements (7 ISO characteristics, 10.6 % multi-label) or 4,113
+  requirements (27 sub-characteristics with >= 20 rows, 38.4 % multi-label).

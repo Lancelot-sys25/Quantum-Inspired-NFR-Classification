@@ -1,0 +1,44 @@
+{
+  "dataset": "iso25010_char",
+  "n": 4144,
+  "labels": [
+    "performance_efficiency",
+    "compatibility",
+    "usability",
+    "reliability",
+    "security",
+    "maintainability",
+    "portability"
+  ],
+  "encoder": "st:sentence-transformers/all-mpnet-base-v2",
+  "args": {
+    "dataset": "iso25010_char",
+    "encoder": "st:sentence-transformers/all-mpnet-base-v2",
+    "protocol": "full",
+    "folds": 10,
+    "repeats": 3,
+    "shots": [
+      2,
+      5,
+      10
+    ],
+    "seed": 42,
+    "models": [
+      "tfidf_svm",
+      "fisat_hybrid_tfidf",
+      "emb_logreg",
+      "emb_svm",
+      "dm_k1_fisat",
+      "dm_k1_iso",
+      "dm_k3_iso",
+      "dm_k3_iso_projector",
+      "dm_k3_data"
+    ],
+    "setfit": false,
+    "setfit_model": "sentence-transformers/paraphrase-mpnet-base-v2",
+    "setfit_iterations": 20,
+    "rope": 0.01,
+    "out": "reports\\ext_a\\full"
+  },
+  "seconds_total": 1640.2085733413696
+}
