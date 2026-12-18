@@ -1,0 +1,5 @@
+availability|fault_tolerance     shift A asked 2nd +0.64  shift B asked 2nd -0.31 (logit)
+operability|maintainability      shift A asked 2nd +0.92  shift B asked 2nd +0.91 (logit)
+performance|scalability          shift A asked 2nd +0.34  shift B asked 2nd -0.88 (logit)
+security|usability               shift A asked 2nd +0.89  shift B asked 2nd +1.05 (logit)
+usability|look_and_feel          shift A asked 2nd +0.95  shift B asked 2nd -0.48 (logit)

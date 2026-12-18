@@ -1,0 +1,41 @@
+﻿.\.venv\Scripts\python.exe : 
+At line:1 char:513
++ ... ripts;src"; .\.venv\Scripts\python.exe -u scripts\ext_c_train.py --he ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   1%|          | 3/290 [00:00<00:21, 13.64it/s]
+Loading weights:   2%|▏         | 5/290 [00:00<00:19, 14.50it/s]
+Loading weights:   2%|▏         | 7/290 [00:00<00:22, 12.43it/s]
+Loading weights:   3%|▎         | 10/290 [00:00<00:18, 14.86it/s]
+Loading weights:   4%|▍         | 12/290 [00:00<00:18, 14.85it/s]
+Loading weights:   5%|▍         | 14/290 [00:00<00:18, 15.12it/s]
+Loading weights:   6%|▌         | 16/290 [00:01<00:17, 15.71it/s]
+Loading weights:   6%|▌         | 18/290 [00:01<00:16, 16.14it/s]
+Loading weights:   7%|▋         | 20/290 [00:01<00:17, 15.56it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 212.03it/s]
+{'fold': 0, 'head': 'born_logit', 'macro_f1': 0.7625, 'micro_f1': 0.758, 'lrap': 0.8926, 'macro_ap': 0.8637, 'threshold': 0.15, 'ece': 0.0567, 'ece_platt': 0.054, 'erase_target_change': 0.0931, 'erase_other_change': 0.0, 'eraser_comp': 0.1358, 'eraser_suff': 0.2393, 'seconds': 152.7077}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 5/290 [00:00<00:10, 26.02it/s]
+Loading weights:   3%|▎         | 8/290 [00:00<00:15, 17.82it/s]
+Loading weights:   3%|▎         | 10/290 [00:00<00:20, 13.85it/s]
+Loading weights:   4%|▍         | 12/290 [00:00<00:18, 14.67it/s]
+Loading weights:   5%|▌         | 15/290 [00:00<00:15, 17.21it/s]
+Loading weights:   6%|▌         | 17/290 [00:01<00:21, 12.64it/s]
+Loading weights:   7%|▋         | 19/290 [00:01<00:22, 11.99it/s]
+Loading weights:   8%|▊         | 24/290 [00:01<00:13, 19.31it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 193.48it/s]
+{'fold': 1, 'head': 'born_logit', 'macro_f1': 0.7209, 'micro_f1': 0.7753, 'lrap': 0.9138, 'macro_ap': 0.8433, 'threshold': 0.15, 'ece': 0.061, 'ece_platt': 0.048, 'erase_target_change': 0.0931, 'erase_other_change': 0.0, 'eraser_comp': 0.1118, 'eraser_suff': 0.1689, 'seconds': 193.6143}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   1%|▏         | 4/290 [00:00<00:09, 28.87it/s]
+Loading weights:   2%|▏         | 7/290 [00:00<00:09, 29.16it/s]
+Loading weights:   3%|▎         | 10/290 [00:00<00:09, 29.03it/s]
+Loading weights:   4%|▍         | 13/290 [00:00<00:12, 21.64it/s]
+Loading weights:   6%|▌         | 16/290 [00:00<00:19, 14.26it/s]
+Loading weights:   7%|▋         | 19/290 [00:01<00:16, 16.08it/s]
+Loading weights:   7%|▋         | 21/290 [00:01<00:18, 14.55it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 223.92it/s]

@@ -1,0 +1,5 @@
+model,macro_f1_mean,macro_f1_std,micro_f1_mean,micro_f1_std,lrap_mean,lrap_std,macro_ap_mean,macro_ap_std,seconds_mean,seconds_std
+dm_k3_iso,0.6945,0.0626,0.7452,0.0475,0.8897,0.033,0.8124,0.0519,2.8707,0.6962
+dm_k5_iso,0.694,0.0617,0.7459,0.0465,0.89,0.0337,0.812,0.0523,3.0674,0.1536
+dm_k3_data_projector,0.692,0.0652,0.7444,0.0488,0.8889,0.0339,0.8077,0.0535,3.0668,0.1349
+dm_k3_iso_closedform,0.644,0.0538,0.6795,0.0493,0.8441,0.0394,0.7604,0.0498,0.4379,0.0157

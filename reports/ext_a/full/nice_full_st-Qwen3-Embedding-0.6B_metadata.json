@@ -1,0 +1,46 @@
+{
+  "dataset": "nice",
+  "n": 381,
+  "labels": [
+    "availability",
+    "fault_tolerance",
+    "legal",
+    "look_and_feel",
+    "maintainability",
+    "operability",
+    "performance",
+    "portability",
+    "scalability",
+    "security",
+    "usability"
+  ],
+  "encoder": "st:Qwen/Qwen3-Embedding-0.6B",
+  "args": {
+    "dataset": "nice",
+    "encoder": "st:Qwen/Qwen3-Embedding-0.6B",
+    "protocol": "full",
+    "folds": 10,
+    "repeats": 10,
+    "shots": [
+      2,
+      5,
+      10
+    ],
+    "seed": 42,
+    "models": [
+      "emb_logreg",
+      "emb_svm",
+      "dm_k1_fisat",
+      "dm_k1_iso",
+      "dm_k3_iso",
+      "dm_k3_iso_projector",
+      "dm_k3_data"
+    ],
+    "setfit": false,
+    "setfit_model": "sentence-transformers/paraphrase-mpnet-base-v2",
+    "setfit_iterations": 20,
+    "rope": 0.01,
+    "out": "reports\\ext_a\\full"
+  },
+  "seconds_total": 950.1639573574066
+}

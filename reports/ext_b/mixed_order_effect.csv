@@ -1,0 +1,13 @@
+scope,term,logit,sd,lo,hi,odds_ratio
+"all pairs, all models",second,0.832,0.0286,0.776,0.888,2.2979
+availability|fault_tolerance,second,0.217,0.0657,0.0881,0.3458,1.2423
+operability|maintainability,second,2.1476,0.0621,2.0258,2.2694,8.5641
+performance|scalability,second,-0.5233,0.0691,-0.6586,-0.3879,0.5926
+security|usability,second,1.7674,0.0669,1.6362,1.8986,5.8558
+usability|look_and_feel,second,0.6349,0.0683,0.501,0.7688,1.8868
+model gemma3_4b,second,-4.0092,0.1575,-4.3179,-3.7006,0.0181
+model llama3_2_3b,second,1.7609,0.0661,1.6313,1.8904,5.8175
+model mistral_7b,second,0.2762,0.0803,0.1189,0.4335,1.3181
+model phi4_mini,second,2.9572,0.0823,2.796,3.1184,19.2438
+model qwen2_5_3b,second,2.1561,0.1056,1.9491,2.3632,8.6378
+model qwen2_5_7b,second,0.5688,0.0908,0.3909,0.7467,1.7661
