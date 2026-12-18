@@ -5,14 +5,13 @@
 - Trước khi nộp: chuyển sang template EAI Endorsed Transactions. Mọi số liệu lấy từ `reports/ext_*`
   (xem `docs/journal_extension_pilot_report.md`, mục 5).
 
-## TODO còn lại (màu đỏ trong PDF)
+## Việc còn lại
 
-Cần anh/chị:
-1. Thông tin xuất bản bài FISAT (trang, DOI) – tác giả/email/ORCID đã điền theo bài cũ.
-2. Tỷ lệ nội dung mới tạp chí yêu cầu.
-3. Tên tác giả bài báo IST 2026 đi kèm bộ ISO (doi 10.1016/j.infsof.2026.108212). Cách gán nhãn đã điền theo trang Mendeley.
-4. Dữ liệu 24–30 sinh viên cho Hướng B (phiếu trong `experiments/direction_b/`), duyệt đạo đức.
-5. DOI Zenodo (tùy chọn), kinh phí/duyệt đạo đức. Link GitHub, khai báo AI, xung đột lợi ích đã điền.
+Bản thảo không còn chỗ đỏ [TODO]. Các mặc định đã chọn (18/12/2026), sửa lại nếu không đúng:
+- Không có khảo sát sinh viên: Hướng B chỉ dùng LLM, khảo sát người để hướng phát triển.
+- Không có tài trợ; không cần duyệt đạo đức (không có người tham gia).
+- Không dùng Zenodo, chỉ link GitHub.
+- Tuyên bố nội dung mới: mọi phần trừ phần tóm tắt mô hình FISAT là mới (kiểm tra tỷ lệ tạp chí yêu cầu).
 
-
-Kiểm tra lại toàn bộ trang/tập/DOI trong `references.bib`.
+Cần bổ sung khi có: trang/DOI bài FISAT; tên tác giả bài IST 2026 đi kèm bộ ISO.
+Kiểm tra lại toàn bộ trang/tập/DOI trong `references.bib`, rồi chuyển sang template EAI.
