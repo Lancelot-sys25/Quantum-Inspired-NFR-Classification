@@ -484,8 +484,11 @@ scaling are fitted on a held-out 15\% of each training fold.
   \emph{sub-characteristic} (4{,}113 requirements, 27 leaves with at least 20
   examples, 38.4\% multi-label) and \emph{characteristic} (4{,}144
   requirements, 7 labels, 10.6\% multi-label).
-  \todo{verify and describe how the corpus labels were produced (annotators,
-  agreement) from its documentation.}
+  According to its documentation, the 14{,}739 statements were collected from
+  public and industrial sources (MSHD-IAU, FR\_NFR\_Mendeley, PROMISE\_exp,
+  CCHIT) and manually annotated with a three-level taxonomy derived from
+  ISO/IEC/IEEE~29148 and ISO/IEC~25010~\cite{iso25010_paper}. The number of
+  annotators and their agreement are not reported.
   \item \textbf{PROMISE\_exp}~\cite{mitrevski_promise_exp}: 525 NFRs, 11 labels,
   single-label. We include it as a negative control: label geometry should
   matter least when labels do not overlap.
@@ -1176,7 +1179,9 @@ against equally simple classical controls.
 \paragraph{Construct validity.} The ISO descriptions are our paraphrases, and
 one NICE label (\textsc{Legal}) lies outside the standard. The ISO corpus's own labelling
 procedure determines what ``sub-characteristic'' means in
-Section~\ref{sec:results-a}. \todo{as above.}
+Section~\ref{sec:results-a}. That procedure is described only as manual
+annotation; the number of annotators and their agreement are not published, so
+label noise in this corpus cannot be quantified.
 
 \paragraph{Internal validity.} Thresholds are tuned on inner splits and never on
 test folds. Every model shares folds, seeds and decision rule. Few-shot uses a

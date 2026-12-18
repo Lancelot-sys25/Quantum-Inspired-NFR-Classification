@@ -10,7 +10,7 @@
 Cần anh/chị:
 1. Thông tin xuất bản bài FISAT (trang, DOI) – tác giả/email/ORCID đã điền theo bài cũ.
 2. Tỷ lệ nội dung mới tạp chí yêu cầu.
-3. Cách bộ ISO 25010 (Mendeley) được gán nhãn; tác giả/năm bộ dữ liệu.
+3. Tên tác giả bài báo IST 2026 đi kèm bộ ISO (doi 10.1016/j.infsof.2026.108212). Cách gán nhãn đã điền theo trang Mendeley.
 4. Dữ liệu 24–30 sinh viên cho Hướng B (phiếu trong `experiments/direction_b/`), duyệt đạo đức.
 5. DOI Zenodo (tùy chọn), kinh phí/duyệt đạo đức. Link GitHub, khai báo AI, xung đột lợi ích đã điền.
 
