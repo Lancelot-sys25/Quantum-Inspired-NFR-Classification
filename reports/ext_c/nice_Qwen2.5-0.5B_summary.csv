@@ -1,0 +1,3 @@
+head,macro_f1_mean,macro_f1_std,micro_f1_mean,micro_f1_std,lrap_mean,lrap_std,macro_ap_mean,macro_ap_std,threshold_mean,threshold_std,ece_mean,ece_std,ece_platt_mean,ece_platt_std,erase_target_change_mean,erase_target_change_std,erase_other_change_mean,erase_other_change_std,eraser_comp_mean,eraser_comp_std,eraser_suff_mean,eraser_suff_std,seconds_mean,seconds_std
+born,0.715,0.0694,0.7532,0.0493,0.878,0.0183,0.8066,0.0172,0.41,0.1025,0.1368,0.0048,0.0534,0.0071,0.1148,0.0012,0.0,0.0,0.1363,0.0063,0.1791,0.0205,167.8676,38.2339
+linear,0.6747,0.0661,0.7275,0.0419,0.8585,0.0261,0.7653,0.0352,0.22,0.1037,0.0605,0.0067,0.0612,0.0064,0.4747,0.0044,0.0042,0.0009,0.1688,0.0247,0.1603,0.056,154.6845,25.9492

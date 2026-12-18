@@ -1,0 +1,825 @@
+model,method,k,full,comprehensiveness,sufficiency,sample,label,n_words,budget,listed
+llm,self,2,1.6626966540196212e-06,8.590975845117567e-07,1.6490245239703386e-06,2,look_and_feel,30,6,event activity
+llm,random,2,1.6626966540196212e-06,4.798152889881059e-07,1.1844493188204768e-06,2,look_and_feel,30,6,event activity
+llm,random,2,1.6626966540196212e-06,1.1090098926266172e-06,1.6029324071971444e-06,2,look_and_feel,30,6,event activity
+llm,random,2,1.6626966540196212e-06,1.6199338860912037e-06,-6.866317723489009e-08,2,look_and_feel,30,6,event activity
+dm_projector,intrinsic,6,0.6270575528098786,0.3818642477759379,0.05792983461033441,2,look_and_feel,30,6,event activity
+dm_projector,random,6,0.6270575528098786,0.0011162520153891187,0.5040547456636767,2,look_and_feel,30,6,event activity
+dm_projector,random,6,0.6270575528098786,0.06199106609778626,0.3899450754172923,2,look_and_feel,30,6,event activity
+dm_projector,random,6,0.6270575528098786,0.003997988842972422,0.4862015392743805,2,look_and_feel,30,6,event activity
+llm,self,5,0.01213024786839547,0.012129028815659559,-0.28405620421957467,2,usability,30,6,readable viewers reading event activity viewing
+llm,random,5,0.01213024786839547,0.012045139961691317,0.012130239830964767,2,usability,30,6,readable viewers reading event activity viewing
+llm,random,5,0.01213024786839547,0.012118379001255796,0.012130015718536953,2,usability,30,6,readable viewers reading event activity viewing
+llm,random,5,0.01213024786839547,-0.01726480377919666,0.01212702839482813,2,usability,30,6,readable viewers reading event activity viewing
+dm_projector,intrinsic,6,0.07170429490032525,0.033215351505525625,-0.22627921374468296,2,usability,30,6,readable viewers reading event activity viewing
+dm_projector,random,6,0.07170429490032525,-0.017530852402520267,0.0456913071981641,2,usability,30,6,readable viewers reading event activity viewing
+dm_projector,random,6,0.07170429490032525,0.03230971374591164,-0.041505985604546894,2,usability,30,6,readable viewers reading event activity viewing
+dm_projector,random,6,0.07170429490032525,0.022123647353857842,-0.09104529105809926,2,usability,30,6,readable viewers reading event activity viewing
+llm,self,7,0.9999918616154223,0.0024038639414681873,-3.5670478699678654e-06,3,availability,36,7,available during normal business hours 99 of the time
+llm,random,7,0.9999918616154223,1.9602049230016405e-05,0.9376233586488407,3,availability,36,7,available during normal business hours 99 of the time
+llm,random,7,0.9999918616154223,2.27861468365953e-05,0.9999916578366546,3,availability,36,7,available during normal business hours 99 of the time
+llm,random,7,0.9999918616154223,0.05029587998535112,0.9999917656506436,3,availability,36,7,available during normal business hours 99 of the time
+dm_projector,intrinsic,7,0.9927578448109672,0.21084022956170834,0.051170083902531416,3,availability,36,7,available during normal business hours 99 of the time
+dm_projector,random,7,0.9927578448109672,0.009502042625828211,0.8520243273122758,3,availability,36,7,available during normal business hours 99 of the time
+dm_projector,random,7,0.9927578448109672,-0.005151131534284703,0.9473744279349086,3,availability,36,7,available during normal business hours 99 of the time
+dm_projector,random,7,0.9927578448109672,0.1688197132270286,0.6675484503326627,3,availability,36,7,available during normal business hours 99 of the time
+llm,self,3,1.959250355567536e-07,1.7791891140727386e-07,1.7769160839686512e-07,4,look_and_feel,35,7,events activities understandable
+llm,random,3,1.959250355567536e-07,1.396429890987294e-07,9.320346819846831e-08,4,look_and_feel,35,7,events activities understandable
+llm,random,3,1.959250355567536e-07,1.5382082627736884e-07,-2.45308896562817e-08,4,look_and_feel,35,7,events activities understandable
+llm,random,3,1.959250355567536e-07,-1.1326101748402243e-07,1.6575209985017086e-07,4,look_and_feel,35,7,events activities understandable
+dm_projector,intrinsic,7,0.7538601054596893,0.3911551515834798,0.16758191887161622,4,look_and_feel,35,7,events activities understandable
+dm_projector,random,7,0.7538601054596893,0.26322283176215777,0.446683614352921,4,look_and_feel,35,7,events activities understandable
+dm_projector,random,7,0.7538601054596893,0.07468281765737783,0.3378774266886321,4,look_and_feel,35,7,events activities understandable
+dm_projector,random,7,0.7538601054596893,0.1258258595001961,0.5776230134937335,4,look_and_feel,35,7,events activities understandable
+llm,self,6,0.25308503697611695,0.2530843606314092,-0.11221244233985384,4,usability,35,7,if projected data must be understandable usability
+llm,random,6,0.25308503697611695,0.2530735455903619,0.2530805381588947,4,usability,35,7,if projected data must be understandable usability
+llm,random,6,0.25308503697611695,0.2530685150035858,-0.12860527247149567,4,usability,35,7,if projected data must be understandable usability
+llm,random,6,0.25308503697611695,-0.5346293520409844,0.253085021618488,4,usability,35,7,if projected data must be understandable usability
+dm_projector,intrinsic,7,0.18051163648651083,0.13715413396460807,-0.6673685861406514,4,usability,35,7,if projected data must be understandable usability
+dm_projector,random,7,0.18051163648651083,0.06965706897189224,0.04184998658880665,4,usability,35,7,if projected data must be understandable usability
+dm_projector,random,7,0.18051163648651083,0.09205998842833049,-0.03576104552599518,4,usability,35,7,if projected data must be understandable usability
+dm_projector,random,7,0.18051163648651083,-0.06173389633194326,0.05898907928636199,4,usability,35,7,if projected data must be understandable usability
+llm,self,2,2.5302975488744668e-08,-9.050927603291666e-09,-3.2447450037679636e-06,9,look_and_feel,15,3,nothing from the given requirement directly shows concern for look and feel
+llm,random,2,2.5302975488744668e-08,-4.0496531837765085e-08,-2.0097141927565306e-08,9,look_and_feel,15,3,nothing from the given requirement directly shows concern for look and feel
+llm,random,2,2.5302975488744668e-08,-2.690930493903697e-08,-1.6265827805247073e-07,9,look_and_feel,15,3,nothing from the given requirement directly shows concern for look and feel
+llm,random,2,2.5302975488744668e-08,-9.932104010809552e-08,-2.465232788392228e-09,9,look_and_feel,15,3,nothing from the given requirement directly shows concern for look and feel
+dm_projector,intrinsic,3,0.9471335605286328,0.08313328310631052,0.4562580111534413,9,look_and_feel,15,3,nothing from the given requirement directly shows concern for look and feel
+dm_projector,random,3,0.9471335605286328,0.07031506296915913,0.5575114200369955,9,look_and_feel,15,3,nothing from the given requirement directly shows concern for look and feel
+dm_projector,random,3,0.9471335605286328,0.0019513907917797502,0.6011284124051229,9,look_and_feel,15,3,nothing from the given requirement directly shows concern for look and feel
+dm_projector,random,3,0.9471335605286328,0.008369698329942277,0.6577747221144605,9,look_and_feel,15,3,nothing from the given requirement directly shows concern for look and feel
+llm,self,1,7.737723150719756e-07,7.167270375782012e-07,7.04331293079454e-07,16,look_and_feel,10,2,standard
+llm,random,1,7.737723150719756e-07,-4.438495885694914e-06,6.954321561644418e-07,16,look_and_feel,10,2,standard
+llm,random,1,7.737723150719756e-07,7.904977203503437e-08,6.664124143143922e-07,16,look_and_feel,10,2,standard
+llm,random,1,7.737723150719756e-07,7.007935851101259e-07,7.159749575985009e-07,16,look_and_feel,10,2,standard
+dm_projector,intrinsic,2,0.8613183702740304,0.4598716700758137,0.5735617820584504,16,look_and_feel,10,2,standard
+dm_projector,random,2,0.8613183702740304,0.3167128785901616,0.6099522914264166,16,look_and_feel,10,2,standard
+dm_projector,random,2,0.8613183702740304,0.515507932726133,0.5529467364364671,16,look_and_feel,10,2,standard
+dm_projector,random,2,0.8613183702740304,0.41726156277310533,0.4966063215356442,16,look_and_feel,10,2,standard
+llm,self,2,0.9997379136948584,0.9997325192060258,0.9997376549845216,23,performance,10,2,acceptable time
+llm,random,2,0.9997379136948584,-2.655334616674665e-05,0.9997376134917053,23,performance,10,2,acceptable time
+llm,random,2,0.9997379136948584,0.004077617741508277,0.9997379101860555,23,performance,10,2,acceptable time
+llm,random,2,0.9997379136948584,0.8683950257195527,0.9997379012818073,23,performance,10,2,acceptable time
+dm_projector,intrinsic,2,0.2689921962461536,0.22968953742570178,-0.205733621519206,23,performance,10,2,acceptable time
+dm_projector,random,2,0.2689921962461536,0.06323444528733421,0.22621803150862185,23,performance,10,2,acceptable time
+dm_projector,random,2,0.2689921962461536,0.09679287446952556,0.21805515614518545,23,performance,10,2,acceptable time
+dm_projector,random,2,0.2689921962461536,0.1503105171547488,0.2302676495671353,23,performance,10,2,acceptable time
+llm,self,2,0.011011550712193473,0.01101147103812168,0.011010539873801978,25,performance,11,2,acceptable time
+llm,random,2,0.011011550712193473,0.011010151606305505,0.011011548071438806,25,performance,11,2,acceptable time
+llm,random,2,0.011011550712193473,0.011011357750361921,0.011011295537234376,25,performance,11,2,acceptable time
+llm,random,2,0.011011550712193473,0.011011531208290695,0.011011452928749384,25,performance,11,2,acceptable time
+dm_projector,intrinsic,2,0.17575613754058186,0.1506475484150132,-0.47814662713408607,25,performance,11,2,acceptable time
+dm_projector,random,2,0.17575613754058186,-0.023472531661985818,0.12250485291212243,25,performance,11,2,acceptable time
+dm_projector,random,2,0.17575613754058186,0.026959299655836905,0.13452096638811162,25,performance,11,2,acceptable time
+dm_projector,random,2,0.17575613754058186,0.11317417487201269,-0.07142124779884484,25,performance,11,2,acceptable time
+llm,self,2,1.93802516803983e-06,1.9357783475054683e-06,1.6932783497630453e-06,28,performance,10,2,every hour
+llm,random,2,1.93802516803983e-06,1.8769066353981343e-06,9.016470260177348e-07,28,performance,10,2,every hour
+llm,random,2,1.93802516803983e-06,1.8769066353981343e-06,9.016470260177348e-07,28,performance,10,2,every hour
+llm,random,2,1.93802516803983e-06,1.8954551066524296e-06,1.6043460165189645e-06,28,performance,10,2,every hour
+dm_projector,intrinsic,2,0.3189489363517302,0.26139442154408477,0.06536165526390547,28,performance,10,2,every hour
+dm_projector,random,2,0.3189489363517302,0.1738701038423657,0.2822607755902608,28,performance,10,2,every hour
+dm_projector,random,2,0.3189489363517302,0.1738701038423657,0.2822607755902608,28,performance,10,2,every hour
+dm_projector,random,2,0.3189489363517302,0.10520479993946966,0.29011078539863433,28,performance,10,2,every hour
+llm,self,3,0.9999998420073117,0.01569133698661529,0.8071406210396864,29,availability,15,3,24 hours 365 days
+llm,random,3,0.9999998420073117,0.024777343748201952,0.9991246065356882,29,availability,15,3,24 hours 365 days
+llm,random,3,0.9999998420073117,2.5395958591634127e-07,0.9999996980103092,29,availability,15,3,24 hours 365 days
+llm,random,3,0.9999998420073117,0.00023929133653088908,0.9999997591382105,29,availability,15,3,24 hours 365 days
+dm_projector,intrinsic,3,0.8483321549220444,0.6942764163000357,0.14797276082266408,29,availability,15,3,24 hours 365 days
+dm_projector,random,3,0.8483321549220444,0.5290614598268211,0.06162615846446162,29,availability,15,3,24 hours 365 days
+dm_projector,random,3,0.8483321549220444,-0.024852670265860688,0.5870149207768647,29,availability,15,3,24 hours 365 days
+dm_projector,random,3,0.8483321549220444,-0.13585687696584825,0.7819684750609992,29,availability,15,3,24 hours 365 days
+llm,self,3,0.0014456268643321213,0.001445349900952967,-0.5642299351730333,32,fault_tolerance,13,3,100 restored system
+llm,random,3,0.0014456268643321213,0.001445617209071177,0.0014304457019827179,32,fault_tolerance,13,3,100 restored system
+llm,random,3,0.0014456268643321213,0.001120423616075816,0.0014456152675393684,32,fault_tolerance,13,3,100 restored system
+llm,random,3,0.0014456268643321213,-0.0035509410596603424,0.0014456018722650977,32,fault_tolerance,13,3,100 restored system
+dm_projector,intrinsic,3,0.19976832689423596,0.16178652409868033,-0.004652145293356669,32,fault_tolerance,13,3,100 restored system
+dm_projector,random,3,0.19976832689423596,0.18096059868276837,-0.15026661588970752,32,fault_tolerance,13,3,100 restored system
+dm_projector,random,3,0.19976832689423596,0.0005409818582765014,0.19654868233344838,32,fault_tolerance,13,3,100 restored system
+dm_projector,random,3,0.19976832689423596,0.04239822971046589,0.19639428615481233,32,fault_tolerance,13,3,100 restored system
+llm,self,2,0.9991564226825751,0.9600668839465837,0.9985092728626351,38,security,10,2,realtors access
+llm,random,2,0.9991564226825751,0.007252622142980725,0.9991561189036418,38,security,10,2,realtors access
+llm,random,2,0.9991564226825751,-0.0006745419798692698,0.999155729212426,38,security,10,2,realtors access
+llm,random,2,0.9991564226825751,0.007660131732781128,0.9991563819073097,38,security,10,2,realtors access
+dm_projector,intrinsic,2,0.9810006242106127,0.06315493048424015,0.9745215158269622,38,security,10,2,realtors access
+dm_projector,random,2,0.9810006242106127,-0.016570532668728877,0.9167133716710115,38,security,10,2,realtors access
+dm_projector,random,2,0.9810006242106127,0.02188405126746895,0.9713168839960991,38,security,10,2,realtors access
+dm_projector,random,2,0.9810006242106127,0.024308367522455465,0.9561834709004482,38,security,10,2,realtors access
+llm,self,2,2.609857422617164e-05,-0.001462097739952893,-0.0005241652531600183,42,usability,16,3,users training users
+llm,random,2,2.609857422617164e-05,-4.371966114338874e-05,2.5952458773635134e-05,42,usability,16,3,users training users
+llm,random,2,2.609857422617164e-05,4.067398027455938e-06,2.395504458512969e-05,42,usability,16,3,users training users
+llm,random,2,2.609857422617164e-05,-0.00035252347890389894,2.0051222512380166e-05,42,usability,16,3,users training users
+dm_projector,intrinsic,3,0.7686391241943867,0.3486807905372235,0.47179901178893646,42,usability,16,3,users training users
+dm_projector,random,3,0.7686391241943867,0.17844341066009872,0.6214271474152235,42,usability,16,3,users training users
+dm_projector,random,3,0.7686391241943867,0.4610398291957656,0.4359820044859092,42,usability,16,3,users training users
+dm_projector,random,3,0.7686391241943867,0.2979317240612453,0.5007428896571025,42,usability,16,3,users training users
+llm,self,4,0.9603254227518991,0.17960936247783155,0.960157266436892,43,usability,18,4,the system shall help the user
+llm,random,4,0.9603254227518991,0.9117318054682108,0.9603253762076391,43,usability,18,4,the system shall help the user
+llm,random,4,0.9603254227518991,-0.021628840686332307,0.9603252105845499,43,usability,18,4,the system shall help the user
+llm,random,4,0.9603254227518991,0.9591586940362954,0.96029155566823,43,usability,18,4,the system shall help the user
+dm_projector,intrinsic,4,0.8862115226794001,0.18997203353731007,0.23625652949753795,43,usability,18,4,the system shall help the user
+dm_projector,random,4,0.8862115226794001,-0.0011058276399502631,0.660303057296514,43,usability,18,4,the system shall help the user
+dm_projector,random,4,0.8862115226794001,0.05004622139514092,0.5667776456803384,43,usability,18,4,the system shall help the user
+dm_projector,random,4,0.8862115226794001,0.37265336395632276,0.3506917281422406,43,usability,18,4,the system shall help the user
+llm,self,2,2.79139888829422e-07,2.1061487655309948e-07,1.7100665790931712e-07,47,look_and_feel,15,3,symbols words
+llm,random,2,2.79139888829422e-07,-2.4753278743157867e-05,1.6856221338276514e-07,47,look_and_feel,15,3,symbols words
+llm,random,2,2.79139888829422e-07,-9.826608957127703e-06,2.3836120143815173e-07,47,look_and_feel,15,3,symbols words
+llm,random,2,2.79139888829422e-07,-2.4753278743157867e-05,1.6856221338276514e-07,47,look_and_feel,15,3,symbols words
+dm_projector,intrinsic,3,0.9193677895185947,0.14016635292884994,0.6204946817989554,47,look_and_feel,15,3,symbols words
+dm_projector,random,3,0.9193677895185947,0.6005961716902974,0.4628225933554323,47,look_and_feel,15,3,symbols words
+dm_projector,random,3,0.9193677895185947,0.01556237022135143,0.5506026277592638,47,look_and_feel,15,3,symbols words
+dm_projector,random,3,0.9193677895185947,0.07162133430636164,0.8501520478485172,47,look_and_feel,15,3,symbols words
+llm,self,2,0.9874546903993451,0.9162186541270602,0.8707496769618275,47,usability,15,3,naturally understandable
+llm,random,2,0.9874546903993451,0.17150101809662377,0.7253682453928851,47,usability,15,3,naturally understandable
+llm,random,2,0.9874546903993451,0.002688195591998732,0.9874505038297451,47,usability,15,3,naturally understandable
+llm,random,2,0.9874546903993451,0.17908355638910156,0.09131048438327849,47,usability,15,3,naturally understandable
+dm_projector,intrinsic,3,0.9429575804672194,0.19580031114033836,0.09292692682693549,47,usability,15,3,naturally understandable
+dm_projector,random,3,0.9429575804672194,0.09874605515758961,0.46172874147298465,47,usability,15,3,naturally understandable
+dm_projector,random,3,0.9429575804672194,0.004678095072419897,0.8770650780220797,47,usability,15,3,naturally understandable
+dm_projector,random,3,0.9429575804672194,0.16936526023107645,0.7209037007941933,47,usability,15,3,naturally understandable
+llm,self,6,0.999870521523144,-8.348394673052262e-05,0.03414451608028135,50,performance,29,6,response time take no longer than
+llm,random,6,0.999870521523144,0.17462050610337054,0.9998687048714324,50,performance,29,6,response time take no longer than
+llm,random,6,0.999870521523144,0.43962632113810873,0.9998705056227903,50,performance,29,6,response time take no longer than
+llm,random,6,0.999870521523144,-8.075617709346616e-05,0.9998688228606292,50,performance,29,6,response time take no longer than
+dm_projector,intrinsic,6,0.9990489161037805,0.015620439799426733,0.12443056105884609,50,performance,29,6,response time take no longer than
+dm_projector,random,6,0.9990489161037805,0.002266575061312781,0.23750816259184682,50,performance,29,6,response time take no longer than
+dm_projector,random,6,0.9990489161037805,0.0018780920054604078,0.9084316724045408,50,performance,29,6,response time take no longer than
+dm_projector,random,6,0.9990489161037805,0.006055788956022767,0.7947509029087321,50,performance,29,6,response time take no longer than
+llm,self,3,0.9999995269189874,6.290314599199931e-07,0.9999990584483708,72,security,16,3,the system shall
+llm,random,3,0.9999995269189874,3.515395078057537e-05,0.3757677195391097,72,security,16,3,the system shall
+llm,random,3,0.9999995269189874,1.1280793843493342e-06,0.9999995062086072,72,security,16,3,the system shall
+llm,random,3,0.9999995269189874,1.1520265804976226e-05,9.942561657172444e-05,72,security,16,3,the system shall
+dm_projector,intrinsic,3,0.921319078197682,0.6175891141143509,0.3091653373358265,72,security,16,3,the system shall
+dm_projector,random,3,0.921319078197682,0.5074218773120803,0.6986852814274603,72,security,16,3,the system shall
+dm_projector,random,3,0.921319078197682,0.13139279260209613,0.8709801170244812,72,security,16,3,the system shall
+dm_projector,random,3,0.921319078197682,0.7874493715021373,0.7908612835583236,72,security,16,3,the system shall
+llm,self,4,4.249167727994698e-09,-1.1585919034574897e-09,-1.2113064192270088e-07,77,scalability,19,4,there are no words in the given requirement that indicate concerns about scalability the requirement is focused on usage frequency and training completion not on system capacity or performance under load
+llm,random,4,4.249167727994698e-09,-8.48877782333596e-09,-2.0348112653862128e-08,77,scalability,19,4,there are no words in the given requirement that indicate concerns about scalability the requirement is focused on usage frequency and training completion not on system capacity or performance under load
+llm,random,4,4.249167727994698e-09,-8.110212654461437e-10,-4.922820671628678e-08,77,scalability,19,4,there are no words in the given requirement that indicate concerns about scalability the requirement is focused on usage frequency and training completion not on system capacity or performance under load
+llm,random,4,4.249167727994698e-09,-1.9555498647550864e-10,-6.134758957520162e-08,77,scalability,19,4,there are no words in the given requirement that indicate concerns about scalability the requirement is focused on usage frequency and training completion not on system capacity or performance under load
+dm_projector,intrinsic,4,0.5792168121179889,0.5412744771269772,0.40499382570027437,77,scalability,19,4,there are no words in the given requirement that indicate concerns about scalability the requirement is focused on usage frequency and training completion not on system capacity or performance under load
+dm_projector,random,4,0.5792168121179889,0.4995483728568055,0.5494112257156196,77,scalability,19,4,there are no words in the given requirement that indicate concerns about scalability the requirement is focused on usage frequency and training completion not on system capacity or performance under load
+dm_projector,random,4,0.5792168121179889,0.2715143153676336,0.5671381042025577,77,scalability,19,4,there are no words in the given requirement that indicate concerns about scalability the requirement is focused on usage frequency and training completion not on system capacity or performance under load
+dm_projector,random,4,0.5792168121179889,0.27451086401249053,0.5715976001737963,77,scalability,19,4,there are no words in the given requirement that indicate concerns about scalability the requirement is focused on usage frequency and training completion not on system capacity or performance under load
+llm,self,4,5.8242668495846226e-08,-8.766370718050991e-09,-8.153831055308727e-10,77,usability,19,4,100 disputes application regularly
+llm,random,4,5.8242668495846226e-08,1.530319639895139e-08,4.330281911742385e-08,77,usability,19,4,100 disputes application regularly
+llm,random,4,5.8242668495846226e-08,2.314538580847743e-08,3.454271406492031e-08,77,usability,19,4,100 disputes application regularly
+llm,random,4,5.8242668495846226e-08,2.9775099526675186e-08,-1.1171988014007837e-06,77,usability,19,4,100 disputes application regularly
+dm_projector,intrinsic,4,0.7060859229540976,0.4951776663118962,0.11752442164820531,77,usability,19,4,100 disputes application regularly
+dm_projector,random,4,0.7060859229540976,0.40589002901894744,0.15551390584134095,77,usability,19,4,100 disputes application regularly
+dm_projector,random,4,0.7060859229540976,-0.11162661445280975,0.629680382910015,77,usability,19,4,100 disputes application regularly
+dm_projector,random,4,0.7060859229540976,-0.1141632071844535,0.5488391868220087,77,usability,19,4,100 disputes application regularly
+llm,self,6,0.9999985469447156,0.001575888465098374,0.14619719049845836,82,availability,28,6,24x7x365 monday saturday 300am 400am 100am 500am
+llm,random,6,0.9999985469447156,3.382150822739405e-06,0.999997705977622,82,availability,28,6,24x7x365 monday saturday 300am 400am 100am 500am
+llm,random,6,0.9999985469447156,0.3308783973096667,6.607306309858174e-07,82,availability,28,6,24x7x365 monday saturday 300am 400am 100am 500am
+llm,random,6,0.9999985469447156,9.195201990275237e-06,0.9999983360096645,82,availability,28,6,24x7x365 monday saturday 300am 400am 100am 500am
+dm_projector,intrinsic,6,0.9780833513045682,0.4113931231424732,0.06635679579979792,82,availability,28,6,24x7x365 monday saturday 300am 400am 100am 500am
+dm_projector,random,6,0.9780833513045682,0.002705436345873502,0.6345625783462767,82,availability,28,6,24x7x365 monday saturday 300am 400am 100am 500am
+dm_projector,random,6,0.9780833513045682,0.09809295332502777,0.01039346882875869,82,availability,28,6,24x7x365 monday saturday 300am 400am 100am 500am
+dm_projector,random,6,0.9780833513045682,0.014285866021201854,0.40810843624377957,82,availability,28,6,24x7x365 monday saturday 300am 400am 100am 500am
+llm,self,6,0.02344412318776926,0.019415095308704305,0.023442055869379863,82,operability,28,6,monday saturday sunday 300am 400am 100am 500am
+llm,random,6,0.02344412318776926,0.023371734924158366,0.023432298372474146,82,operability,28,6,monday saturday sunday 300am 400am 100am 500am
+llm,random,6,0.02344412318776926,0.023028920064953756,0.02344371812162292,82,operability,28,6,monday saturday sunday 300am 400am 100am 500am
+llm,random,6,0.02344412318776926,0.02162743470171607,0.02344249110724205,82,operability,28,6,monday saturday sunday 300am 400am 100am 500am
+dm_projector,intrinsic,6,0.03771594820374288,0.005360684735059691,-0.3111464484658344,82,operability,28,6,monday saturday sunday 300am 400am 100am 500am
+dm_projector,random,6,0.03771594820374288,-0.010044621860421085,-0.0032329172232434394,82,operability,28,6,monday saturday sunday 300am 400am 100am 500am
+dm_projector,random,6,0.03771594820374288,-0.01597808248516102,-0.005904276870999932,82,operability,28,6,monday saturday sunday 300am 400am 100am 500am
+dm_projector,random,6,0.03771594820374288,-0.0023187758995164773,-0.03202445408560599,82,operability,28,6,monday saturday sunday 300am 400am 100am 500am
+llm,self,6,8.484654337609687e-07,6.49736480658724e-07,-2.4733897236317783e-05,84,operability,34,7,the disputes application shall interface with
+llm,random,6,8.484654337609687e-07,-2.779452245235888e-06,-3.387783540206951e-07,84,operability,34,7,the disputes application shall interface with
+llm,random,6,8.484654337609687e-07,-3.1179156441476415e-06,7.867715974697361e-07,84,operability,34,7,the disputes application shall interface with
+llm,random,6,8.484654337609687e-07,-8.601011738794218e-07,6.703660561242256e-07,84,operability,34,7,the disputes application shall interface with
+dm_projector,intrinsic,7,0.7105627852006137,0.35186172263154275,0.2961759149927301,84,operability,34,7,the disputes application shall interface with
+dm_projector,random,7,0.7105627852006137,0.028964199492907627,0.5084943601913654,84,operability,34,7,the disputes application shall interface with
+dm_projector,random,7,0.7105627852006137,0.23393602059302787,0.5087769081891967,84,operability,34,7,the disputes application shall interface with
+dm_projector,random,7,0.7105627852006137,0.11084663225350888,0.43221300133363655,84,operability,34,7,the disputes application shall interface with
+llm,self,6,0.0007105178510011322,-0.0007293714416496561,0.0005179796388031903,86,operability,41,8,interface letters request print letter utility
+llm,random,6,0.0007105178510011322,-0.0011567988939916924,0.0006901066761188186,86,operability,41,8,interface letters request print letter utility
+llm,random,6,0.0007105178510011322,-0.00017905109798575726,0.0007095955355169923,86,operability,41,8,interface letters request print letter utility
+llm,random,6,0.0007105178510011322,-0.003051148044695411,0.0006594975750549516,86,operability,41,8,interface letters request print letter utility
+dm_projector,intrinsic,8,0.47005877738246393,0.3005070090645576,-0.05280619148480903,86,operability,41,8,interface letters request print letter utility
+dm_projector,random,8,0.47005877738246393,0.07461842685745917,0.3019792944037665,86,operability,41,8,interface letters request print letter utility
+dm_projector,random,8,0.47005877738246393,0.026221772323486325,0.3138443408573344,86,operability,41,8,interface letters request print letter utility
+dm_projector,random,8,0.47005877738246393,-0.14164837184064716,0.37375844080919113,86,operability,41,8,interface letters request print letter utility
+llm,self,3,0.9998084045401119,0.003321148920215178,0.005948420290770251,88,security,19,4,appropriate access level
+llm,random,3,0.9998084045401119,0.9922617653486869,0.9998083450213595,88,security,19,4,appropriate access level
+llm,random,3,0.9998084045401119,0.38009705385823733,0.9998080615757119,88,security,19,4,appropriate access level
+llm,random,3,0.9998084045401119,0.0004689466678269305,0.9998083967860192,88,security,19,4,appropriate access level
+dm_projector,intrinsic,4,0.9994993202839476,0.0053147157370661,0.024818720045885256,88,security,19,4,appropriate access level
+dm_projector,random,4,0.9994993202839476,0.009687704872761271,0.833398637075744,88,security,19,4,appropriate access level
+dm_projector,random,4,0.9994993202839476,-0.00015253925376645938,0.03617143006532786,88,security,19,4,appropriate access level
+dm_projector,random,4,0.9994993202839476,0.0006217961637116076,0.1738392549876363,88,security,19,4,appropriate access level
+llm,self,3,0.1045501622015289,0.10454991207566626,-0.8954460006878309,91,security,14,3,authorized authenticated logon
+llm,random,3,0.1045501622015289,-0.7451693470875677,0.10455000861344382,91,security,14,3,authorized authenticated logon
+llm,random,3,0.1045501622015289,-0.8364464341906938,0.10455001024810949,91,security,14,3,authorized authenticated logon
+llm,random,3,0.1045501622015289,-0.5577686879846612,-0.8212271153450422,91,security,14,3,authorized authenticated logon
+dm_projector,intrinsic,3,0.9987319498319368,0.005682754390645139,0.5753401929831404,91,security,14,3,authorized authenticated logon
+dm_projector,random,3,0.9987319498319368,0.008821400531637491,0.8678933130089147,91,security,14,3,authorized authenticated logon
+dm_projector,random,3,0.9987319498319368,0.000675504966245577,0.8009151880531692,91,security,14,3,authorized authenticated logon
+dm_projector,random,3,0.9987319498319368,0.017329734671412744,0.02559002690373735,91,security,14,3,authorized authenticated logon
+llm,self,4,0.0029225979089892145,0.0029225747334790963,0.002922582681972602,94,security,20,4,users direct access data
+llm,random,4,0.0029225979089892145,0.002596678395864672,0.0029224667349364297,94,security,20,4,users direct access data
+llm,random,4,0.0029225979089892145,-0.9969205489345644,0.0029209467475102167,94,security,20,4,users direct access data
+llm,random,4,0.0029225979089892145,0.0029088604870788374,0.002922263268700392,94,security,20,4,users direct access data
+dm_projector,intrinsic,4,0.8617722450475856,0.6873890397975556,0.028554078052488108,94,security,20,4,users direct access data
+dm_projector,random,4,0.8617722450475856,-0.07351131040447578,0.819366219871424,94,security,20,4,users direct access data
+dm_projector,random,4,0.8617722450475856,-0.11445770557755175,0.7982170213994407,94,security,20,4,users direct access data
+dm_projector,random,4,0.8617722450475856,0.13137372840623318,0.7712359566365147,94,security,20,4,users direct access data
+llm,self,3,0.9979442223760538,-0.0013746350149185238,0.16846949033299463,95,legal,16,3,merchant operating regulations
+llm,random,3,0.9979442223760538,-0.0018800904298250654,0.9979421076545348,95,legal,16,3,merchant operating regulations
+llm,random,3,0.9979442223760538,0.00034735597146695607,0.9979441633243096,95,legal,16,3,merchant operating regulations
+llm,random,3,0.9979442223760538,0.0003922790690989997,0.9979440146985646,95,legal,16,3,merchant operating regulations
+dm_projector,intrinsic,3,0.9987371151816501,0.017649059051976557,0.054908348364723025,95,legal,16,3,merchant operating regulations
+dm_projector,random,3,0.9987371151816501,-9.081185745152265e-05,0.6495265353845588,95,legal,16,3,merchant operating regulations
+dm_projector,random,3,0.9987371151816501,0.0007839805327456428,0.9748987257911748,95,legal,16,3,merchant operating regulations
+dm_projector,random,3,0.9987371151816501,0.0021390194119891293,0.5572154602023289,95,legal,16,3,merchant operating regulations
+llm,self,3,0.8867234638501339,0.826416685637958,0.05724873180707468,96,legal,17,3,merchant operating regulations
+llm,random,3,0.8867234638501339,0.09051763251087452,0.8867233891327839,96,legal,17,3,merchant operating regulations
+llm,random,3,0.8867234638501339,0.3913305148165021,0.8866783284241808,96,legal,17,3,merchant operating regulations
+llm,random,3,0.8867234638501339,0.7402021672070543,0.8867233922152026,96,legal,17,3,merchant operating regulations
+dm_projector,intrinsic,3,0.9969083780420036,0.01339093000324787,0.15855912164153518,96,legal,17,3,merchant operating regulations
+dm_projector,random,3,0.9969083780420036,-2.427204181421061e-06,0.9821573894941652,96,legal,17,3,merchant operating regulations
+dm_projector,random,3,0.9969083780420036,-0.0011706880028850009,0.5651422840643123,96,legal,17,3,merchant operating regulations
+dm_projector,random,3,0.9969083780420036,0.0067316834092722155,0.9879195677853925,96,legal,17,3,merchant operating regulations
+llm,self,6,0.00021703177542786153,0.0002169721177815473,0.0002168327164302965,99,legal,37,7,maintain a detailed history audit trail
+llm,random,6,0.00021703177542786153,-3.156560062636283e-05,0.00020844680742234664,99,legal,37,7,maintain a detailed history audit trail
+llm,random,6,0.00021703177542786153,0.00018258398946138186,0.00021667187849147622,99,legal,37,7,maintain a detailed history audit trail
+llm,random,6,0.00021703177542786153,0.00021518306300242866,0.00021654639226969567,99,legal,37,7,maintain a detailed history audit trail
+dm_projector,intrinsic,7,0.8171120640330362,0.31424012438879967,0.22917393812381315,99,legal,37,7,maintain a detailed history audit trail
+dm_projector,random,7,0.8171120640330362,0.1177634536221922,0.38250429394231356,99,legal,37,7,maintain a detailed history audit trail
+dm_projector,random,7,0.8171120640330362,-0.023370175735728416,0.7750225593845874,99,legal,37,7,maintain a detailed history audit trail
+dm_projector,random,7,0.8171120640330362,0.018616561460176984,0.8030320283009067,99,legal,37,7,maintain a detailed history audit trail
+llm,self,2,5.291939131201515e-05,-0.00012242510755041173,5.287203511951301e-05,101,availability,12,2,internal external
+llm,random,2,5.291939131201515e-05,-0.00027328993142766874,5.251759545944431e-05,101,availability,12,2,internal external
+llm,random,2,5.291939131201515e-05,5.2878027297518423e-05,5.0808562570011875e-05,101,availability,12,2,internal external
+llm,random,2,5.291939131201515e-05,-0.002060618800640746,5.284777659937554e-05,101,availability,12,2,internal external
+dm_projector,intrinsic,2,0.01954994789487071,0.010833084613787727,-0.03981044241329756,101,availability,12,2,internal external
+dm_projector,random,2,0.01954994789487071,0.000338362824773019,-0.002427095815314022,101,availability,12,2,internal external
+dm_projector,random,2,0.01954994789487071,0.008660744748896106,-0.01583813899435301,101,availability,12,2,internal external
+dm_projector,random,2,0.01954994789487071,-0.026362559986796236,0.0009831496638166258,101,availability,12,2,internal external
+llm,self,2,1.4131073629666515e-07,9.33442941230394e-08,6.718077894713014e-08,101,security,12,2,internal external
+llm,random,2,1.4131073629666515e-07,-1.705413809267127e-06,-1.0128564676425209e-06,101,security,12,2,internal external
+llm,random,2,1.4131073629666515e-07,-4.444121540398592e-07,-9.411725652379396e-07,101,security,12,2,internal external
+llm,random,2,1.4131073629666515e-07,-3.870253842152043e-08,8.752299654576122e-08,101,security,12,2,internal external
+dm_projector,intrinsic,2,0.5202025544839678,0.35267287961054783,0.3216917151138574,101,security,12,2,internal external
+dm_projector,random,2,0.5202025544839678,-0.16225189569347798,0.5108080050875088,101,security,12,2,internal external
+dm_projector,random,2,0.5202025544839678,0.26818851467016036,0.35370421477700903,101,security,12,2,internal external
+dm_projector,random,2,0.5202025544839678,-0.04826260626938428,0.49301516056262623,101,security,12,2,internal external
+llm,self,2,3.0501326401146505e-07,2.9574910090114046e-07,-0.5831752402221643,105,security,14,3,authorized users
+llm,random,2,3.0501326401146505e-07,2.941856648484409e-07,-3.948322720713022e-07,105,security,14,3,authorized users
+llm,random,2,3.0501326401146505e-07,3.0004468764033085e-07,-0.9867059585283079,105,security,14,3,authorized users
+llm,random,2,3.0501326401146505e-07,2.9691430896801634e-07,-6.3227768965633335e-06,105,security,14,3,authorized users
+dm_projector,intrinsic,3,0.9865017230318245,0.6146142696770233,-0.007713512833109282,105,security,14,3,authorized users
+dm_projector,random,3,0.9865017230318245,0.10107047196698482,0.057196722754383145,105,security,14,3,authorized users
+dm_projector,random,3,0.9865017230318245,0.3722475764438009,0.03875226865151338,105,security,14,3,authorized users
+dm_projector,random,3,0.9865017230318245,0.33760629622945093,0.5780088407125568,105,security,14,3,authorized users
+llm,self,2,6.549461759961603e-08,-5.171351851594726e-07,-3.8756954134745265e-07,112,portability,9,2,firefox above
+llm,random,2,6.549461759961603e-08,5.5322719144684733e-08,-4.949060144870146e-08,112,portability,9,2,firefox above
+llm,random,2,6.549461759961603e-08,-3.4812048919879514e-07,1.044079038335391e-08,112,portability,9,2,firefox above
+llm,random,2,6.549461759961603e-08,-2.742871444225133e-07,-4.989855667402039e-07,112,portability,9,2,firefox above
+dm_projector,intrinsic,2,0.6089503304376196,-0.18567461692494802,0.6080518900457215,112,portability,9,2,firefox above
+dm_projector,random,2,0.6089503304376196,0.347239226411018,0.607693660091432,112,portability,9,2,firefox above
+dm_projector,random,2,0.6089503304376196,0.49632925900531044,0.6083882373573326,112,portability,9,2,firefox above
+dm_projector,random,2,0.6089503304376196,0.3905258644436489,0.5991515207471269,112,portability,9,2,firefox above
+llm,self,3,0.6115985819357909,0.6115653864949528,-0.3329260965008465,121,usability,17,3,users shall feel satisfied
+llm,random,3,0.6115985819357909,0.29881545607753873,0.6115984359952522,121,usability,17,3,users shall feel satisfied
+llm,random,3,0.6115985819357909,0.5539256125962022,0.6113507588588099,121,usability,17,3,users shall feel satisfied
+llm,random,3,0.6115985819357909,0.6111456890046013,-0.3632412933450435,121,usability,17,3,users shall feel satisfied
+dm_projector,intrinsic,3,0.8702900479898499,0.12927896443113474,0.7539846314792357,121,usability,17,3,users shall feel satisfied
+dm_projector,random,3,0.8702900479898499,0.12927896443113474,0.7539846314792357,121,usability,17,3,users shall feel satisfied
+dm_projector,random,3,0.8702900479898499,0.0023331325734555763,0.4643607815163733,121,usability,17,3,users shall feel satisfied
+dm_projector,random,3,0.8702900479898499,0.0018533284025166186,0.5979086022175384,121,usability,17,3,users shall feel satisfied
+llm,self,4,2.2717202818183884e-08,8.428994884702286e-09,-1.3812860688557083e-06,123,look_and_feel,20,4,nothing from the given requirement directly shows words that concern look and feel the requirement is more focused on the usability aspect of locating instructions quickly
+llm,random,4,2.2717202818183884e-08,-6.229931390810959e-08,-1.7099679935465885e-08,123,look_and_feel,20,4,nothing from the given requirement directly shows words that concern look and feel the requirement is more focused on the usability aspect of locating instructions quickly
+llm,random,4,2.2717202818183884e-08,1.762692707036195e-08,-8.589620538082173e-08,123,look_and_feel,20,4,nothing from the given requirement directly shows words that concern look and feel the requirement is more focused on the usability aspect of locating instructions quickly
+llm,random,4,2.2717202818183884e-08,-8.491102769459439e-11,-1.4186213211002157e-07,123,look_and_feel,20,4,nothing from the given requirement directly shows words that concern look and feel the requirement is more focused on the usability aspect of locating instructions quickly
+dm_projector,intrinsic,4,0.11646110294352797,0.08623817835728616,-0.3361848552621767,123,look_and_feel,20,4,nothing from the given requirement directly shows words that concern look and feel the requirement is more focused on the usability aspect of locating instructions quickly
+dm_projector,random,4,0.11646110294352797,-0.01788405304030939,0.048672655190269115,123,look_and_feel,20,4,nothing from the given requirement directly shows words that concern look and feel the requirement is more focused on the usability aspect of locating instructions quickly
+dm_projector,random,4,0.11646110294352797,0.01840746503224508,-0.18826610141829997,123,look_and_feel,20,4,nothing from the given requirement directly shows words that concern look and feel the requirement is more focused on the usability aspect of locating instructions quickly
+dm_projector,random,4,0.11646110294352797,0.0057001282254907915,-0.06284754592188001,123,look_and_feel,20,4,nothing from the given requirement directly shows words that concern look and feel the requirement is more focused on the usability aspect of locating instructions quickly
+llm,self,4,0.9969618177498142,0.12177613719278502,0.6281175311324247,123,usability,20,4,user help can be found
+llm,random,4,0.9969618177498142,0.049776217747882434,0.10752783746713757,123,usability,20,4,user help can be found
+llm,random,4,0.9969618177498142,0.3623963627672038,0.20391783859972312,123,usability,20,4,user help can be found
+llm,random,4,0.9969618177498142,0.5483090992488537,0.7577388378011446,123,usability,20,4,user help can be found
+dm_projector,intrinsic,4,0.9808186463373764,0.07013805442074039,0.8453296714034326,123,usability,20,4,user help can be found
+dm_projector,random,4,0.9808186463373764,0.057550155977657,0.3882587194615197,123,usability,20,4,user help can be found
+dm_projector,random,4,0.9808186463373764,0.10398986826814782,0.54806532214501,123,usability,20,4,user help can be found
+dm_projector,random,4,0.9808186463373764,0.10129483071019729,0.7461587536365462,123,usability,20,4,user help can be found
+llm,self,5,0.9999156521969402,-6.677328453652542e-05,0.6006009565522636,125,performance,23,5,take no longer than 8 seconds
+llm,random,5,0.9999156521969402,0.00037839705947484426,0.9999146744189554,125,performance,23,5,take no longer than 8 seconds
+llm,random,5,0.9999156521969402,0.01327545129236063,0.9999156392243003,125,performance,23,5,take no longer than 8 seconds
+llm,random,5,0.9999156521969402,-5.640739238821357e-05,0.9999156049791931,125,performance,23,5,take no longer than 8 seconds
+dm_projector,intrinsic,5,0.9689815341561647,0.5315507864759513,0.007196827535075112,125,performance,23,5,take no longer than 8 seconds
+dm_projector,random,5,0.9689815341561647,0.3962342287087327,0.8528176680097195,125,performance,23,5,take no longer than 8 seconds
+dm_projector,random,5,0.9689815341561647,0.008829035278087538,0.8984271170906234,125,performance,23,5,take no longer than 8 seconds
+dm_projector,random,5,0.9689815341561647,0.0757314538946765,0.9459530352677107,125,performance,23,5,take no longer than 8 seconds
+llm,self,1,0.9999160207709595,0.9052154339614372,0.9999160022008409,143,security,7,1,free computer viruses
+llm,random,1,0.9999160207709595,-4.2387299658219746e-05,0.9999157961623708,143,security,7,1,free computer viruses
+llm,random,1,0.9999160207709595,0.00010259213955843283,0.9999086660173083,143,security,7,1,free computer viruses
+llm,random,1,0.9999160207709595,0.00010259213955843283,0.9999086660173083,143,security,7,1,free computer viruses
+dm_projector,intrinsic,1,0.39835865226429507,0.35376417011755235,0.32522564628231526,143,security,7,1,free computer viruses
+dm_projector,random,1,0.39835865226429507,0.12592325814928756,0.36993026278268915,143,security,7,1,free computer viruses
+dm_projector,random,1,0.39835865226429507,0.052455053991545375,0.3846014932843358,143,security,7,1,free computer viruses
+dm_projector,random,1,0.39835865226429507,0.052455053991545375,0.3846014932843358,143,security,7,1,free computer viruses
+llm,self,7,0.9468456579583759,0.5355907028366442,0.946845327716011,148,operability,36,7,most database management systems dbms is colocated dbms is located
+llm,random,7,0.9468456579583759,0.15253796803313746,0.946845143249251,148,operability,36,7,most database management systems dbms is colocated dbms is located
+llm,random,7,0.9468456579583759,0.8079003421384896,0.9468451126539904,148,operability,36,7,most database management systems dbms is colocated dbms is located
+llm,random,7,0.9468456579583759,0.937779878833797,0.9445666854297239,148,operability,36,7,most database management systems dbms is colocated dbms is located
+dm_projector,intrinsic,7,0.9494464852698014,0.048363254934693956,0.07040687215162122,148,operability,36,7,most database management systems dbms is colocated dbms is located
+dm_projector,random,7,0.9494464852698014,-0.01773578739319992,0.8209558877288157,148,operability,36,7,most database management systems dbms is colocated dbms is located
+dm_projector,random,7,0.9494464852698014,-0.0056368160361180975,0.22740906181493636,148,operability,36,7,most database management systems dbms is colocated dbms is located
+dm_projector,random,7,0.9494464852698014,0.06567413961323376,0.7296261069750833,148,operability,36,7,most database management systems dbms is colocated dbms is located
+llm,self,6,0.7821734574780258,0.7821731952603652,0.782173297190034,148,portability,36,7,most dbms whether located computer network
+llm,random,6,0.7821734574780258,0.4723468397656432,0.7821733959742893,148,portability,36,7,most dbms whether located computer network
+llm,random,6,0.7821734574780258,0.7665992470767576,0.7821730989281216,148,portability,36,7,most dbms whether located computer network
+llm,random,6,0.7821734574780258,-0.12184110825959882,0.7817182359903684,148,portability,36,7,most dbms whether located computer network
+dm_projector,intrinsic,7,0.9947721125930422,0.010931764627478469,0.812160554901689,148,portability,36,7,most dbms whether located computer network
+dm_projector,random,7,0.9947721125930422,0.07487792329778442,0.9788653857528063,148,portability,36,7,most dbms whether located computer network
+dm_projector,random,7,0.9947721125930422,0.007302102713103609,0.9839918857000935,148,portability,36,7,most dbms whether located computer network
+dm_projector,random,7,0.9947721125930422,0.040184200514502666,0.9887734135752531,148,portability,36,7,most dbms whether located computer network
+llm,self,2,0.9978656346974958,0.4873319201846745,0.887491166667587,163,legal,10,2,americans disabilities
+llm,random,2,0.9978656346974958,8.35933094510688e-05,0.9978654541918751,163,legal,10,2,americans disabilities
+llm,random,2,0.9978656346974958,0.006084861576840184,0.9978642360291988,163,legal,10,2,americans disabilities
+llm,random,2,0.9978656346974958,0.010638509785103056,0.9978639261048283,163,legal,10,2,americans disabilities
+dm_projector,intrinsic,2,0.9670989417023585,0.08729783025209004,0.7877365067685768,163,legal,10,2,americans disabilities
+dm_projector,random,2,0.9670989417023585,0.05119979927183538,0.9152073131096375,163,legal,10,2,americans disabilities
+dm_projector,random,2,0.9670989417023585,0.6908527868456136,0.8872485504058845,163,legal,10,2,americans disabilities
+dm_projector,random,2,0.9670989417023585,-0.010400193293917614,0.9570439656309341,163,legal,10,2,americans disabilities
+llm,self,2,0.9999994951076033,0.9964673490945307,3.04935464252587e-05,165,availability,12,2,9999 up
+llm,random,2,0.9999994951076033,-1.9500614789613735e-07,0.9999989592615145,165,availability,12,2,9999 up
+llm,random,2,0.9999994951076033,7.833040264415558e-05,0.9999989641510169,165,availability,12,2,9999 up
+llm,random,2,0.9999994951076033,-1.9970106823752332e-07,0.9997184976591418,165,availability,12,2,9999 up
+dm_projector,intrinsic,2,0.9777013980279752,0.32290758223073357,0.5972162061099187,165,availability,12,2,9999 up
+dm_projector,random,2,0.9777013980279752,0.10411409386379367,0.8697710427781095,165,availability,12,2,9999 up
+dm_projector,random,2,0.9777013980279752,0.029672002750841142,0.9429189658530208,165,availability,12,2,9999 up
+dm_projector,random,2,0.9777013980279752,0.04963905632348242,0.9389819140804696,165,availability,12,2,9999 up
+llm,self,3,7.855438961863104e-07,-1.8209468312263983e-05,-2.1149780541557986e-05,174,operability,16,3,internet binary zip
+llm,random,3,7.855438961863104e-07,-1.757628573122233e-06,5.630034990696414e-07,174,operability,16,3,internet binary zip
+llm,random,3,7.855438961863104e-07,6.151036215992938e-07,-5.837987200345782e-07,174,operability,16,3,internet binary zip
+llm,random,3,7.855438961863104e-07,3.37549644010298e-07,5.812537667096434e-07,174,operability,16,3,internet binary zip
+dm_projector,intrinsic,3,0.8347417388879451,0.03822553018948338,0.5237765005812645,174,operability,16,3,internet binary zip
+dm_projector,random,3,0.8347417388879451,0.17805964432040866,0.6051822284814194,174,operability,16,3,internet binary zip
+dm_projector,random,3,0.8347417388879451,0.17114606492839213,0.5901927496386935,174,operability,16,3,internet binary zip
+dm_projector,random,3,0.8347417388879451,0.11348071094336865,0.6613831026829012,174,operability,16,3,internet binary zip
+llm,self,2,0.8947269710972198,0.7872203366896922,0.8947206752916612,177,performance,29,6,10 minutes performance
+llm,random,2,0.8947269710972198,0.006289144548063175,0.8947269507509685,177,performance,29,6,10 minutes performance
+llm,random,2,0.8947269710972198,-0.07749832600542117,0.8947269024615456,177,performance,29,6,10 minutes performance
+llm,random,2,0.8947269710972198,0.003765008256731317,0.8947269507509685,177,performance,29,6,10 minutes performance
+dm_projector,intrinsic,6,0.8984052321717088,0.44779899589546723,-0.04057982026808482,177,performance,29,6,10 minutes performance
+dm_projector,random,6,0.8984052321717088,0.07748808130351825,0.7048185483786629,177,performance,29,6,10 minutes performance
+dm_projector,random,6,0.8984052321717088,0.006057010859386813,0.8853861180614419,177,performance,29,6,10 minutes performance
+dm_projector,random,6,0.8984052321717088,0.06518224536299633,0.853032562471882,177,performance,29,6,10 minutes performance
+llm,self,6,0.9999421118057263,0.9915601989383128,0.08428802977237582,178,maintainability,30,6,90 maintenance developers integrate new functionality
+llm,random,6,0.9999421118057263,0.0003309347345437086,0.9999411852231987,178,maintainability,30,6,90 maintenance developers integrate new functionality
+llm,random,6,0.9999421118057263,0.9782621464165308,0.021675301996072704,178,maintainability,30,6,90 maintenance developers integrate new functionality
+llm,random,6,0.9999421118057263,-1.1685982947096107e-05,0.999941797109108,178,maintainability,30,6,90 maintenance developers integrate new functionality
+dm_projector,intrinsic,6,0.4499268026574746,0.4048478991733257,-0.501975281170433,178,maintainability,30,6,90 maintenance developers integrate new functionality
+dm_projector,random,6,0.4499268026574746,0.01926891308952383,0.40624983392357183,178,maintainability,30,6,90 maintenance developers integrate new functionality
+dm_projector,random,6,0.4499268026574746,0.33251727761428895,0.2151704852461419,178,maintainability,30,6,90 maintenance developers integrate new functionality
+dm_projector,random,6,0.4499268026574746,-0.017645801953571072,0.4251934692836276,178,maintainability,30,6,90 maintenance developers integrate new functionality
+llm,self,3,0.06362857885862129,-0.4918302217467373,0.06362847272946331,185,operability,15,3,within 2 days
+llm,random,3,0.06362857885862129,0.06356522995797337,0.06362509521728031,185,operability,15,3,within 2 days
+llm,random,3,0.06362857885862129,0.058826700068645044,0.06362821003465151,185,operability,15,3,within 2 days
+llm,random,3,0.06362857885862129,0.03827499430875157,0.06362714329606965,185,operability,15,3,within 2 days
+dm_projector,intrinsic,3,0.9127019848709733,0.03689360637416017,0.829659659926101,185,operability,15,3,within 2 days
+dm_projector,random,3,0.9127019848709733,0.053099974786789184,0.8507492123880412,185,operability,15,3,within 2 days
+dm_projector,random,3,0.9127019848709733,0.07275041390812775,0.8194911778275725,185,operability,15,3,within 2 days
+dm_projector,random,3,0.9127019848709733,0.04056755399900902,0.8174715354030087,185,operability,15,3,within 2 days
+llm,self,3,0.03698733523967904,0.036987296647390866,0.03181035347685981,185,portability,15,3,any operating environment
+llm,random,3,0.03698733523967904,0.017728953189907033,0.03698707570792892,185,portability,15,3,any operating environment
+llm,random,3,0.03698733523967904,0.03698719047628109,0.03698728339813963,185,portability,15,3,any operating environment
+llm,random,3,0.03698733523967904,0.03698690314169529,0.03698715775748022,185,portability,15,3,any operating environment
+dm_projector,intrinsic,3,0.49762559534523976,0.37975354311269016,0.4927872371337253,185,portability,15,3,any operating environment
+dm_projector,random,3,0.49762559534523976,-0.22667606092527492,0.4965071634448718,185,portability,15,3,any operating environment
+dm_projector,random,3,0.49762559534523976,0.4070818215004284,0.48958771564862175,185,portability,15,3,any operating environment
+dm_projector,random,3,0.49762559534523976,0.43943002159217054,0.4964563527280735,185,portability,15,3,any operating environment
+llm,self,6,0.9977879852736398,0.7241938903260323,0.9943876175722847,187,security,29,6,managers search queries reservations logons management
+llm,random,6,0.9977879852736398,0.9757465138326896,0.997781475155394,187,security,29,6,managers search queries reservations logons management
+llm,random,6,0.9977879852736398,0.9977053479935419,0.9977867145752887,187,security,29,6,managers search queries reservations logons management
+llm,random,6,0.9977879852736398,-0.0004927140677851716,0.9977872387415465,187,security,29,6,managers search queries reservations logons management
+dm_projector,intrinsic,6,0.971856785890931,0.15259146067295115,0.5202996272397121,187,security,29,6,managers search queries reservations logons management
+dm_projector,random,6,0.971856785890931,0.13757037241582748,0.3593683424896741,187,security,29,6,managers search queries reservations logons management
+dm_projector,random,6,0.971856785890931,0.4441811024310647,0.9573787327558074,187,security,29,6,managers search queries reservations logons management
+dm_projector,random,6,0.971856785890931,0.5453647380430029,0.7288821512816239,187,security,29,6,managers search queries reservations logons management
+llm,self,1,3.31888851588903e-09,1.1031858515613565e-09,-4.870814045945578e-06,188,security,34,7,none of the provided requirement sentences directly indicate security concerns
+llm,random,1,3.31888851588903e-09,4.892502150044312e-10,-3.5019358036777246e-05,188,security,34,7,none of the provided requirement sentences directly indicate security concerns
+llm,random,1,3.31888851588903e-09,1.7607659013920125e-10,-3.047111119346716e-07,188,security,34,7,none of the provided requirement sentences directly indicate security concerns
+llm,random,1,3.31888851588903e-09,4.08712341923142e-10,-7.519669837737242e-07,188,security,34,7,none of the provided requirement sentences directly indicate security concerns
+dm_projector,intrinsic,7,0.4168065557185736,0.26498338147438966,0.05176006083728868,188,security,34,7,none of the provided requirement sentences directly indicate security concerns
+dm_projector,random,7,0.4168065557185736,0.06771086487872036,0.35903988313335716,188,security,34,7,none of the provided requirement sentences directly indicate security concerns
+dm_projector,random,7,0.4168065557185736,-0.1738775008425597,0.09727544713300379,188,security,34,7,none of the provided requirement sentences directly indicate security concerns
+dm_projector,random,7,0.4168065557185736,0.07715806123456065,0.38550724083376253,188,security,34,7,none of the provided requirement sentences directly indicate security concerns
+llm,self,1,2.1615953270417074e-09,6.865366368592408e-10,-9.979220828808137e-07,192,scalability,32,6,90
+llm,random,1,2.1615953270417074e-09,-1.605792611393498e-08,-1.751110630329752e-08,192,scalability,32,6,90
+llm,random,1,2.1615953270417074e-09,-7.804823487583987e-10,-8.471429922762255e-08,192,scalability,32,6,90
+llm,random,1,2.1615953270417074e-09,-6.662355057074972e-10,-3.28855832430171e-08,192,scalability,32,6,90
+dm_projector,intrinsic,6,0.6082850756527443,0.40638931967258957,0.5354217585004291,192,scalability,32,6,90
+dm_projector,random,6,0.6082850756527443,0.29293687497632864,0.5997736782133982,192,scalability,32,6,90
+dm_projector,random,6,0.6082850756527443,0.33945990756158856,0.5747631842593159,192,scalability,32,6,90
+dm_projector,random,6,0.6082850756527443,0.29043833589874163,0.602932218536051,192,scalability,32,6,90
+llm,self,2,1.63334622280095e-08,-4.491974524656164e-08,-1.2300314826766655e-07,192,usability,32,6,90 acceptable
+llm,random,2,1.63334622280095e-08,8.23426003924892e-09,-7.078902474874275e-07,192,usability,32,6,90 acceptable
+llm,random,2,1.63334622280095e-08,-2.1918691092638673e-09,5.547170666298107e-09,192,usability,32,6,90 acceptable
+llm,random,2,1.63334622280095e-08,6.30473741429824e-09,-9.190831112223224e-08,192,usability,32,6,90 acceptable
+dm_projector,intrinsic,6,0.9781394776948068,0.000984371850917376,0.8290288294800403,192,usability,32,6,90 acceptable
+dm_projector,random,6,0.9781394776948068,0.041962797769054316,0.40464534562343923,192,usability,32,6,90 acceptable
+dm_projector,random,6,0.9781394776948068,0.028814594542970418,0.6548840453443453,192,usability,32,6,90 acceptable
+dm_projector,random,6,0.9781394776948068,0.03917821289529666,0.3176928903963502,192,usability,32,6,90 acceptable
+dm_projector,intrinsic,2,0.5267162499686783,-0.014401034615829644,0.05910068543265573,194,operability,11,2,j2se j2ee
+dm_projector,random,2,0.5267162499686783,-0.11302571662976346,0.4387079176647202,194,operability,11,2,j2se j2ee
+dm_projector,random,2,0.5267162499686783,-0.00012131137179383078,0.40951387424956953,194,operability,11,2,j2se j2ee
+dm_projector,random,2,0.5267162499686783,0.037057087334188055,0.4211626210496848,194,operability,11,2,j2se j2ee
+llm,self,5,0.9943321801363927,0.8804295710859938,0.9935542980408747,203,legal,24,5,applicable accounting standards certified auditor
+llm,random,5,0.9943321801363927,0.0247980415875777,0.9943321496943673,203,legal,24,5,applicable accounting standards certified auditor
+llm,random,5,0.9943321801363927,0.4462812713521561,0.9943295057076996,203,legal,24,5,applicable accounting standards certified auditor
+llm,random,5,0.9943321801363927,0.0035259510229670443,0.9943321632117488,203,legal,24,5,applicable accounting standards certified auditor
+dm_projector,intrinsic,5,0.853073056164108,0.39412405320433147,0.17584302746512925,203,legal,24,5,applicable accounting standards certified auditor
+dm_projector,random,5,0.853073056164108,0.3190197547218927,0.5823972279642446,203,legal,24,5,applicable accounting standards certified auditor
+dm_projector,random,5,0.853073056164108,-0.023151345216809616,0.8086192440133999,203,legal,24,5,applicable accounting standards certified auditor
+dm_projector,random,5,0.853073056164108,0.01110334500521537,0.8352171136303995,203,legal,24,5,applicable accounting standards certified auditor
+dm_projector,intrinsic,5,0.02837771734739698,0.013039666523044557,-0.007943883254693227,203,maintainability,24,5,none
+dm_projector,random,5,0.02837771734739698,0.016040267077532325,-0.00019172933279009222,203,maintainability,24,5,none
+dm_projector,random,5,0.02837771734739698,0.00013224229537014617,0.022783999046752903,203,maintainability,24,5,none
+dm_projector,random,5,0.02837771734739698,-0.001676396231456708,0.018294941232037926,203,maintainability,24,5,none
+llm,self,4,6.505459971767663e-09,-4.917423326641856e-09,-4.8955718020967706e-08,205,look_and_feel,18,4,there are no words in the given requirement that explicitly show concerns with look and feel the requirement is more focused on the functionality and persistence of the order of submenus and products within menus
+llm,random,4,6.505459971767663e-09,-6.635429021715603e-09,-4.471755858408393e-09,205,look_and_feel,18,4,there are no words in the given requirement that explicitly show concerns with look and feel the requirement is more focused on the functionality and persistence of the order of submenus and products within menus
+llm,random,4,6.505459971767663e-09,-2.3650210558074375e-09,-4.235863967080171e-08,205,look_and_feel,18,4,there are no words in the given requirement that explicitly show concerns with look and feel the requirement is more focused on the functionality and persistence of the order of submenus and products within menus
+llm,random,4,6.505459971767663e-09,-2.8361011305609757e-09,-1.1809914692160666e-08,205,look_and_feel,18,4,there are no words in the given requirement that explicitly show concerns with look and feel the requirement is more focused on the functionality and persistence of the order of submenus and products within menus
+dm_projector,intrinsic,4,0.324359468712696,0.2942829718580964,-0.3172064016064949,205,look_and_feel,18,4,there are no words in the given requirement that explicitly show concerns with look and feel the requirement is more focused on the functionality and persistence of the order of submenus and products within menus
+dm_projector,random,4,0.324359468712696,0.1081496690972798,-0.3905376962081129,205,look_and_feel,18,4,there are no words in the given requirement that explicitly show concerns with look and feel the requirement is more focused on the functionality and persistence of the order of submenus and products within menus
+dm_projector,random,4,0.324359468712696,-0.19521536245891452,0.30884379822523494,205,look_and_feel,18,4,there are no words in the given requirement that explicitly show concerns with look and feel the requirement is more focused on the functionality and persistence of the order of submenus and products within menus
+dm_projector,random,4,0.324359468712696,-0.10496343941002234,0.11263701068110879,205,look_and_feel,18,4,there are no words in the given requirement that explicitly show concerns with look and feel the requirement is more focused on the functionality and persistence of the order of submenus and products within menus
+llm,self,2,7.291412995760466e-09,-9.378515180495765e-08,1.3324938667210402e-11,205,usability,18,4,managed persisted
+llm,random,2,7.291412995760466e-09,-9.443034389410559e-08,-1.86327390759803e-07,205,usability,18,4,managed persisted
+llm,random,2,7.291412995760466e-09,-1.0440354012993806e-08,-1.0122736363043004e-07,205,usability,18,4,managed persisted
+llm,random,2,7.291412995760466e-09,-1.319612414874982e-07,-2.1467754335623474e-07,205,usability,18,4,managed persisted
+dm_projector,intrinsic,4,0.18739597013288967,0.06156745455634938,0.06243146289659697,205,usability,18,4,managed persisted
+dm_projector,random,4,0.18739597013288967,-0.07222540802734656,0.02033827751962511,205,usability,18,4,managed persisted
+dm_projector,random,4,0.18739597013288967,0.08454010499830834,-0.048909022237145605,205,usability,18,4,managed persisted
+dm_projector,random,4,0.18739597013288967,0.053912220713626724,0.040905644393707474,205,usability,18,4,managed persisted
+llm,self,3,0.9983698599653381,0.9983692940017215,0.5297796614844974,207,performance,17,3,activate under seconds
+llm,random,3,0.9983698599653381,0.996265449914269,0.9983698355203411,207,performance,17,3,activate under seconds
+llm,random,3,0.9983698599653381,0.9982100515944587,0.9983697690544928,207,performance,17,3,activate under seconds
+llm,random,3,0.9983698599653381,0.9956674874229762,0.9983697828085408,207,performance,17,3,activate under seconds
+dm_projector,intrinsic,3,0.8455331562139188,0.4619090919281423,0.1621741977393949,207,performance,17,3,activate under seconds
+dm_projector,random,3,0.8455331562139188,0.07606542879047329,0.36357928375051846,207,performance,17,3,activate under seconds
+dm_projector,random,3,0.8455331562139188,0.1732670254884089,0.7762440276387941,207,performance,17,3,activate under seconds
+dm_projector,random,3,0.8455331562139188,0.16488395352915708,0.197463857608976,207,performance,17,3,activate under seconds
+llm,self,3,0.0002510757708637389,-7.955562461441475e-05,0.0002510598581922309,207,usability,17,3,administrator administration seconds
+llm,random,3,0.0002510757708637389,-0.00032524639472317993,0.000250990480674458,207,usability,17,3,administrator administration seconds
+llm,random,3,0.0002510757708637389,0.00024584654964776673,0.00023425421436469197,207,usability,17,3,administrator administration seconds
+llm,random,3,0.0002510757708637389,-3.371376243015828e-05,0.00025059630375021445,207,usability,17,3,administrator administration seconds
+dm_projector,intrinsic,3,0.8161925688630524,0.16137967233955786,0.6283465777717523,207,usability,17,3,administrator administration seconds
+dm_projector,random,3,0.8161925688630524,-0.04262410602296085,0.7229458516417253,207,usability,17,3,administrator administration seconds
+dm_projector,random,3,0.8161925688630524,0.037680704938578446,0.7760567350746707,207,usability,17,3,administrator administration seconds
+dm_projector,random,3,0.8161925688630524,-0.03826542150037382,0.7454057295292186,207,usability,17,3,administrator administration seconds
+llm,self,4,0.9998411875258532,0.04367608145198831,0.9998411722376654,211,performance,19,4,let log into under 5 seconds
+llm,random,4,0.9998411875258532,-0.00010243122194242282,0.9998411824535175,211,performance,19,4,let log into under 5 seconds
+llm,random,4,0.9998411875258532,0.9997161298298537,0.99976535153408,211,performance,19,4,let log into under 5 seconds
+llm,random,4,0.9998411875258532,0.00469515250406205,0.9998409972277807,211,performance,19,4,let log into under 5 seconds
+dm_projector,intrinsic,4,0.764310945138398,0.4160022361003768,0.13998826201912906,211,performance,19,4,let log into under 5 seconds
+dm_projector,random,4,0.764310945138398,0.13473635705081088,0.6847970804022512,211,performance,19,4,let log into under 5 seconds
+dm_projector,random,4,0.764310945138398,-0.024120821177594176,0.30538547316495,211,performance,19,4,let log into under 5 seconds
+dm_projector,random,4,0.764310945138398,0.22060032250638562,0.7162547207223273,211,performance,19,4,let log into under 5 seconds
+llm,self,4,0.3243014394493175,0.30278776328902907,0.32426584990647056,211,usability,19,4,log into under 5 seconds
+llm,random,4,0.3243014394493175,0.3242984724335555,0.3243014295630335,211,usability,19,4,log into under 5 seconds
+llm,random,4,0.3243014394493175,0.267672453359964,0.3242965632521485,211,usability,19,4,log into under 5 seconds
+llm,random,4,0.3243014394493175,0.2949724846498926,0.3243011092749736,211,usability,19,4,log into under 5 seconds
+dm_projector,intrinsic,4,0.8327095329856372,0.17885509637747599,0.647407291469092,211,usability,19,4,log into under 5 seconds
+dm_projector,random,4,0.8327095329856372,-0.11940538517561683,0.7464180689831533,211,usability,19,4,log into under 5 seconds
+dm_projector,random,4,0.8327095329856372,0.00826878961262556,0.6483946864812206,211,usability,19,4,log into under 5 seconds
+dm_projector,random,4,0.8327095329856372,-0.060932385685959156,0.556655242795978,211,usability,19,4,log into under 5 seconds
+llm,self,4,0.9999590394231491,0.004398397805865817,0.97568384662579,232,performance,21,4,take no longer than performance
+llm,random,4,0.9999590394231491,0.000820241158408952,0.9999588188519817,232,performance,21,4,take no longer than performance
+llm,random,4,0.9999590394231491,4.168647235580636e-05,0.039590332015256524,232,performance,21,4,take no longer than performance
+llm,random,4,0.9999590394231491,4.877188946894595e-05,0.9203446156541262,232,performance,21,4,take no longer than performance
+dm_projector,intrinsic,4,0.9326778452678975,0.01098361319305885,0.6510044589453263,232,performance,21,4,take no longer than performance
+dm_projector,random,4,0.9326778452678975,0.014401623129817964,0.8911911623015554,232,performance,21,4,take no longer than performance
+dm_projector,random,4,0.9326778452678975,0.10779324342137375,0.08944491889868811,232,performance,21,4,take no longer than performance
+dm_projector,random,4,0.9326778452678975,0.09066028350168043,0.3971837920593856,232,performance,21,4,take no longer than performance
+llm,self,2,0.9999968904401182,0.00145601075263746,0.9999958181983875,239,availability,12,2,continue to operate
+llm,random,2,0.9999968904401182,0.010938701747517765,0.9999966519185295,239,availability,12,2,continue to operate
+llm,random,2,0.9999968904401182,-9.46150570890758e-07,0.9999968302868126,239,availability,12,2,continue to operate
+llm,random,2,0.9999968904401182,0.0016093345628872546,0.9999966869868028,239,availability,12,2,continue to operate
+dm_projector,intrinsic,2,0.8198237703285159,0.42048635679209434,0.7745314078555708,239,availability,12,2,continue to operate
+dm_projector,random,2,0.8198237703285159,0.16393518004721086,0.7358599408183377,239,availability,12,2,continue to operate
+dm_projector,random,2,0.8198237703285159,-0.054784629522997785,0.7913532409576156,239,availability,12,2,continue to operate
+dm_projector,random,2,0.8198237703285159,0.0832026962614627,0.7518985998210372,239,availability,12,2,continue to operate
+llm,self,2,0.9994817216909628,0.17020779650753315,0.9994812112346932,239,fault_tolerance,12,2,continue to operate
+llm,random,2,0.9994817216909628,2.6671213160245344e-07,0.9994814890357733,239,fault_tolerance,12,2,continue to operate
+llm,random,2,0.9994817216909628,0.5877371712313688,0.9994815476648162,239,fault_tolerance,12,2,continue to operate
+llm,random,2,0.9994817216909628,0.0008942955993097579,0.9994816938977976,239,fault_tolerance,12,2,continue to operate
+dm_projector,intrinsic,2,0.9508318603880017,0.1615978191801274,0.9373829435359425,239,fault_tolerance,12,2,continue to operate
+dm_projector,random,2,0.9508318603880017,0.17334291057725504,0.944983057053469,239,fault_tolerance,12,2,continue to operate
+dm_projector,random,2,0.9508318603880017,0.21747727968363006,0.9342611192504041,239,fault_tolerance,12,2,continue to operate
+dm_projector,random,2,0.9508318603880017,0.011149491568622327,0.946276256198891,239,fault_tolerance,12,2,continue to operate
+dm_projector,intrinsic,2,0.9032752758839621,0.87646252393259,0.8767356491312644,243,scalability,10,2,100000
+dm_projector,random,2,0.9032752758839621,0.8719761133079107,0.8949125138758367,243,scalability,10,2,100000
+dm_projector,random,2,0.9032752758839621,-0.016805476501900007,0.8882264382006398,243,scalability,10,2,100000
+dm_projector,random,2,0.9032752758839621,0.7090166075150879,0.8747931678407791,243,scalability,10,2,100000
+llm,self,2,1.7349984148004072e-07,-6.4946376404796915e-06,-1.5342966723039302e-07,251,operability,9,2,56k 256k
+llm,random,2,1.7349984148004072e-07,-4.417507502983191e-07,-8.406641673557572e-07,251,operability,9,2,56k 256k
+llm,random,2,1.7349984148004072e-07,-6.40599070427104e-07,6.582166342100012e-08,251,operability,9,2,56k 256k
+llm,random,2,1.7349984148004072e-07,-1.7576562213009594e-08,-9.032315989690898e-08,251,operability,9,2,56k 256k
+dm_projector,intrinsic,2,0.17558671076546348,0.004067210936315818,0.05277695525503838,251,operability,9,2,56k 256k
+dm_projector,random,2,0.17558671076546348,0.014681147479149448,0.0018485376397626707,251,operability,9,2,56k 256k
+dm_projector,random,2,0.17558671076546348,-0.010426575616060085,0.0013567447081901662,251,operability,9,2,56k 256k
+dm_projector,random,2,0.17558671076546348,0.021775960645994047,0.020575427984738465,251,operability,9,2,56k 256k
+llm,self,3,0.00033923962565652975,7.568479710900225e-05,0.000338000652741644,257,operability,16,3,within 1 working
+llm,random,3,0.00033923962565652975,0.0003390685796415305,0.00032770458320485887,257,operability,16,3,within 1 working
+llm,random,3,0.00033923962565652975,-2.9102007740238823e-06,0.00033878260726644425,257,operability,16,3,within 1 working
+llm,random,3,0.00033923962565652975,0.00033621478334407585,0.0003309988977097049,257,operability,16,3,within 1 working
+dm_projector,intrinsic,3,0.8647525817700122,0.018794982902491375,0.7959079074360971,257,operability,16,3,within 1 working
+dm_projector,random,3,0.8647525817700122,0.16371469364092206,0.5714619791339446,257,operability,16,3,within 1 working
+dm_projector,random,3,0.8647525817700122,0.3337157078587173,0.7326925447433088,257,operability,16,3,within 1 working
+dm_projector,random,3,0.8647525817700122,0.08193599436893861,0.5500833913584553,257,operability,16,3,within 1 working
+llm,self,3,1.1736537286469108e-06,-2.6301804963578085e-05,1.1669850228808756e-06,265,maintainability,17,3,run on a weekly basis
+llm,random,3,1.1736537286469108e-06,4.545257490980007e-07,1.1098279145395384e-06,265,maintainability,17,3,run on a weekly basis
+llm,random,3,1.1736537286469108e-06,9.314249530864472e-07,6.216899053991761e-07,265,maintainability,17,3,run on a weekly basis
+llm,random,3,1.1736537286469108e-06,4.0723145249214907e-07,1.1673173408109475e-06,265,maintainability,17,3,run on a weekly basis
+dm_projector,intrinsic,3,0.3285487419141726,0.15431176183034087,0.15082980598382403,265,maintainability,17,3,run on a weekly basis
+dm_projector,random,3,0.3285487419141726,0.11684867914767372,0.3222747607346047,265,maintainability,17,3,run on a weekly basis
+dm_projector,random,3,0.3285487419141726,0.1094598983046258,0.29383898004374676,265,maintainability,17,3,run on a weekly basis
+dm_projector,random,3,0.3285487419141726,-0.07076541174720619,0.32074317093860516,265,maintainability,17,3,run on a weekly basis
+llm,self,1,7.363388337564472e-09,5.409124517707173e-10,-2.2628300010732803e-06,265,security,17,3,no words from the requirement show concerns about security
+llm,random,1,7.363388337564472e-09,-1.9437060118367036e-09,-1.9771692218116214e-07,265,security,17,3,no words from the requirement show concerns about security
+llm,random,1,7.363388337564472e-09,-2.920838903800191e-09,-2.737783744926539e-08,265,security,17,3,no words from the requirement show concerns about security
+llm,random,1,7.363388337564472e-09,-5.583889820859001e-09,-2.8390238419457615e-08,265,security,17,3,no words from the requirement show concerns about security
+dm_projector,intrinsic,3,0.7426306349670255,0.727945422252286,-0.0009376125347380082,265,security,17,3,no words from the requirement show concerns about security
+dm_projector,random,3,0.7426306349670255,-0.07257406613889317,0.7093942731467884,265,security,17,3,no words from the requirement show concerns about security
+dm_projector,random,3,0.7426306349670255,0.1521954015756123,0.7372088515986256,265,security,17,3,no words from the requirement show concerns about security
+dm_projector,random,3,0.7426306349670255,0.029554250092403755,0.6995435255743209,265,security,17,3,no words from the requirement show concerns about security
+llm,self,3,0.999969538874653,0.00015020716148883562,-2.6154016683710424e-05,270,security,13,3,antivirus prevent infection
+llm,random,3,0.999969538874653,-2.2159470253080293e-05,0.9995160116863381,270,security,13,3,antivirus prevent infection
+llm,random,3,0.999969538874653,-1.3552910369307725e-05,6.617726452096129e-05,270,security,13,3,antivirus prevent infection
+llm,random,3,0.999969538874653,1.743764722850205e-05,0.00506192991348009,270,security,13,3,antivirus prevent infection
+dm_projector,intrinsic,3,0.6938463329157585,0.47740134369738974,-0.0909419966245626,270,security,13,3,antivirus prevent infection
+dm_projector,random,3,0.6938463329157585,0.21723696885692928,0.6858106808756949,270,security,13,3,antivirus prevent infection
+dm_projector,random,3,0.6938463329157585,0.30486978641061124,-0.15991137632106966,270,security,13,3,antivirus prevent infection
+dm_projector,random,3,0.6938463329157585,0.10175517840461301,0.4810245854681692,270,security,13,3,antivirus prevent infection
+llm,self,2,1.5734184171393404e-08,-3.0100745685801336e-07,-3.7350915620465257e-08,277,legal,8,2,pear standards
+llm,random,2,1.5734184171393404e-08,-3.071863339185528e-09,-1.1042978494650957e-06,277,legal,8,2,pear standards
+llm,random,2,1.5734184171393404e-08,-2.0685290984177191e-07,-3.7350915620465257e-08,277,legal,8,2,pear standards
+llm,random,2,1.5734184171393404e-08,-2.694034170331327e-08,-1.5232561898658087e-08,277,legal,8,2,pear standards
+dm_projector,intrinsic,2,0.2633821489950265,0.11032141718015337,-0.2765057110543871,277,legal,8,2,pear standards
+dm_projector,random,2,0.2633821489950265,-0.002383938095809446,0.2514737015481347,277,legal,8,2,pear standards
+dm_projector,random,2,0.2633821489950265,0.11032136168834936,-0.2765056793874428,277,legal,8,2,pear standards
+dm_projector,random,2,0.2633821489950265,-0.4662900383944672,0.25116737840473513,277,legal,8,2,pear standards
+llm,self,2,8.607786501756179e-09,-1.7391651231960144e-08,-6.873348946526027e-07,277,security,8,2,none of the words pear standards show security concerns
+llm,random,2,8.607786501756179e-09,2.0705468897022303e-09,-3.773005735656239e-07,277,security,8,2,none of the words pear standards show security concerns
+llm,random,2,8.607786501756179e-09,-1.5305126155530487e-08,6.297650973439946e-09,277,security,8,2,none of the words pear standards show security concerns
+llm,random,2,8.607786501756179e-09,-3.048949538648625e-08,-0.000228743053007179,277,security,8,2,none of the words pear standards show security concerns
+dm_projector,intrinsic,2,0.011024562905945624,0.0053975285078971,-0.02896867285103788,277,security,8,2,none of the words pear standards show security concerns
+dm_projector,random,2,0.011024562905945624,-0.024294644457056626,-0.016850760380044676,277,security,8,2,none of the words pear standards show security concerns
+dm_projector,random,2,0.011024562905945624,0.005820013665948371,-0.05030972022222658,277,security,8,2,none of the words pear standards show security concerns
+dm_projector,random,2,0.011024562905945624,-0.03452094830096891,0.0006166925011676719,277,security,8,2,none of the words pear standards show security concerns
+llm,self,2,4.162761763210198e-06,4.118013049065177e-06,3.960378212478155e-06,279,maintainability,11,2,logged accessible
+llm,random,2,4.162761763210198e-06,-1.0651364498173462e-05,4.060970912140866e-06,279,maintainability,11,2,logged accessible
+llm,random,2,4.162761763210198e-06,-1.2890876754463928e-05,4.037500031587326e-06,279,maintainability,11,2,logged accessible
+llm,random,2,4.162761763210198e-06,4.1350771642274395e-06,3.916930466159251e-06,279,maintainability,11,2,logged accessible
+dm_projector,intrinsic,2,0.20274000630654726,0.15480781355928308,0.19619737011279745,279,maintainability,11,2,logged accessible
+dm_projector,random,2,0.20274000630654726,0.010221383781752164,0.19649915463711137,279,maintainability,11,2,logged accessible
+dm_projector,random,2,0.20274000630654726,-0.029239060375831905,0.1957046551334092,279,maintainability,11,2,logged accessible
+dm_projector,random,2,0.20274000630654726,0.07123929147633073,0.1542037208287727,279,maintainability,11,2,logged accessible
+llm,self,2,5.5743103941211566e-05,5.570465331089861e-05,-0.5345121737914102,287,maintainability,9,2,scheduled maintenance
+llm,random,2,5.5743103941211566e-05,-0.01343151641679134,5.568281348840458e-05,287,maintainability,9,2,scheduled maintenance
+llm,random,2,5.5743103941211566e-05,5.172321124999797e-05,4.595603603276068e-05,287,maintainability,9,2,scheduled maintenance
+llm,random,2,5.5743103941211566e-05,3.4731132421645525e-05,3.745400744732376e-05,287,maintainability,9,2,scheduled maintenance
+dm_projector,intrinsic,2,0.25983426554554484,0.11483626607166239,0.21282425598657015,287,maintainability,9,2,scheduled maintenance
+dm_projector,random,2,0.25983426554554484,0.04108947398571894,0.2541130763190374,287,maintainability,9,2,scheduled maintenance
+dm_projector,random,2,0.25983426554554484,0.17622518378327165,0.1251658035739372,287,maintainability,9,2,scheduled maintenance
+dm_projector,random,2,0.25983426554554484,0.16759652992150753,-0.26427559496748027,287,maintainability,9,2,scheduled maintenance
+llm,self,2,2.664484717713716e-08,1.4486456990249984e-08,-2.6692194517584565e-07,290,look_and_feel,20,4,image type
+llm,random,2,2.664484717713716e-08,-6.275163023483701e-09,1.8022019298421305e-09,290,look_and_feel,20,4,image type
+llm,random,2,2.664484717713716e-08,-1.7729205606138248e-09,-2.044189750777737e-09,290,look_and_feel,20,4,image type
+llm,random,2,2.664484717713716e-08,-1.5296715727322666e-07,9.637198891835679e-09,290,look_and_feel,20,4,image type
+dm_projector,intrinsic,4,0.980316066184621,-0.004927992567648309,0.19688143014520987,290,look_and_feel,20,4,image type
+dm_projector,random,4,0.980316066184621,0.07862435870013107,0.02369354877910157,290,look_and_feel,20,4,image type
+dm_projector,random,4,0.980316066184621,0.04358781084492935,0.3864849438761885,290,look_and_feel,20,4,image type
+dm_projector,random,4,0.980316066184621,-0.0014699668880289174,0.2399486991556956,290,look_and_feel,20,4,image type
+llm,self,1,3.6448373853792415e-08,8.949652739317454e-09,-1.0897699774447314e-07,291,look_and_feel,18,4,nothing from the requirement directly shows concern for look and feel
+llm,random,1,3.6448373853792415e-08,7.443020551637098e-09,-4.715259136916059e-09,291,look_and_feel,18,4,nothing from the requirement directly shows concern for look and feel
+llm,random,1,3.6448373853792415e-08,-1.3843808633521405e-08,2.3312097297577476e-08,291,look_and_feel,18,4,nothing from the requirement directly shows concern for look and feel
+llm,random,1,3.6448373853792415e-08,-9.869614058355678e-09,-1.0897699774447314e-07,291,look_and_feel,18,4,nothing from the requirement directly shows concern for look and feel
+dm_projector,intrinsic,4,0.8230265561205964,0.2718370419135009,0.08770551520216396,291,look_and_feel,18,4,nothing from the requirement directly shows concern for look and feel
+dm_projector,random,4,0.8230265561205964,-0.08566150308614695,0.7237503814296691,291,look_and_feel,18,4,nothing from the requirement directly shows concern for look and feel
+dm_projector,random,4,0.8230265561205964,0.05728104530436884,0.18514342041134146,291,look_and_feel,18,4,nothing from the requirement directly shows concern for look and feel
+dm_projector,random,4,0.8230265561205964,0.01450921423273388,0.5347710524761298,291,look_and_feel,18,4,nothing from the requirement directly shows concern for look and feel
+llm,self,3,2.4660463255717396e-08,3.5277464361620852e-09,-1.297035379932178e-07,293,look_and_feel,20,4,nothing from the given requirement directly indicates look and feel the requirement is more about the behavior and audio feedback rather than the visual or tactile aspects
+llm,random,3,2.4660463255717396e-08,4.0642441696758575e-09,-1.0654061028909932e-07,293,look_and_feel,20,4,nothing from the given requirement directly indicates look and feel the requirement is more about the behavior and audio feedback rather than the visual or tactile aspects
+llm,random,3,2.4660463255717396e-08,-2.258766748066695e-11,-7.253057006628888e-08,293,look_and_feel,20,4,nothing from the given requirement directly indicates look and feel the requirement is more about the behavior and audio feedback rather than the visual or tactile aspects
+llm,random,3,2.4660463255717396e-08,-1.1287635552517455e-08,-4.0785309033935123e-07,293,look_and_feel,20,4,nothing from the given requirement directly indicates look and feel the requirement is more about the behavior and audio feedback rather than the visual or tactile aspects
+dm_projector,intrinsic,4,0.9166244252992017,0.022914117946385648,0.2230331339149375,293,look_and_feel,20,4,nothing from the given requirement directly indicates look and feel the requirement is more about the behavior and audio feedback rather than the visual or tactile aspects
+dm_projector,random,4,0.9166244252992017,0.0004294226779746335,0.28254739534910667,293,look_and_feel,20,4,nothing from the given requirement directly indicates look and feel the requirement is more about the behavior and audio feedback rather than the visual or tactile aspects
+dm_projector,random,4,0.9166244252992017,0.03141063501718844,0.3813953594901226,293,look_and_feel,20,4,nothing from the given requirement directly indicates look and feel the requirement is more about the behavior and audio feedback rather than the visual or tactile aspects
+dm_projector,random,4,0.9166244252992017,-0.008340350113269723,0.3775128509619119,293,look_and_feel,20,4,nothing from the given requirement directly indicates look and feel the requirement is more about the behavior and audio feedback rather than the visual or tactile aspects
+llm,self,3,0.9999996250590877,0.01195819967295042,0.9424107636000295,295,availability,13,3,24 hours seven days
+llm,random,3,0.9999996250590877,0.0817140927672968,0.9994629450231566,295,availability,13,3,24 hours seven days
+llm,random,3,0.9999996250590877,6.562354371020263e-08,0.9999975878106551,295,availability,13,3,24 hours seven days
+llm,random,3,0.9999996250590877,0.9998900063586615,0.0007628483089204829,295,availability,13,3,24 hours seven days
+dm_projector,intrinsic,3,0.9457620715482292,0.13574594359182013,0.24414793603740426,295,availability,13,3,24 hours seven days
+dm_projector,random,3,0.9457620715482292,0.45552414703672484,0.7653043622181448,295,availability,13,3,24 hours seven days
+dm_projector,random,3,0.9457620715482292,-0.04776231770690298,0.8810136211893768,295,availability,13,3,24 hours seven days
+dm_projector,random,3,0.9457620715482292,0.6608975200153309,0.16717596696385562,295,availability,13,3,24 hours seven days
+llm,self,5,0.9978250295249813,0.0015441790855864612,0.9435599732202703,321,performance,25,5,multithreading load balancing overcome data
+llm,random,5,0.9978250295249813,-0.0011017255004277526,0.9977823628670118,321,performance,25,5,multithreading load balancing overcome data
+llm,random,5,0.9978250295249813,-0.0018927658918624912,0.9977360872732303,321,performance,25,5,multithreading load balancing overcome data
+llm,random,5,0.9978250295249813,0.0008770156970596688,0.9973357864210982,321,performance,25,5,multithreading load balancing overcome data
+dm_projector,intrinsic,5,0.20437031358137955,0.11490342115595073,-0.13242236250199604,321,performance,25,5,multithreading load balancing overcome data
+dm_projector,random,5,0.20437031358137955,-0.0045308198317040305,0.0846674234015017,321,performance,25,5,multithreading load balancing overcome data
+dm_projector,random,5,0.20437031358137955,0.06108261558193734,0.03457112838207371,321,performance,25,5,multithreading load balancing overcome data
+dm_projector,random,5,0.20437031358137955,-0.009356615331474638,0.09490719733012382,321,performance,25,5,multithreading load balancing overcome data
+llm,self,5,0.9867637346118726,-0.011526054509524153,0.8535996965673828,321,scalability,25,5,multithreading load balancing overcome data
+llm,random,5,0.9867637346118726,0.039369948241759656,0.9438172574504531,321,scalability,25,5,multithreading load balancing overcome data
+llm,random,5,0.9867637346118726,-0.013164211243355983,0.9795549539639071,321,scalability,25,5,multithreading load balancing overcome data
+llm,random,5,0.9867637346118726,0.007796046515126442,0.98676144362627,321,scalability,25,5,multithreading load balancing overcome data
+dm_projector,intrinsic,5,0.7945298591512292,0.6669990057618107,0.4843830267055594,321,scalability,25,5,multithreading load balancing overcome data
+dm_projector,random,5,0.7945298591512292,0.06625504328274856,0.6038748031815743,321,scalability,25,5,multithreading load balancing overcome data
+dm_projector,random,5,0.7945298591512292,0.5813798160983981,0.704355144436649,321,scalability,25,5,multithreading load balancing overcome data
+dm_projector,random,5,0.7945298591512292,0.13909681089990655,0.7934440169178841,321,scalability,25,5,multithreading load balancing overcome data
+dm_projector,intrinsic,5,0.07150911869565024,0.0016078236233648818,-0.044803158481875216,321,usability,25,5,none
+dm_projector,random,5,0.07150911869565024,0.005573587902252403,0.013267979647037652,321,usability,25,5,none
+dm_projector,random,5,0.07150911869565024,0.011699536181273652,-0.07972900606693017,321,usability,25,5,none
+dm_projector,random,5,0.07150911869565024,0.003630195660954738,-0.005047952717841225,321,usability,25,5,none
+llm,self,4,0.9976784991035232,0.9513847505041596,0.7304601094338075,323,performance,25,5,poll second maximum every second
+llm,random,4,0.9976784991035232,-0.0016976333040665814,0.9976782897820292,323,performance,25,5,poll second maximum every second
+llm,random,4,0.9976784991035232,0.3804145830301472,0.05593051933512716,323,performance,25,5,poll second maximum every second
+llm,random,4,0.9976784991035232,0.004931205306945019,0.9976783771130632,323,performance,25,5,poll second maximum every second
+dm_projector,intrinsic,5,0.8152255687681758,0.37170397714606535,0.2024931737857768,323,performance,25,5,poll second maximum every second
+dm_projector,random,5,0.8152255687681758,-0.06032520330968738,0.7570708882115373,323,performance,25,5,poll second maximum every second
+dm_projector,random,5,0.8152255687681758,0.17107587911801803,0.564035639440962,323,performance,25,5,poll second maximum every second
+dm_projector,random,5,0.8152255687681758,0.3913669083088704,0.742735735864346,323,performance,25,5,poll second maximum every second
+llm,self,2,0.9506250223460718,0.9506249805163377,0.9254351309986015,326,fault_tolerance,14,3,fault avoidance
+llm,random,2,0.9506250223460718,0.8578165478227218,0.9506250031216088,326,fault_tolerance,14,3,fault avoidance
+llm,random,2,0.9506250223460718,0.15250708996856444,0.9506247631067137,326,fault_tolerance,14,3,fault avoidance
+llm,random,2,0.9506250223460718,0.02412518666564245,0.9506248734635193,326,fault_tolerance,14,3,fault avoidance
+dm_projector,intrinsic,3,0.07435255735499618,0.06943615560973462,0.05757826905331391,326,fault_tolerance,14,3,fault avoidance
+dm_projector,random,3,0.07435255735499618,-0.03229383161569491,0.0715465075870087,326,fault_tolerance,14,3,fault avoidance
+dm_projector,random,3,0.07435255735499618,0.06942971597560046,-0.002988818195675022,326,fault_tolerance,14,3,fault avoidance
+dm_projector,random,3,0.07435255735499618,0.03735597821100083,0.07154650743967958,326,fault_tolerance,14,3,fault avoidance
+llm,self,3,4.6763496959525455e-09,-1.228827350666641e-08,2.466606270518064e-09,326,performance,14,3,none of the provided words show that the requirement concerns performance the requirement is more related to robustness and fault avoidance
+llm,random,3,4.6763496959525455e-09,-2.4575794272953113e-08,-9.25175094893192e-09,326,performance,14,3,none of the provided words show that the requirement concerns performance the requirement is more related to robustness and fault avoidance
+llm,random,3,4.6763496959525455e-09,-1.26798487861785e-08,-8.022878947900313e-09,326,performance,14,3,none of the provided words show that the requirement concerns performance the requirement is more related to robustness and fault avoidance
+llm,random,3,4.6763496959525455e-09,-1.9893677246899907e-09,-9.142122868637296e-09,326,performance,14,3,none of the provided words show that the requirement concerns performance the requirement is more related to robustness and fault avoidance
+dm_projector,intrinsic,3,0.017886751818603695,0.005464949369547537,-0.03543660602205756,326,performance,14,3,none of the provided words show that the requirement concerns performance the requirement is more related to robustness and fault avoidance
+dm_projector,random,3,0.017886751818603695,-2.867811136903972e-05,-0.005022056709106673,326,performance,14,3,none of the provided words show that the requirement concerns performance the requirement is more related to robustness and fault avoidance
+dm_projector,random,3,0.017886751818603695,0.0020330097088457275,-0.01982485725344468,326,performance,14,3,none of the provided words show that the requirement concerns performance the requirement is more related to robustness and fault avoidance
+dm_projector,random,3,0.017886751818603695,0.0061272559275666084,-0.0002569714682718674,326,performance,14,3,none of the provided words show that the requirement concerns performance the requirement is more related to robustness and fault avoidance
+llm,self,4,0.3341505158530753,0.33414984349820553,0.33415050652529504,328,performance,19,4,minimum million per year
+llm,random,4,0.3341505158530753,0.334144906022736,0.3341480487525952,328,performance,19,4,minimum million per year
+llm,random,4,0.3341505158530753,0.2479599245025254,0.3341502964651133,328,performance,19,4,minimum million per year
+llm,random,4,0.3341505158530753,0.296157693939906,0.33415048587832186,328,performance,19,4,minimum million per year
+dm_projector,intrinsic,4,0.23626031957265017,0.19443454369879198,-0.01894526219248935,328,performance,19,4,minimum million per year
+dm_projector,random,4,0.23626031957265017,0.12911444173094122,0.1490356026591813,328,performance,19,4,minimum million per year
+dm_projector,random,4,0.23626031957265017,0.05342652639233797,0.20413085330806946,328,performance,19,4,minimum million per year
+dm_projector,random,4,0.23626031957265017,0.014665507426700974,0.19524247453538146,328,performance,19,4,minimum million per year
+llm,self,4,0.033267443279336985,0.03326703950908074,0.03326742918326623,328,scalability,19,4,minimum million per year
+llm,random,4,0.033267443279336985,0.03290537540121245,0.03326743335515418,328,scalability,19,4,minimum million per year
+llm,random,4,0.033267443279336985,0.033266789192418565,0.03326657566674387,328,scalability,19,4,minimum million per year
+llm,random,4,0.033267443279336985,0.030710282555058525,0.03326742799601813,328,scalability,19,4,minimum million per year
+dm_projector,intrinsic,4,0.6982000105246126,0.48490065303595087,0.31017928273896656,328,scalability,19,4,minimum million per year
+dm_projector,random,4,0.6982000105246126,0.6031827441016439,0.6888851130994484,328,scalability,19,4,minimum million per year
+dm_projector,random,4,0.6982000105246126,0.5623295177365863,0.6957139305524722,328,scalability,19,4,minimum million per year
+dm_projector,random,4,0.6982000105246126,-0.2533200846949317,0.6958039948704332,328,scalability,19,4,minimum million per year
+llm,self,4,1.4276118655240982e-07,-4.395454491934885e-05,-3.1117279381635726e-05,333,maintainability,19,4,accommodate new technology without
+llm,random,4,1.4276118655240982e-07,-5.881067027097112e-07,-0.022397945430404038,333,maintainability,19,4,accommodate new technology without
+llm,random,4,1.4276118655240982e-07,1.274787478562353e-08,-6.81970058279131e-05,333,maintainability,19,4,accommodate new technology without
+llm,random,4,1.4276118655240982e-07,-5.128145292956448e-07,-4.3015131426582226e-07,333,maintainability,19,4,accommodate new technology without
+dm_projector,intrinsic,4,0.7057726832017454,0.37273934475319986,0.66396958662475,333,maintainability,19,4,accommodate new technology without
+dm_projector,random,4,0.7057726832017454,0.3462583336133913,0.6898402652229682,333,maintainability,19,4,accommodate new technology without
+dm_projector,random,4,0.7057726832017454,0.4307443373859837,0.6010789335317587,333,maintainability,19,4,accommodate new technology without
+dm_projector,random,4,0.7057726832017454,-0.016945116368513813,0.6969164236483882,333,maintainability,19,4,accommodate new technology without
+llm,self,1,0.5578010846593933,0.16399359555963638,0.5578010709874198,333,portability,19,4,platform accommodate
+llm,random,1,0.5578010846593933,-0.0701581715869094,0.5577998908486307,333,portability,19,4,platform accommodate
+llm,random,1,0.5578010846593933,0.13381304273365058,0.5578010429256892,333,portability,19,4,platform accommodate
+llm,random,1,0.5578010846593933,-0.2192834441515652,0.5577999284166204,333,portability,19,4,platform accommodate
+dm_projector,intrinsic,4,0.9202980850111944,0.712105340320271,0.8342732305228897,333,portability,19,4,platform accommodate
+dm_projector,random,4,0.9202980850111944,0.06996456572201237,0.9152582163149683,333,portability,19,4,platform accommodate
+dm_projector,random,4,0.9202980850111944,0.08404689019724632,0.9159852182031601,333,portability,19,4,platform accommodate
+dm_projector,random,4,0.9202980850111944,0.10645489068932434,0.9196410361620426,333,portability,19,4,platform accommodate
+llm,self,3,0.016587699695600554,-0.1630220895893521,0.016584741494965322,337,look_and_feel,20,4,ibm ccr logo
+llm,random,3,0.016587699695600554,0.01273818145295961,0.01651556888576889,337,look_and_feel,20,4,ibm ccr logo
+llm,random,3,0.016587699695600554,0.010805274240492706,0.016575289099176334,337,look_and_feel,20,4,ibm ccr logo
+llm,random,3,0.016587699695600554,0.0014473577286995103,0.016587662656861856,337,look_and_feel,20,4,ibm ccr logo
+dm_projector,intrinsic,4,0.7970049143051001,0.6819339767666486,-0.18029968675317964,337,look_and_feel,20,4,ibm ccr logo
+dm_projector,random,4,0.7970049143051001,0.03191923803515884,0.15199816396194166,337,look_and_feel,20,4,ibm ccr logo
+dm_projector,random,4,0.7970049143051001,-0.005846899652159121,0.5228308615020358,337,look_and_feel,20,4,ibm ccr logo
+dm_projector,random,4,0.7970049143051001,0.04167832625079193,0.6549709330539015,337,look_and_feel,20,4,ibm ccr logo
+llm,self,2,3.034174114228335e-08,-1.1668372753551488e-08,1.9981656695887024e-08,341,look_and_feel,29,6,mouse keyboard
+llm,random,2,3.034174114228335e-08,1.2103549053776675e-08,-1.2479792802923452e-08,341,look_and_feel,29,6,mouse keyboard
+llm,random,2,3.034174114228335e-08,8.99186827008111e-09,-3.0586854660154e-07,341,look_and_feel,29,6,mouse keyboard
+llm,random,2,3.034174114228335e-08,1.1252617061226462e-08,-5.015703416587506e-08,341,look_and_feel,29,6,mouse keyboard
+dm_projector,intrinsic,6,0.25729786792258713,0.09637114705371386,-0.14754768304620353,341,look_and_feel,29,6,mouse keyboard
+dm_projector,random,6,0.25729786792258713,0.02713186680627619,-0.04164321553184863,341,look_and_feel,29,6,mouse keyboard
+dm_projector,random,6,0.25729786792258713,-0.09594401593283214,0.1745164638100215,341,look_and_feel,29,6,mouse keyboard
+dm_projector,random,6,0.25729786792258713,-0.1517855993571604,-0.07658724426990382,341,look_and_feel,29,6,mouse keyboard
+llm,self,5,0.49394830454780286,0.2383652018635498,-0.5060263696035598,341,usability,29,6,point and click selection navigation activated selected
+llm,random,5,0.49394830454780286,0.4883621045565569,0.49394732017553167,341,usability,29,6,point and click selection navigation activated selected
+llm,random,5,0.49394830454780286,0.3801546067247394,0.49393091926528643,341,usability,29,6,point and click selection navigation activated selected
+llm,random,5,0.49394830454780286,-0.39463726297475316,0.49166578124180793,341,usability,29,6,point and click selection navigation activated selected
+dm_projector,intrinsic,6,0.3658519462462945,0.1657936353725726,0.04377765271267775,341,usability,29,6,point and click selection navigation activated selected
+dm_projector,random,6,0.3658519462462945,-0.04189352442029409,0.2759149160200419,341,usability,29,6,point and click selection navigation activated selected
+dm_projector,random,6,0.3658519462462945,-0.014293258531441144,0.23253528271036952,341,usability,29,6,point and click selection navigation activated selected
+dm_projector,random,6,0.3658519462462945,0.20628649111072925,0.18546813171740406,341,usability,29,6,point and click selection navigation activated selected
+llm,self,5,0.3538598257243432,-0.06189308135683774,0.35372240399385446,343,operability,24,5,one button click one button click after selecting
+llm,random,5,0.3538598257243432,0.02384676532369212,0.35385935991247097,343,operability,24,5,one button click one button click after selecting
+llm,random,5,0.3538598257243432,0.008560532769149642,0.35385912637252953,343,operability,24,5,one button click one button click after selecting
+llm,random,5,0.3538598257243432,0.023006190352282463,0.35325117200199835,343,operability,24,5,one button click one button click after selecting
+dm_projector,intrinsic,5,0.10945410269368515,0.0690372699926359,-0.1053781497626703,343,operability,24,5,one button click one button click after selecting
+dm_projector,random,5,0.10945410269368515,0.06021638120284841,-0.19328604110827852,343,operability,24,5,one button click one button click after selecting
+dm_projector,random,5,0.10945410269368515,-0.026908876539368923,0.03478433150395556,343,operability,24,5,one button click one button click after selecting
+dm_projector,random,5,0.10945410269368515,0.04883045962739684,0.01446559669625029,343,operability,24,5,one button click one button click after selecting
+llm,self,5,0.8584086884716654,-0.021113688894905613,-0.06561565060027452,343,usability,24,5,easy to generate one button click exported
+llm,random,5,0.8584086884716654,0.8583479908594064,0.6739581474755258,343,usability,24,5,easy to generate one button click exported
+llm,random,5,0.8584086884716654,0.05841279883069872,0.8584085219094421,343,usability,24,5,easy to generate one button click exported
+llm,random,5,0.8584086884716654,0.857003263704357,0.8569079866735501,343,usability,24,5,easy to generate one button click exported
+dm_projector,intrinsic,5,0.1584778024367552,0.0834995324352155,-0.3441997744120335,343,usability,24,5,easy to generate one button click exported
+dm_projector,random,5,0.1584778024367552,0.05780549677382536,0.0684663548793346,343,usability,24,5,easy to generate one button click exported
+dm_projector,random,5,0.1584778024367552,-0.03758574230399045,0.10407301171549724,343,usability,24,5,easy to generate one button click exported
+dm_projector,random,5,0.1584778024367552,0.05928933684119796,-0.0596744659147492,343,usability,24,5,easy to generate one button click exported
+llm,self,3,1.246211638011888e-07,1.0551218206523781e-08,1.0885904504420077e-07,348,scalability,31,6,ccr management outside
+llm,random,3,1.246211638011888e-07,8.082158898112482e-08,4.065824192757872e-08,348,scalability,31,6,ccr management outside
+llm,random,3,1.246211638011888e-07,-3.552777908152199e-07,1.2000694083431222e-07,348,scalability,31,6,ccr management outside
+llm,random,3,1.246211638011888e-07,5.757492130477876e-08,-4.010806573638451e-06,348,scalability,31,6,ccr management outside
+dm_projector,intrinsic,6,0.2877298028416139,0.20952866458310812,0.25087651928135035,348,scalability,31,6,ccr management outside
+dm_projector,random,6,0.2877298028416139,0.027103524580224525,0.2832692631418805,348,scalability,31,6,ccr management outside
+dm_projector,random,6,0.2877298028416139,0.060891710704477825,0.28655631606041765,348,scalability,31,6,ccr management outside
+dm_projector,random,6,0.2877298028416139,-0.04091877503687763,0.28670059337041703,348,scalability,31,6,ccr management outside
+llm,self,3,6.497411368599783e-09,-3.7549312190472886e-09,-8.193378046822687e-09,348,usability,31,6,ccr management outside
+llm,random,3,6.497411368599783e-09,4.9739369626827146e-11,-3.4282201862890614e-07,348,usability,31,6,ccr management outside
+llm,random,3,6.497411368599783e-09,4.118972060896856e-10,-1.2057523726692646e-06,348,usability,31,6,ccr management outside
+llm,random,3,6.497411368599783e-09,-2.8824678999879985e-10,-2.3166235425581543e-08,348,usability,31,6,ccr management outside
+dm_projector,intrinsic,6,0.11336498566613509,0.051366826402676626,-0.16247881591698085,348,usability,31,6,ccr management outside
+dm_projector,random,6,0.11336498566613509,-0.04789947696568739,0.03429347179894972,348,usability,31,6,ccr management outside
+dm_projector,random,6,0.11336498566613509,0.059839596034510285,0.006472816765032863,348,usability,31,6,ccr management outside
+dm_projector,random,6,0.11336498566613509,0.014273866637936727,-0.005845714612968719,348,usability,31,6,ccr management outside
+llm,self,2,6.985945658951488e-09,2.2113651977905134e-09,-0.00016914121595891407,350,look_and_feel,39,8,user interface
+llm,random,2,6.985945658951488e-09,-9.29731373877866e-09,-1.8682646363259144e-07,350,look_and_feel,39,8,user interface
+llm,random,2,6.985945658951488e-09,-5.4684665188437165e-09,-1.0821423688772187e-09,350,look_and_feel,39,8,user interface
+llm,random,2,6.985945658951488e-09,-1.366481485242835e-09,-7.104804964158833e-08,350,look_and_feel,39,8,user interface
+dm_projector,intrinsic,8,0.4807845825174745,0.04274151637685192,0.01244219829782861,350,look_and_feel,39,8,user interface
+dm_projector,random,8,0.4807845825174745,-0.021734159987141843,0.30513822555777237,350,look_and_feel,39,8,user interface
+dm_projector,random,8,0.4807845825174745,0.017635628065443776,0.2505457098455359,350,look_and_feel,39,8,user interface
+dm_projector,random,8,0.4807845825174745,-0.018484734158456306,0.26454832585359733,350,look_and_feel,39,8,user interface
+llm,self,8,0.004153977892299395,0.003952422090862281,-0.008037627896132295,350,operability,39,8,export files user interface buttons reports xls 123 formats
+llm,random,8,0.004153977892299395,0.0020266777024352356,0.004150999900241525,350,operability,39,8,export files user interface buttons reports xls 123 formats
+llm,random,8,0.004153977892299395,0.0040463388722746475,0.004149513131864064,350,operability,39,8,export files user interface buttons reports xls 123 formats
+llm,random,8,0.004153977892299395,0.00392335864072619,0.0016613746770864123,350,operability,39,8,export files user interface buttons reports xls 123 formats
+dm_projector,intrinsic,8,0.7864751500421526,0.051514107068344916,0.1911984610896601,350,operability,39,8,export files user interface buttons reports xls 123 formats
+dm_projector,random,8,0.7864751500421526,-0.03184768975063945,0.4745223017659858,350,operability,39,8,export files user interface buttons reports xls 123 formats
+dm_projector,random,8,0.7864751500421526,0.11273769028176972,0.04823976121480167,350,operability,39,8,export files user interface buttons reports xls 123 formats
+dm_projector,random,8,0.7864751500421526,-0.05483391478457478,0.46220644506291003,350,operability,39,8,export files user interface buttons reports xls 123 formats
+llm,self,5,0.9999998087515007,3.3949499307350806e-06,7.880261486570284e-06,353,security,25,5,authorized ccr authenticated ibm intranet
+llm,random,5,0.9999998087515007,5.730628656053227e-07,0.8695647438668701,353,security,25,5,authorized ccr authenticated ibm intranet
+llm,random,5,0.9999998087515007,1.842320187517288e-07,0.9999987123628715,353,security,25,5,authorized ccr authenticated ibm intranet
+llm,random,5,0.9999998087515007,3.358296640776359e-08,0.9999943130045621,353,security,25,5,authorized ccr authenticated ibm intranet
+dm_projector,intrinsic,5,0.9909396349907487,0.10057864381211878,0.003860990648776541,353,security,25,5,authorized ccr authenticated ibm intranet
+dm_projector,random,5,0.9909396349907487,0.028184499353199555,0.11464050299899309,353,security,25,5,authorized ccr authenticated ibm intranet
+dm_projector,random,5,0.9909396349907487,0.0006528187612238057,0.9682627338486635,353,security,25,5,authorized ccr authenticated ibm intranet
+dm_projector,random,5,0.9909396349907487,0.014923165213397427,0.8606798533906894,353,security,25,5,authorized ccr authenticated ibm intranet
+llm,self,5,0.9999929744314527,7.800607216390532e-05,-3.0435572933029675e-06,354,security,27,5,not allow automatic logins by any user
+llm,random,5,0.9999929744314527,-1.268886997696228e-06,0.9998060468628176,354,security,27,5,not allow automatic logins by any user
+llm,random,5,0.9999929744314527,0.03703673952401232,0.9999917703667764,354,security,27,5,not allow automatic logins by any user
+llm,random,5,0.9999929744314527,0.010333299403351481,0.9999924929247865,354,security,27,5,not allow automatic logins by any user
+dm_projector,intrinsic,5,0.9614345698217109,0.02508544635416554,0.6148395845658486,354,security,27,5,not allow automatic logins by any user
+dm_projector,random,5,0.9614345698217109,-0.007769036472127011,0.619264634734102,354,security,27,5,not allow automatic logins by any user
+dm_projector,random,5,0.9614345698217109,0.0264382735692148,0.09958973024260398,354,security,27,5,not allow automatic logins by any user
+dm_projector,random,5,0.9614345698217109,0.14521542479251182,0.8953386001545096,354,security,27,5,not allow automatic logins by any user
+llm,self,4,9.748209401152195e-07,-1.5420425281218888e-06,9.592698848632391e-07,358,look_and_feel,20,4,action items navigation buttons
+llm,random,4,9.748209401152195e-07,9.217392823737374e-07,1.801961681511136e-07,358,look_and_feel,20,4,action items navigation buttons
+llm,random,4,9.748209401152195e-07,3.8454245360269574e-07,9.463046760061531e-07,358,look_and_feel,20,4,action items navigation buttons
+llm,random,4,9.748209401152195e-07,3.3686254424508197e-07,-4.672676353222126e-07,358,look_and_feel,20,4,action items navigation buttons
+dm_projector,intrinsic,4,0.9426351999332999,0.01529059359635676,0.22612687352631833,358,look_and_feel,20,4,action items navigation buttons
+dm_projector,random,4,0.9426351999332999,0.03279764998694845,0.36792551500005766,358,look_and_feel,20,4,action items navigation buttons
+dm_projector,random,4,0.9426351999332999,0.00161386854517942,0.5306461468056429,358,look_and_feel,20,4,action items navigation buttons
+dm_projector,random,4,0.9426351999332999,0.040842331408953214,0.1790064079471546,358,look_and_feel,20,4,action items navigation buttons
+llm,self,4,0.007809945119275513,0.0078098805915842034,-0.6756830024672299,358,usability,20,4,action items navigation buttons
+llm,random,4,0.007809945119275513,0.007809764568893003,-0.049872982003756644,358,usability,20,4,action items navigation buttons
+llm,random,4,0.007809945119275513,0.006868003640455379,0.0078093712684292995,358,usability,20,4,action items navigation buttons
+llm,random,4,0.007809945119275513,0.0002299198613386899,0.007809912639343334,358,usability,20,4,action items navigation buttons
+dm_projector,intrinsic,4,0.2389540738411289,0.08787073658058622,-0.1596340757721986,358,usability,20,4,action items navigation buttons
+dm_projector,random,4,0.2389540738411289,0.09427517076779954,0.06288595952854362,358,usability,20,4,action items navigation buttons
+dm_projector,random,4,0.2389540738411289,-0.05586992946417338,0.18829076986325724,358,usability,20,4,action items navigation buttons
+dm_projector,random,4,0.2389540738411289,-0.05260498283018808,0.11511470631594989,358,usability,20,4,action items navigation buttons
+llm,self,1,0.9983011680437647,0.9964812465357795,-0.00016843660083765144,363,availability,13,3,downtime availability
+llm,random,1,0.9983011680437647,-0.001031788891323604,0.9983008698852175,363,availability,13,3,downtime availability
+llm,random,1,0.9983011680437647,0.1063496074794551,0.9983009705029618,363,availability,13,3,downtime availability
+llm,random,1,0.9983011680437647,0.03479574024947685,0.9983011416474858,363,availability,13,3,downtime availability
+dm_projector,intrinsic,3,0.788288963401813,0.7421251951042294,0.20724421837969842,363,availability,13,3,downtime availability
+dm_projector,random,3,0.788288963401813,0.7429007616659243,0.4494721641746384,363,availability,13,3,downtime availability
+dm_projector,random,3,0.788288963401813,-0.07939909341095508,0.740888142593674,363,availability,13,3,downtime availability
+dm_projector,random,3,0.788288963401813,0.1602126394886706,0.6887547544764825,363,availability,13,3,downtime availability
+llm,self,2,0.0015243453397254148,-0.0009371996509165178,0.0015077348324212523,364,operability,9,2,web application
+llm,random,2,0.0015243453397254148,0.0015056841525398553,0.001522482483034182,364,operability,9,2,web application
+llm,random,2,0.0015243453397254148,0.0006313727056087105,0.001522820029037668,364,operability,9,2,web application
+llm,random,2,0.0015243453397254148,-0.0002554502116361773,0.0015234443312056836,364,operability,9,2,web application
+dm_projector,intrinsic,2,0.8038735308063327,0.2315458894307484,0.1475002759806947,364,operability,9,2,web application
+dm_projector,random,2,0.8038735308063327,0.4606154783383583,0.04134082627711155,364,operability,9,2,web application
+dm_projector,random,2,0.8038735308063327,0.19898315825680268,0.5150930465778483,364,operability,9,2,web application
+dm_projector,random,2,0.8038735308063327,0.09931255839572117,0.23457510059696507,364,operability,9,2,web application
+llm,self,3,3.747376710095817e-08,3.115932237914334e-09,-3.6245955931254623e-07,367,maintainability,20,4,3am 6am cst wednesday
+llm,random,3,3.747376710095817e-08,-1.1624619899572141e-07,-3.2128820272068303e-07,367,maintainability,20,4,3am 6am cst wednesday
+llm,random,3,3.747376710095817e-08,-1.5071419917105448e-07,-1.0526300776031226e-06,367,maintainability,20,4,3am 6am cst wednesday
+llm,random,3,3.747376710095817e-08,1.0698806666222422e-08,-1.3974085304193154e-06,367,maintainability,20,4,3am 6am cst wednesday
+dm_projector,intrinsic,4,0.24471028714607168,0.23068336455150606,-0.19377613508051067,367,maintainability,20,4,3am 6am cst wednesday
+dm_projector,random,4,0.24471028714607168,0.11397713888960684,0.22080482082353103,367,maintainability,20,4,3am 6am cst wednesday
+dm_projector,random,4,0.24471028714607168,-0.1864195351999795,0.22080665820787113,367,maintainability,20,4,3am 6am cst wednesday
+dm_projector,random,4,0.24471028714607168,0.2314184213715672,0.09963867714662569,367,maintainability,20,4,3am 6am cst wednesday

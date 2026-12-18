@@ -1,0 +1,1211 @@
+% =====================================================================
+%  Journal extension of the FISAT 2026 paper -- DRAFT v0.1 (13 Dec 2026)
+%  Generic article class: port into the target journal's template
+%  (EAI Endorsed Transactions) before submission.
+%  Every number in this draft comes from reports/ext_a, reports/ext_b,
+%  reports/ext_c. Red [TODO] marks are open items (see paper/journal/README.md).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{natbib}
+\bibliographystyle{plainnat}
+\setcitestyle{numbers,square}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2\rangle}
+\newcommand{\R}{\mathbb{R}}
+\newtheorem{proposition}{Proposition}
+
+\title{Beyond Metaphor: Testing Quantum Label Geometry and Born-Rule Output
+Layers for Multi-label Classification of Non-Functional Requirements}
+
+\author{Nguyen Hoang Phuc$^{1,*}$ \and Nguyen Le Quynh Giang$^{1}$ \and
+Le Doan Gia Hung$^{1}$ \and Lai Duc Hung$^{1}$\\[2pt]
+{\small $^{1}$FPT University, Ho Chi Minh City, Vietnam}\\
+{\small $^{*}$Corresponding author}\\
+{\small \todo{confirm author list and order for the journal version}}}
+
+\date{Draft v0.1 -- 13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Quantum-inspired classifiers of software requirements often use quantum
+vocabulary for what is mathematically a cosine similarity. This paper extends
+our conference model of multi-label non-functional requirement (NFR)
+classification and tests, in three directions, whether the quantum structure
+does any work. \emph{(A)~Label geometry}: every NFR label becomes a low-rank
+density matrix or projector over LLM embeddings, with sub-senses initialised
+from ISO/IEC~25010; the conference model is the special case of one sub-sense.
+\emph{(B)~Is labelling quantum-like?} Six open LLMs judged 120 requirements
+under both question orders and a conjunction condition (50{,}400 responses).
+\emph{(C)~Born-rule output layer}: LoRA-tuned 0.5B and 1.5B LLMs end in
+disjoint label subspaces instead of a linear layer.
+
+Evaluation used two multi-label datasets, three encoders, repeated
+cross-validation and Bayesian (including hierarchical) tests. In~(A) the
+density-matrix model clearly beats the conference model and equals logistic
+regression on the same embeddings when data are plentiful. With two examples
+per label, the ISO-initialised projector is best in all four configurations
+(pooled $+0.09$ Macro-F1, $P(\delta_0>0)\approx0.9$). That gain comes from ISO
+knowledge encoded as a subspace: without the prior the projector is worse.
+Default training collapses the sub-senses, which carry meaning only under
+regularisation.
+
+In~(B), order effects and conjunction fallacies are robust, and the QQ
+equality holds in aggregate. Item-level and mixed-effects analyses, however,
+show a simple position bias, and quantum models fit worse than classical ones.
+
+In~(C), a Born layer with log-odds calibration is at least as accurate and as
+well calibrated as a linear layer. It is the only layer that removes a label
+completely without changing any other. Its token explanations are no more
+faithful than a linear model's or an LLM's self-explanations.
+
+Quantum structure helps where a structured prior and exact subspace operations
+matter, not as a general accuracy or explainability advantage.
+\end{abstract}
+
+\noindent\textbf{Keywords:} requirements engineering; non-functional
+requirements; multi-label classification; quantum-inspired models; density
+matrix; quantum cognition; question-order effect; large language models;
+explainability; concept erasure.
+
+% ---------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Non-functional requirements (NFRs) constrain how a system must behave: how
+secure, fast, available, usable or maintainable it must be. One requirement
+often concerns several quality attributes at once. ``Payment data must be
+encrypted and the payment service must recover within one minute'' is both
+a security and an availability requirement. NFR classification is therefore
+naturally multi-label~\cite{tsoumakas2007multilabel,zhang2014review}, and
+the overlap between labels is a property of the domain, not noise.
+
+In the conference version of this work~\cite{phuc2026fisat} we proposed an
+intrinsically explainable \emph{quantum-inspired} multi-label classifier.
+Requirements were normalised states, labels were projection directions, label
+scores were squared projection amplitudes, and a label interference matrix
+coupled the labels. That paper was candid about the limits of the approach.
+The model was competitive with TF-IDF baselines but not with Sentence-BERT.
+In addition, its decision rule mostly reduced to cosine ranking. The question
+a reviewer asks of any such model is the one in our title: \emph{is the
+quantum formalism more than a metaphor?}
+
+This article answers that question empirically, in three directions that
+correspond to three places where quantum structure could in principle matter.
+
+\begin{description}
+  \item[Direction A -- label geometry.] A label such as \textsc{Security} is
+  not one direction. It has several sub-senses (confidentiality, integrity,
+  authenticity, \dots), which ISO/IEC~25010~\cite{iso25010} lists explicitly. A
+  density matrix (a weighted mixture of sub-sense projectors) represents
+  exactly this. We ask whether such a representation, initialised from the
+  standard, helps, particularly when labelled data are scarce.
+  \item[Direction B -- is labelling itself quantum-like?] Quantum models of
+  cognition predict that the order of questions matters, with a specific
+  parameter-free constraint (the QQ equality~\cite{wang2013qq}). They also
+  predict that conjunction judgements can exceed their constituents. If
+  annotators (human or LLM) behave this way when assigning NFR labels, a
+  quantum probability model is a principled description of the labels, not
+  only of the classifier.
+  \item[Direction C -- Born-rule output layer.] We replace the linear output
+  layer of a fine-tuned LLM by disjoint label subspaces and the Born rule. We
+  ask whether accuracy is preserved and whether calibration and faithfulness
+  improve. We also ask whether the subspace structure supports exact concept
+  erasure.
+\end{description}
+
+\paragraph{Research questions.}
+\begin{itemize}
+  \item[\textbf{RQ1}] Does a density-matrix label model over LLM embeddings
+  outperform the conference model and strong classical baselines, in full-data
+  and few-shot regimes, and what does the ISO/IEC~25010 prior contribute?
+  \item[\textbf{RQ2}] Are the token-level explanations obtained from the Born
+  decomposition faithful?
+  \item[\textbf{RQ3}] Do NFR labelling judgements show question-order effects,
+  the QQ equality and conjunction fallacies, and does a quantum model fit
+  them better than classical models?
+  \item[\textbf{RQ4}] Does a Born-rule output layer preserve accuracy while
+  improving calibration, faithfulness or erasability compared with a linear
+  layer on the same backbone?
+\end{itemize}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item A density-matrix and projector label model with an \emph{anchored},
+  mean-centred state space. The anchor removes the sign blindness of the Born
+  rule. ISO/IEC~25010 sub-sense initialisation, gradient refinement and an
+  exact token decomposition are included. The model provably contains the
+  conference model as the special case $k{=}1$ (Section~\ref{sec:method-a}).
+  \item A controlled evaluation: two multi-label datasets, one single-label
+  dataset, three encoders, 10$\times$10 (or 3$\times$10) cross-validation,
+  10-repeat few-shot protocols, SetFit and embedding baselines, and Bayesian
+  correlated $t$-tests with a region of practical equivalence
+  (Section~\ref{sec:results-a}).
+  \item A faithfulness audit of intrinsic explanations with ERASER metrics,
+  including linear models that share the same exactness property
+  (Section~\ref{sec:eraser}).
+  \item A question-order and conjunction study of NFR labelling with six open
+  LLMs, released as a reusable protocol for human participants
+  (Section~\ref{sec:results-b}).
+  \item A Born-rule output layer for LoRA-fine-tuned LLMs, with a proof that
+  subspace erasure has no side effects and an empirical comparison with a
+  linear head (Section~\ref{sec:results-c}).
+  \item Negative and mixed results reported as such: where the quantum model is
+  equivalent or worse, we say so (Section~\ref{sec:discussion}).
+\end{enumerate}
+
+\paragraph{Relation to the conference paper.}
+The conference paper~\cite{phuc2026fisat} used TF-IDF and Sentence-BERT
+features, rank-one label directions and a single dataset (NICE). All of
+Directions A--C, the second multi-label dataset, the LLM encoders, the
+Bayesian analysis, the ERASER audit and the LLM survey are new. The conference
+model is reproduced here as a baseline (\texttt{fisat\_hybrid\_tfidf}) and as
+the special case \texttt{dm\_k1\_fisat}. \todo{check the journal's required
+percentage of new material and add the formal statement it asks for.}
+
+% ---------------------------------------------------------------------
+\section{Background and related work}
+\label{sec:related}
+
+\paragraph{NFR classification.}
+Automatic NFR classification dates back at least to
+Cleland-Huang et al.~\cite{clelandhuang2007automated}, using the PROMISE NFR
+corpus. Feature-engineered and word-embedding classifiers
+followed~\cite{kurtanovic2017automatically,dalpiaz2019requirements}, then
+fine-tuned transformers such as NoRBERT~\cite{hey2020norbert}, and more
+recently zero-shot classification with language
+models~\cite{alhoshan2023zeroshot}. Most of this work is single-label, and
+almost all of it treats labels as unstructured classes. The NICE
+dataset~\cite{nice_dataset,nice_preprint} relabels PROMISE requirements in a
+multi-label fashion. A recently released ISO/IEC~25010 corpus~\cite{iso25010_dataset}
+labels requirements hierarchically by characteristic and sub-characteristic.
+We use both.
+
+\paragraph{Quantum-inspired models in IR and NLP.}
+Van Rijsbergen~\cite{vanrijsbergen2004geometry} framed information retrieval in
+Hilbert-space terms. Density matrices were used for term dependencies in
+retrieval~\cite{sordoni2013quantum} and for matching and classification in
+neural NLP~\cite{zhang2018quantum,li2019cnm}; Uprety et
+al.~\cite{uprety2020survey} survey the field. A recurring criticism is that
+many such models reduce to familiar linear-algebra operations. Our
+Direction~A makes this explicit: we identify exactly which special case
+equals the classical model and measure what the extra structure adds.
+
+\paragraph{Quantum cognition.}
+Quantum probability has been used to model judgement phenomena that violate
+classical probability~\cite{busemeyer2012book,pothos2013bbs}, such as
+question-order effects~\cite{wang2013qq,wang2014pnas} and the conjunction
+fallacy~\cite{tversky1983conjunction,busemeyer2011conjunction}. Wang and
+Busemeyer~\cite{wang2013qq} derived the QQ equality, a parameter-free
+prediction of the quantum question-order model. It was confirmed in dozens of
+national surveys~\cite{wang2014pnas}. Recent work treats LLMs as participants
+in cognitive experiments~\cite{binz2023gpt3}. To our knowledge, order effects
+and the QQ equality have not been studied for requirement labelling, by humans
+or by LLMs.
+
+\paragraph{Faithfulness, calibration and erasure.}
+ERASER~\cite{deyoung2020eraser} measures the faithfulness of rationales by
+comprehensiveness and sufficiency. Faithfulness and plausibility are
+distinct~\cite{jacovi2020faithful}, and ``intrinsically explainable'' models
+are not automatically faithful. Modern networks are often
+miscalibrated~\cite{guo2017calibration}; Platt scaling~\cite{platt1999} is a
+standard post-hoc fix. Concept erasure removes a concept from a representation
+by linear projection~\cite{ravfogel2020inlp,belrose2023leace}. A Born-rule
+layer with orthogonal label subspaces makes such erasure exact by construction.
+We test whether this matters in practice.
+
+% ---------------------------------------------------------------------
+\section{The conference model and its limits}
+\label{sec:fisat}
+
+In the conference model~\cite{phuc2026fisat} a requirement with embedding
+$x\in\R^d$ is mapped to $\ket{\psi}=x/\lVert x\rVert$. Label $j$ is a unit
+direction $\ket{c_j}$ (the normalised centroid of its positive examples). The
+score is $s_j=\lvert\braket{c_j}{\psi}\rvert^2=\cos^2(x,c_j)$.
+
+Two limits motivate this extension. First, $s_j$ is a monotone function of
+$\lvert\cos(x,c_j)\rvert$. Ranking by $s_j$ therefore equals ranking by
+absolute cosine similarity, and the quantum vocabulary adds no modelling power.
+Second, the Born rule is \emph{sign blind}: a requirement pointing away from
+the \textsc{Security} centroid ($\cos=-1$) gets the same score as one aligned
+with it. With raw sentence embeddings this rarely bites, because all
+embeddings lie in a narrow cone~\cite{ethayarajh2019contextual}. But that same
+anisotropy makes all cosines similar and the scores poorly separated. Removing
+the anisotropy by mean-centring~\cite{mu2018allbutthetop} fixes the separation
+but exposes the sign blindness. The model of Section~\ref{sec:method-a} solves
+both problems.
+
+% ---------------------------------------------------------------------
+\section{Direction A: density-matrix label geometry}
+\label{sec:method-a}
+
+\subsection{Anchored states}
+Let $x\in\R^d$ be an encoder embedding and $\mu$ the mean training embedding.
+We define the state
+\begin{equation}
+  \ket{\psi} \;=\; \frac{1}{\sqrt{1+\beta^2}}
+  \begin{bmatrix} (x-\mu)/\lVert x-\mu\rVert \\ \beta \end{bmatrix}
+  \in \R^{d+1},\qquad \lVert\psi\rVert=1,
+  \label{eq:state}
+\end{equation}
+with anchor $\beta=1$. A label direction $\ket{v}=[u;\,\gamma]$ (also unit
+norm) now has amplitude
+$\braket{v}{\psi}=(\braket{u}{\bar z}+\gamma\beta)/\sqrt{1+\beta^2}$,
+where $\bar z$ is the centred, normalised embedding. Because of the shared
+anchor coordinate, aligned and anti-aligned requirements receive different
+amplitudes. The sign symmetry is broken while the model stays a pure Born-rule
+projection.
+
+\subsection{Labels as density matrices and projectors}
+Each label $j$ has $k$ unit sub-sense vectors $\ket{v_{j1}},\dots,\ket{v_{jk}}$
+and mixture weights $w_{jm}\ge 0$, $\sum_m w_{jm}=1$:
+\begin{equation}
+  \rho_j=\sum_{m=1}^{k} w_{jm}\ket{v_{jm}}\bra{v_{jm}},\qquad
+  s_j(\psi)=\bra{\psi}\rho_j\ket{\psi}=\sum_m w_{jm}\braket{v_{jm}}{\psi}^2\in[0,1].
+  \label{eq:density}
+\end{equation}
+$\rho_j$ is positive semi-definite with unit trace, i.e.\ a mixed state. In the
+\emph{projector} variant we orthonormalise the sub-senses (QR) into
+$Q_j\in\R^{(d+1)\times k}$ and use $P_j=Q_jQ_j^\top$, so
+$s_j=\lVert P_j\psi\rVert^2$. The projector variant also defines
+\emph{sequential} measurements
+$\Pr(a\text{ then }b)=\lVert P_bP_a\psi\rVert^2$. These are
+order-dependent whenever $P_a$ and $P_b$ do not commute, which is the link to
+Direction~B. Scores become probabilities through a per-label monotone
+calibration $p_j=\sigma(a_js_j+b_j)$.
+
+\begin{proposition}[Nesting]
+With $k=1$, $\beta=0$, no centring, the positive-class centroid as the single
+sub-sense and no refinement, Eq.~\eqref{eq:density} equals the conference
+model's score $\cos^2(x,c_j)$.
+\end{proposition}
+\noindent The proof is immediate from Eq.~\eqref{eq:state}--\eqref{eq:density}.
+The special case is implemented as \texttt{dm\_k1\_fisat}, and the equality is
+checked numerically in the test suite.
+
+\subsection{ISO/IEC 25010 initialisation}
+For every label we wrote short paraphrased descriptions of the ISO/IEC~25010
+sub-characteristics that define it. Examples are \textsc{Security}
+$\to$ confidentiality, integrity, authenticity and
+accountability/non-repudiation, and \textsc{Availability} $\to$ availability, uptime schedule and
+recoverability. The descriptions are our own wording, not quotations of the
+standard. Two NICE labels not covered by the standard (\textsc{Legal},
+\textsc{Other}) received hand-written descriptions. Each description is
+encoded with the same encoder.
+
+Initialisation proceeds as follows. The $k$ sub-senses of label $j$ are seeded
+by the ISO descriptions that attract most positive training examples, padded
+by $k$-means++ when there are fewer than $k$. They are then fitted by
+spherical $k$-means on the positive examples, with each centre pulled towards
+its ISO seed with weight $\lambda_{\mathrm{iso}}=0.3$. The variant
+\texttt{dm\_k3\_data} uses the same procedure without ISO seeds.
+
+\subsection{Refinement}
+Starting from the initialisation and Platt-calibrated $(a_j,b_j)$, we jointly
+refine the sub-senses, mixture weights and calibration with Adam (learning
+rate 0.01, 200 full-batch epochs). The loss is binary cross-entropy with
+per-label positive weights (capped at 50) plus an $\ell_2$ penalty (0.1) that
+keeps the normalised sub-senses close to their initialisation. Without
+refinement (\texttt{dm\_k3\_iso\_closedform}) the model loses 0.03--0.09
+Macro-F1 (Table~\ref{tab:full}).
+
+\subsection{Exact token decomposition}
+\label{sec:decomp}
+With a mean-pooling encoder, $x=\frac1T\sum_t h_t$ is linear in the
+contextual token vectors $h_t$. Let
+$c=\sqrt{1+\beta^2}\,\lVert x-\mu\rVert$. Each amplitude splits into token
+terms plus an anchor term:
+\begin{equation}
+  \braket{v_{jm}}{\psi}=\sum_{t=1}^{T}\underbrace{\frac{\langle u_{jm},\,h_t-\mu\rangle}{T\,c}}_{\alpha_{jmt}}
+  +\frac{\gamma_{jm}\beta}{\sqrt{1+\beta^2}},
+\end{equation}
+and therefore
+$s_j=\sum_m w_{jm}\braket{v_{jm}}{\psi}\sum_t\alpha_{jmt}+\text{anchor}$.
+Token $t$ receives
+$\phi_{jt}=\sum_m w_{jm}\braket{v_{jm}}{\psi}\,\alpha_{jmt}$. These
+contributions sum exactly to the score (numerical error $<10^{-9}$ in our
+tests) and are further indexed by sub-sense $m$. This tells us \emph{which}
+sense of \textsc{Security} a token activates. Note, however, that \emph{any}
+model linear in the mean-pooled embedding (e.g.\ logistic regression) admits
+an equally exact decomposition. Exactness is therefore not unique to the
+quantum model; the per-sub-sense indexing is. We return to this in
+Section~\ref{sec:eraser}.
+
+% ---------------------------------------------------------------------
+\section{Direction B: question-order and conjunction study}
+\label{sec:method-b}
+
+\subsection{Materials and conditions}
+We selected five label pairs whose senses plausibly interfere:
+\textsc{Security}$|$\textsc{Usability}, \textsc{Performance}$|$\textsc{Scalability},
+\textsc{Availability}$|$\textsc{Fault tolerance},
+\textsc{Usability}$|$\textsc{Look \& feel} and
+\textsc{Operability}$|$\textsc{Maintainability}. For each pair we drew 24
+NICE requirements: 8 carrying both labels, 6 with only the first, 6 with only
+the second and 4 with neither (topped up round-robin when a stratum was short).
+This gives 120 items. Each item appears in three conditions:
+\textbf{AB} (yes/no on label A, then on B, in the same dialogue),
+\textbf{BA} (reverse order), and \textbf{CONJ} (0--100 ratings of A, of B and
+of ``both A and B''). For human participants the conditions are
+counterbalanced across three Latin-square forms. The materials and instructions
+are released with this paper.
+
+\subsection{LLM participants}
+We queried six open instruction-tuned models locally through Ollama:
+\texttt{qwen2.5:3b}, \texttt{qwen2.5:7b}, \texttt{llama3.2:3b},
+\texttt{phi4-mini}, \texttt{gemma3:4b} and \texttt{mistral:7b}. The system
+prompt asked the model to act as an experienced requirements engineer. Each
+question was a new turn in the same conversation, so the first answer was in
+context when the second question was asked. Each item$\times$condition was
+sampled 10 times at temperature 0.7: 6 models $\times$ 120 items $\times$
+10 samples $\times$ 7 questions (2 in AB, 2 in BA, 3 in CONJ) $=$ 50{,}400
+responses.
+568 responses (1.1\%) could not be parsed, mostly 0--100 ratings from
+\texttt{mistral:7b} and \texttt{phi4-mini} in CONJ, and were excluded.
+
+\subsection{Measures and models}
+\textbf{Order effect} for label A:
+$\Delta_A=\Pr(A{=}\text{yes}\mid A\text{ asked first})-\Pr(A{=}\text{yes}\mid A\text{ asked second})$,
+and analogously $\Delta_B$.
+\textbf{QQ statistic}: the difference between AB and BA in the probability
+that the two answers agree,
+$q=[\Pr_{AB}(yy)+\Pr_{AB}(nn)]-[\Pr_{BA}(yy)+\Pr_{BA}(nn)]$. The quantum
+question-order model predicts $q=0$ for any state and any pair of projectors,
+even when $\Delta\neq0$~\cite{wang2013qq}. Confidence intervals are 95\%
+bootstrap intervals (1{,}000 resamples) over participants (model$\times$sample).
+\textbf{Conjunction fallacy}: a CONJ response commits the fallacy when
+rating$(A\wedge B)>\min(\text{rating}(A),\text{rating}(B))$. We test the excess
+with a one-sided Wilcoxon signed-rank test.
+
+\textbf{Model comparison.} For every label pair we fit three models to the
+eight joint answer frequencies (four per order) by maximum likelihood:
+(i) \emph{classical}: one joint distribution shared by both orders
+(3 parameters); (ii) \emph{saturated order-dependent classical}: a separate
+joint distribution per order (6 parameters); (iii) \emph{2-D quantum}: a real
+state at angle $\theta$ and two rank-one projectors at angles
+$\varphi_A,\varphi_B$ in $\R^2$ (3 parameters), with $\Pr(a,b)=\lVert P_bP_a\psi\rVert^2$. We compare
+models by AIC and BIC.
+
+% ---------------------------------------------------------------------
+\section{Direction C: a Born-rule output layer for LLMs}
+\label{sec:method-c}
+
+Let $h\in\R^H$ be the mean-pooled last hidden state of an LLM. The Born head
+maps it to a state and gives each of the $L$ labels a fixed, disjoint block
+$B_j$ of $r$ coordinates:
+\begin{equation}
+  \psi=\frac{[\,Wh+b;\ \beta\,]}{\lVert[\,Wh+b;\ \beta\,]\rVert}\in\R^{Lr+1},\qquad
+  s_j=\lVert P_j\psi\rVert^2=\sum_{i\in B_j}\psi_i^2,\qquad
+  p_j=\sigma(a_js_j+b_j).
+\end{equation}
+Since the blocks are orthogonal, $\sum_js_j\le1$, and the remainder is the
+weight of the anchor (``none of the labels'') direction. We study two
+calibrations of $s_j$. The \emph{affine} Born head uses
+$p_j=\sigma(a_js_j+b_j)$, as written above. The \emph{log-odds} Born head uses
+\begin{equation}
+  p_j=\sigma\!\big(\mathrm{softplus}(a_j)\,\operatorname{logit}(s_j)+b_j\big),
+  \label{eq:logodds}
+\end{equation}
+which maps $s_j\to0$ to $p_j\to0$ ($s_j$ is clipped to $[10^{-6},1-10^{-6}]$).
+Under the affine head, an erased label keeps $p_j=\sigma(b_j)$.
+
+\begin{proposition}[Exact erasure]
+Erasing label $j$ by $\psi\mapsto(I-P_j)\psi$ (without renormalisation) sets
+$s_j=0$ and leaves $s_i$, hence $p_i$, unchanged for every $i\neq j$. Under the
+log-odds head (Eq.~\eqref{eq:logodds}) the erased label's probability becomes
+$p_j=\sigma(-13.8\,\mathrm{softplus}(a_j)+b_j)\approx0$.
+\end{proposition}
+\begin{proof}
+$P_iP_j=0$ for $i\neq j$, so $P_i(I-P_j)\psi=P_i\psi$.
+\end{proof}
+\noindent A linear head $\ell=Vh$ has no such guarantee. Removing the direction
+of $V_j$ from $h$ changes $\ell_i$ whenever $V_i\not\perp V_j$. Because mean
+pooling is linear, the Born head also admits an exact token decomposition of
+$s_j$, as in Section~\ref{sec:decomp}. The linear head's logit decomposes
+trivially.
+
+\paragraph{Setup.} Backbone Qwen2.5-0.5B~\cite{qwen2025report} in bfloat16 with
+LoRA~\cite{hu2022lora} (rank 8, on the query/key/value/output projections),
+$r=4$ dimensions per label and $\beta=1$. Training uses BCE with per-label positive weights (capped at 20), learning rate
+$2\times10^{-4}$, batch size 8, 8 epochs and maximum length 96 tokens. The
+heads share the backbone, LoRA configuration, folds and seeds. We use NICE with
+5-fold iterative stratification. All three heads (affine Born, log-odds Born,
+linear) share every other setting. Thresholds and post-hoc per-label Platt
+scaling are fitted on a held-out 15\% of each training fold.
+
+% ---------------------------------------------------------------------
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Datasets.}
+\begin{itemize}
+  \item \textbf{NICE}~\cite{nice_dataset}: 381 requirements, 11 labels,
+  multi-label.
+  \item \textbf{ISO/IEC~25010 corpus}~\cite{iso25010_dataset}, Mendeley Data,
+  CC~BY~4.0. We removed the PROMISE-derived source and every text that also
+  appears in NICE (28 texts) to avoid leakage. We use two views:
+  \emph{sub-characteristic} (4{,}113 requirements, 27 leaves with at least 20
+  examples, 38.4\% multi-label) and \emph{characteristic} (4{,}144
+  requirements, 7 labels, 10.6\% multi-label).
+  \todo{verify and describe how the corpus labels were produced (annotators,
+  agreement) from its documentation.}
+  \item \textbf{PROMISE\_exp}~\cite{mitrevski_promise_exp}: 525 NFRs, 11 labels,
+  single-label. We include it as a negative control: label geometry should
+  matter least when labels do not overlap.
+\end{itemize}
+
+\paragraph{Encoders.} \texttt{all-mpnet-base-v2}~\cite{reimers2019sentencebert,song2020mpnet}
+(mean pooling, as distributed) and Qwen3-Embedding-0.6B~\cite{zhang2025qwen3emb}
+with two poolings: mean over tokens (\emph{Qwen-mean}, which enables exact
+token decomposition) and the model's native last-token pooling
+(\emph{Qwen-st}). Qwen-mean is our primary encoder; the other two are
+robustness checks.
+
+\paragraph{Models.}
+\begin{itemize}
+  \item Ours: \texttt{dm\_k\{1,3,5\}\_iso} (density, ISO-initialised),
+  \texttt{dm\_k3\_iso\_projector}, \texttt{dm\_k3\_data} (no ISO),
+  \texttt{dm\_k3\_iso\_closedform} (no refinement).
+  \item Conference model: \texttt{fisat\_hybrid\_tfidf} and
+  \texttt{dm\_k1\_fisat} (its geometry on the new embeddings).
+  \item Baselines: TF-IDF linear SVM, logistic regression and linear SVM on
+  the same embeddings (one-vs-rest, class-balanced), and
+  SetFit~\cite{tunstall2022setfit} (paraphrase-mpnet-base-v2, 20 contrastive
+  iterations, few-shot only).
+\end{itemize}
+
+\paragraph{Protocols.}
+\emph{Full data}: $R\times K$ repeated multi-label iterative
+stratification~\cite{sechidis2011stratification,szymanski2017network}. We use
+10$\times$10 on NICE and PROMISE\_exp, and 3$\times$10 on the ISO corpus, which
+is about ten times larger with roughly 410 test requirements per fold. Each
+model's global decision threshold is tuned on an inner 80/20 split of the
+training fold. \emph{Few-shot}: we greedily sample at most $n\in\{2,5,10\}$
+examples per label as training data and test on all remaining requirements,
+with a fixed threshold of 0.5. This is repeated 10 times with different seeds.
+All models use the same ``at least one label'' rule.
+
+\paragraph{Metrics and statistics.}
+We report Macro-F1 (primary), Micro-F1, label-ranking average precision (LRAP)
+and Macro-AP. Pairs of models are compared with the Bayesian correlated
+$t$-test~\cite{benavoli2017bayesian} on per-fold Macro-F1 differences. The
+correlation is set to the test fraction, following the Nadeau--Bengio
+correction~\cite{nadeau2003inference}, and the region of practical
+equivalence (ROPE) is $\pm0.01$. We report $P(\text{better})$,
+$P(\text{ROPE})$ and $P(\text{worse})$. We call a difference
+\emph{credible} when $P(\text{better})\ge0.95$.
+
+% ---------------------------------------------------------------------
+\section{Results: Direction A}
+\label{sec:results-a}
+
+\subsection{Full data}
+Table~\ref{tab:full} gives Macro-F1 under full-data cross-validation.
+
+\begin{table}[t]
+\centering
+\caption{Full-data Macro-F1 (mean over folds; NICE and PROMISE\_exp
+10$\times$10, ISO corpus 3$\times$10). Best per column in bold. ``--'': not
+run (TF-IDF models do not depend on the encoder).}
+\label{tab:full}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{NICE (multi-label)} & PROMISE\_exp & \multicolumn{2}{c}{ISO/IEC 25010} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
+Model & mpnet & Qwen-mean & Qwen-st & Qwen-mean & sub-char. & char. \\
+\midrule
+\texttt{dm\_k3\_iso\_projector} & \textbf{0.692} & \textbf{0.700} & 0.691 & 0.692 & \textbf{0.601} & \textbf{0.777} \\
+\texttt{dm\_k3\_iso}            & 0.681 & 0.695 & 0.690 & 0.707 & 0.591 & 0.771 \\
+\texttt{dm\_k1\_iso}            & 0.683 & 0.689 & 0.690 & 0.702 & 0.586 & 0.763 \\
+\texttt{dm\_k3\_data}           & 0.681 & 0.694 & 0.693 & 0.704 & 0.588 & 0.771 \\
+\texttt{dm\_k3\_data\_projector}& 0.686 & 0.692 & 0.686 & 0.678 & 0.599 & 0.775 \\
+\texttt{dm\_k5\_iso}            & 0.680 & 0.694 & 0.692 & 0.711 & 0.589 & 0.770 \\
+\texttt{dm\_k3\_iso\_closedform}& 0.651 & 0.644 & 0.648 & 0.621 & 0.523 & 0.721 \\
+Emb.\ logistic regression       & 0.689 & 0.690 & 0.689 & \textbf{0.722} & 0.597 & 0.769 \\
+Emb.\ linear SVM                & 0.684 & 0.673 & \textbf{0.696} & 0.705 & 0.596 & 0.775 \\
+\midrule
+TF-IDF linear SVM               & \multicolumn{3}{c}{0.618} & 0.634$^\dagger$ & 0.569 & 0.766 \\
+FISAT hybrid (conference)       & \multicolumn{3}{c}{0.618} & 0.621$^\dagger$ & 0.559 & 0.763 \\
+\texttt{dm\_k1\_fisat}          & 0.576 & 0.548 & --    & 0.555 & 0.440 & 0.652 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize{$^\dagger$ same folds, from the mpnet run. ISO-corpus results use mpnet.
+Qwen-st PROMISE\_exp: projector 0.689, LR 0.715.}
+\end{table}
+
+\paragraph{Against the conference model.}
+The density-matrix model clearly improves on the conference model. On NICE
+(mpnet), \texttt{dm\_k3\_iso} beats \texttt{fisat\_hybrid\_tfidf} by $+0.063$
+Macro-F1 ($P(\text{better})=0.98$; corrected $t$-test $p=0.02$). On
+PROMISE\_exp the gain is $+0.064$ ($P=0.95$, $p=0.047$), and on the ISO
+sub-characteristics $+0.032$ ($P=0.95$). The conference geometry transplanted
+onto LLM embeddings (\texttt{dm\_k1\_fisat}) is the worst embedding model
+everywhere (e.g.\ $-0.147$ vs \texttt{dm\_k3\_iso} on NICE/Qwen-mean,
+$P=1.00$). Centring, the anchor, calibration and refinement are therefore what
+make the geometry work.
+
+\paragraph{Against classical models on the same embeddings.}
+With full data, the density-matrix models are \emph{practically equivalent} to
+logistic regression and linear SVM on the same embeddings. On NICE the
+projector is nominally best with mpnet and Qwen-mean (0.692 and 0.700). Its
+advantage over logistic regression, however, is $+0.010$ with
+$P(\text{better})=0.50$ on Qwen-mean and $+0.002$ with $P=0.31$ on Qwen-st. On
+the ISO sub-characteristics, \texttt{dm\_k3\_iso} vs logistic regression has
+$P(\text{ROPE})=0.83$. On the characteristic view, all models, including
+TF-IDF, lie within 0.015 of each other: with many examples per label and
+little label overlap, representation stops mattering.
+
+\paragraph{Negative control.} On single-label PROMISE\_exp, logistic regression
+on Qwen embeddings is better than the projector: $-0.029$ with
+$P(\text{LR better})=0.85$ on Qwen-mean, and $-0.027$ with $P=0.77$ on Qwen-st.
+This is the outcome we expected if label geometry helps primarily when labels
+overlap.
+
+\paragraph{Number of sub-senses.} $k=3$ vs $k=1$ is equivalent in every
+full-data setting ($P(\text{ROPE})$ 0.43--0.67), and $k=5$ adds nothing
+($P(\text{ROPE})$ 0.63--1.00). Section~\ref{sec:subsense} explains why:
+refinement collapses the mixture onto about two effective sub-senses. With
+full data the ISO prior also stops mattering. The projector without ISO
+initialisation (\texttt{dm\_k3\_data\_projector}) is within $\pm0.01$ of the
+ISO-initialised projector on every dataset except PROMISE\_exp ($-0.014$), and
+it is practically equivalent to \texttt{dm\_k3\_iso} on the ISO corpus
+($P(\text{ROPE})$ 0.64--0.88).
+
+\subsection{Few-shot}
+Table~\ref{tab:fewshot} gives few-shot Macro-F1 on NICE (three encoders) and on
+the ISO sub-characteristics (27 labels).
+
+\begin{table}[t]
+\centering
+\caption{Few-shot Macro-F1 with at most $n$ training examples per label (mean
+of 10 repeats; test = all remaining requirements; threshold 0.5).
+Macro-AP for NICE/Qwen-mean in parentheses. SetFit uses its own mpnet
+backbone and is identical across NICE columns.}
+\label{tab:fewshot}
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{NICE, $n\le2$} & ISO sub-char. & NICE/Qwen-mean \\
+\cmidrule(lr){2-4}
+Model & mpnet & Qwen-mean & Qwen-st & $n\le2$ & $n\le5$ \,/\, $n\le10$ \\
+\midrule
+\texttt{dm\_k3\_iso\_projector} & \textbf{0.472} & \textbf{0.484} (\textbf{0.555}) & \textbf{0.487} & \textbf{0.343} & 0.537 / \textbf{0.577} \\
+\texttt{dm\_k1\_iso}            & 0.402 & 0.426 (0.503) & 0.420 & 0.307 & 0.533 / 0.576 \\
+\texttt{dm\_k3\_iso}            & 0.403 & 0.425 (0.502) & 0.420 & 0.278 & 0.528 / 0.574 \\
+\texttt{dm\_k3\_data} (no ISO)  & 0.359 & 0.391 (0.459) & 0.378 & 0.272 & 0.514 / 0.569 \\
+SetFit                          & 0.412 & 0.412 (0.492) & 0.412 & --    & \textbf{0.543}$^\ddagger$ / 0.576$^\ddagger$ \\
+Emb.\ logistic regression       & 0.356 & 0.398 (0.461) & 0.379 & 0.273 & 0.512 / 0.570 \\
+Emb.\ linear SVM                & 0.363 & 0.400 (0.460) & 0.383 & 0.267 & 0.508 / 0.561 \\
+TF-IDF linear SVM               & 0.239 & 0.239 & 0.239 & 0.117 & 0.377 / 0.453 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize{$^\ddagger$ SetFit (mpnet backbone); it exceeds the projector at $n\le5$ (0.543 vs 0.537) and has higher Macro-AP at $n\le5$ and $n\le10$.}
+\end{table}
+
+At $n\le2$, the ISO-initialised projector has the highest Macro-F1 in
+\emph{all four} configurations. Its margins are $+0.060$ to $+0.075$ over
+SetFit, $+0.070$ to $+0.116$ over logistic regression, and $+0.071$ to
+$+0.113$ over the same model without the ISO prior (\texttt{dm\_k3\_data}).
+Macro-AP, which does not depend on the threshold, shows the same ordering.
+
+\paragraph{Where the gain comes from.} We separate the two factors with a
+$2\times2$ design: \{ISO prior, no prior\} $\times$ \{density, projector\}, at
+$n\le2$.
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & NICE/mpnet & NICE/Qwen-mean & NICE/Qwen-st & ISO sub./mpnet \\
+\midrule
+density, no prior (\texttt{dm\_k3\_data})        & 0.359 & 0.391 & 0.378 & 0.272 \\
+projector, no prior (\texttt{dm\_k3\_data\_projector}) & 0.343 & 0.360 & 0.325 & 0.261 \\
+density, ISO prior (\texttt{dm\_k3\_iso})        & 0.403 & 0.425 & 0.420 & 0.278 \\
+projector, ISO prior (\texttt{dm\_k3\_iso\_projector}) & \textbf{0.472} & \textbf{0.484} & \textbf{0.487} & \textbf{0.343} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The effect is an interaction. Without the ISO prior, the projector is
+\emph{worse} than the density matrix in all four configurations ($-0.011$ to
+$-0.053$). With the prior it is better by $+0.059$ to $+0.069$. A projector
+treats its $k$ sub-senses with equal weight. When these sub-senses are fitted
+to two examples per label they are mostly noise, whereas the ISO descriptions
+supply $k$ meaningful directions. The few-shot advantage is therefore an
+advantage of \emph{ISO knowledge encoded as a subspace}, not of the projector
+geometry as such.
+
+The advantage vanishes as data grow. At $n\le5$ and $n\le10$ the projector,
+SetFit and logistic regression are within $\pm0.015$, and SetFit has the
+highest Macro-AP.
+
+Individually, few-shot comparisons are uncertain. With roughly 95\% of the
+data in the test set, the Nadeau--Bengio correction is very conservative, and
+the projector vs SetFit at $n\le2$ has $P(\text{better})$ 0.57--0.62 (vs
+logistic regression 0.71--0.79). To pool the four configurations we use the
+Bayesian hierarchical model of Corani et al.~\cite{corani2017hierarchical}.
+Each configuration's mean difference $d_i$, with its Nadeau--Bengio standard
+error, is drawn from a configuration-level effect
+$\delta_i\sim t_\nu(\delta_0,\sigma_0)$. We use the priors of the original
+model and compute the posterior on an exact grid rather than by MCMC.
+Table~\ref{tab:hier} reports the posterior of the mean effect $\delta_0$ and
+the predictive probability that the projector is better, equivalent or worse
+on a \emph{new} configuration.
+
+\begin{table}[t]
+\centering
+\caption{Hierarchical Bayesian comparison of \texttt{dm\_k3\_iso\_projector}
+against each model across configurations (NICE with three encoders, ISO
+sub-characteristics; SetFit only on the three NICE configurations). $\delta_0$:
+posterior mean and 95\% interval of the mean Macro-F1 difference.
+$P(\delta_0>0)$ and predictive probabilities for a new configuration
+(ROPE 0.01).}
+\label{tab:hier}
+\small
+\begin{tabular}{llccccc}
+\toprule
+$n$ & vs.\ & $\delta_0$ [95\% interval] & $P(\delta_0>0)$ & $P(\text{better})$ & $P(\text{ROPE})$ & $P(\text{worse})$ \\
+\midrule
+\multirow{5}{*}{$\le2$} & logistic regression & $+0.090$ [$-0.078$, $0.260$] & 0.89 & 0.79 & 0.04 & 0.17 \\
+ & SetFit & $+0.064$ [$-0.295$, $0.400$] & 0.66 & 0.60 & 0.03 & 0.36 \\
+ & \texttt{dm\_k3\_data} (no ISO) & $+0.091$ [$-0.075$, $0.260$] & 0.89 & 0.79 & 0.04 & 0.17 \\
+ & \texttt{dm\_k3\_data\_projector} (no ISO) & $+0.118$ [$-0.052$, $0.292$] & 0.93 & 0.84 & 0.03 & 0.13 \\
+ & \texttt{dm\_k1\_iso} & $+0.056$ [$-0.108$, $0.220$] & 0.78 & 0.69 & 0.06 & 0.25 \\
+\midrule
+$\le5$ & logistic regression & $+0.014$ [$-0.060$, $0.088$] & 0.68 & 0.55 & 0.18 & 0.27 \\
+$\le10$ & logistic regression & $+0.002$ [$-0.062$, $0.065$] & 0.51 & 0.40 & 0.24 & 0.36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pooled analysis is honest about how much four configurations can show.
+The mean advantage at $n\le2$ is about $+0.09$ over logistic regression and
+over the model without the ISO prior, and $+0.12$ over the projector without
+it. In every case $P(\delta_0>0)$ is 0.89--0.93, which falls short of our 0.95
+criterion. Against SetFit (three configurations sharing one split design) the
+evidence is weak (0.66). At $n\le5$ and $n\le10$ all comparisons are
+inconclusive or equivalent. More configurations (datasets) would be needed to
+make the few-shot advantage credible in the strict sense; we report it as a
+consistent trend.
+
+\paragraph{Answer to RQ1.} The density-matrix model credibly beats the
+conference model on all three datasets. It is equivalent to the best classical
+model on the same embeddings when data are plentiful, and worse on
+single-label data. It is consistently best at two examples per label, where
+the ISO/IEC~25010 prior and the projector form both contribute.
+
+\subsection{Faithfulness of token explanations}
+\label{sec:eraser}
+
+\paragraph{Protocol.} NICE, Qwen-mean (the only setting with exact
+decomposition), three 80/20 splits, and 315 (requirement, true label) pairs.
+For each pair we rank tokens by contribution and delete (comprehensiveness) or
+keep only (sufficiency) the top $q\in\{5,10,20,50\}\%$. We then \emph{re-encode}
+the edited text and average the change in $p_j$ over $q$ (AOPC). Comparators
+are random rankings (three trials), occlusion (re-encode with each token
+removed; $T$ forward passes), and the exact linear decomposition of logistic
+regression on the same embeddings ($\phi_t=w_j^\top h_t/T$).
+
+\begin{table}[t]
+\centering
+\caption{ERASER AOPC on NICE (Qwen-mean, $n=315$ pairs). Comprehensiveness:
+higher is better; sufficiency: lower is better.}
+\label{tab:eraser}
+\small
+\begin{tabular}{llcc}
+\toprule
+Model & Explanation & Compr.\ $\uparrow$ & Suff.\ $\downarrow$ \\
+\midrule
+\multirow{3}{*}{\texttt{dm\_k3\_iso\_projector}} & intrinsic (Born decomposition) & 0.224 & 0.233 \\
+ & occlusion (post hoc) & \textbf{0.336} & 0.195 \\
+ & random & 0.101 & 0.441 \\
+\midrule
+\multirow{2}{*}{\texttt{dm\_k3\_iso} (density)} & intrinsic & 0.219 & \textbf{0.172} \\
+ & random & 0.081 & 0.396 \\
+\midrule
+\multirow{2}{*}{Emb.\ logistic regression} & intrinsic (linear, exact) & 0.293 & 0.185 \\
+ & random & 0.111 & 0.461 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:eraser} shows that the intrinsic Born explanations are far
+better than random (comprehensiveness $+0.12$ to $+0.14$, sufficiency $-0.21$ to $-0.22$;
+Wilcoxon $p<10^{-40}$), without LIME or SHAP. They are, however, less
+comprehensive than post-hoc occlusion and than the exact decomposition of
+logistic regression. The reason is that the decomposition is exact for the
+\emph{contextualised} token vectors of the unedited sentence. Deleting tokens
+and re-encoding changes the context of every remaining token, and no
+decomposition of a fixed representation can anticipate that.
+
+\paragraph{Answer to RQ2.} Born explanations are faithful in the ERASER sense
+(far above random) but not more faithful than a linear model's equally exact
+explanations. ``Exact explanations'' should therefore not be claimed as an
+advantage of the quantum formalism. What a linear model lacks is the
+\emph{sub-sense} indexing of contributions. Section~\ref{sec:subsense}
+tests whether that indexing is meaningful.
+
+\subsection{Are the learned sub-senses meaningful?}
+\label{sec:subsense}
+
+A per-sub-sense explanation is only useful if the sub-senses correspond to
+something. The ISO corpus allows a direct test, because every requirement also
+carries its gold sub-characteristic. For each characteristic $j$ and each test
+requirement whose gold sub-characteristic within $j$ is unique, we assign the
+requirement to its dominant sub-sense $\arg\max_m w_{jm}\braket{v_{jm}}{\psi}^2$.
+We then measure agreement with the gold sub-characteristics by the adjusted
+Rand index (ARI). We use the characteristic view, mpnet, $k=3$ and three 80/20
+splits; NICE/Qwen-mean is used for the concentration statistics.
+
+\begin{table}[t]
+\centering
+\caption{Accuracy vs.\ meaning of sub-senses for \texttt{dm\_k3\_iso} under
+different refinement settings (mean of three 80/20 splits; Macro-F1 at
+threshold 0.5). $k_{\mathrm{eff}}=\exp H(w)$ is the effective number of
+sub-senses (max 3). ARI: dominant sub-sense vs.\ gold ISO sub-characteristic
+(ISO corpus). For reference, assigning each requirement to its nearest ISO
+description without any training gives ARI 0.264; random assignment gives
+0.001.}
+\label{tab:subsense}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{3}{c}{NICE (Qwen-mean)} & \multicolumn{4}{c}{ISO corpus, characteristics (mpnet)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+Refinement & F1 & AP & $k_{\mathrm{eff}}$ & F1 & AP & $k_{\mathrm{eff}}$ & ARI \\
+\midrule
+none (closed form)                  & 0.601 & 0.705 & 2.81 & 0.621 & 0.751 & 2.92 & 0.230 \\
+$\lambda=0.1$, weights learned (default) & 0.702 & 0.785 & 1.89 & 0.718 & 0.842 & 1.80 & 0.011 \\
+$\lambda=0.1$, weights frozen       & \textbf{0.705} & \textbf{0.785} & 2.81 & \textbf{0.721} & \textbf{0.842} & 2.92 & 0.109 \\
+$\lambda=1$, weights learned        & 0.667 & 0.772 & 2.01 & 0.696 & 0.824 & 2.36 & 0.171 \\
+$\lambda=1$, weights frozen         & 0.660 & 0.770 & 2.81 & 0.684 & 0.821 & 2.92 & 0.202 \\
+$\lambda=10$, weights learned       & 0.632 & 0.736 & 2.82 & 0.646 & 0.781 & 2.75 & \textbf{0.258} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:subsense} reveals a trade-off that the accuracy tables hide.
+\begin{itemize}
+  \item \emph{The default model collapses its sub-senses.} Refinement
+  concentrates the mixture on one sub-sense (mean largest weight 0.77--0.80,
+  $k_{\mathrm{eff}}\approx1.8$). The dominant sub-sense then no longer tracks
+  the gold sub-characteristic (ARI 0.011, close to random). This explains why
+  $k=3$ and $k=1$ are equivalent in accuracy: after refinement the model is
+  effectively rank one.
+  \item \emph{Before refinement, the sub-senses are meaningful.} The closed-form
+  model reaches ARI 0.230, close to assigning requirements directly to the
+  nearest ISO description (0.264). It is, however, 0.10 Macro-F1 less accurate.
+  \item \emph{Regularisation trades between the two.} Freezing the mixture
+  weights keeps the full accuracy of the default model and keeps all three
+  sub-senses active, recovering about half of the agreement (ARI 0.109). A
+  stronger pull towards the ISO initialisation ($\lambda=1$) recovers most of
+  it (0.17--0.20) for a cost of about 0.02 Macro-AP.
+\end{itemize}
+
+Figure~\ref{fig:subsense} illustrates the regularised model
+($\lambda=1$, frozen weights) on two NICE \textsc{Security} requirements. The
+tokens \emph{authorized}, \emph{authenticated} and \emph{access level} load on
+both the confidentiality and the authenticity/access sub-senses, and the
+integrity sub-sense stays silent. With the default model, the same requirements
+are explained almost entirely by one sub-sense. Note also that about 0.33 of
+each score comes from the anchor term, i.e.\ from the label's base direction
+rather than from any token.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_subsense_reg.pdf}
+\caption{Exact per-token, per-sub-sense contributions $\phi_{jmt}$ to the
+\textsc{Security} score of two NICE test requirements (Qwen-mean,
+\texttt{dm\_k3\_iso} with $\lambda=1$ and frozen mixture weights). Rows are the
+learned sub-senses, named after the nearest ISO description (cosine 0.71--0.75).
+Red: positive contribution. Token and sub-sense terms plus the anchor term sum
+exactly to $s$.}
+\label{fig:subsense}
+\end{figure}
+
+\paragraph{Answer to RQ2 (revised).} The per-sub-sense decomposition is
+meaningful only if refinement is regularised. With default training the
+sub-senses collapse. Interpretability of sub-senses is therefore a design
+choice with a measurable accuracy cost, not a free by-product of the quantum
+formalism. We keep the default model in Tables~\ref{tab:full}--\ref{tab:fewshot}
+for comparability with the main experiments. Freezing the mixture weights is
+the recommended setting whenever sub-sense explanations are to be shown to
+users, since it costs no accuracy (Table~\ref{tab:subsense}).--\ref{tab:fewshot} with it.}
+
+% ---------------------------------------------------------------------
+\section{Results: Direction B}
+\label{sec:results-b}
+
+\begin{table}[t]
+\centering
+\caption{Question-order effects and QQ statistic in LLM labelling (all six
+LLMs pooled; 95\% bootstrap CI over model$\times$sample participants).
+$\Delta<0$: a label is endorsed more often when asked second.}
+\label{tab:order}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Pair (A$|$B) & $n$ & $\Delta_A$ [95\% CI] & $\Delta_B$ & $q$ [95\% CI] \\
+\midrule
+Security$|$Usability             & 2{,}861 & $-0.100$ [$-0.123$, $-0.078$] & $-0.168$ & $-0.036$ [$-0.072$, $0.002$] \\
+Performance$|$Scalability        & 2{,}877 & $-0.036$ [$-0.061$, $-0.008$] & $+0.112$ & $-0.036$ [$-0.064$, $-0.005$] \\
+Availability$|$Fault tol.        & 2{,}880 & $-0.074$ [$-0.104$, $-0.042$] & $+0.040$ & $+0.016$ [$-0.011$, $0.042$] \\
+Usability$|$Look \& feel         & 2{,}878 & $-0.160$ [$-0.200$, $-0.122$] & $+0.066$ & $+0.028$ [$-0.026$, $0.080$] \\
+Operability$|$Maintainab.        & 2{,}879 & $-0.203$ [$-0.256$, $-0.148$] & $-0.191$ & $+0.086$ [$0.029$, $0.145$] \\
+\midrule
+All pairs                        & 14{,}375 & $\mathbf{-0.115}$ [$-0.138$, $-0.092$] & $-0.028$ & $\mathbf{0.012}$ [$-0.009$, $0.032$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Order effects.} Table~\ref{tab:order} shows a clear pooled order
+effect: label A is endorsed 11.5 points more often when it is asked second.
+$\Delta_A$ is negative for every pair. By model, $\Delta_A$ ranges from
+$-0.229$ (\texttt{llama3.2:3b}) and $-0.212$ (\texttt{phi4-mini}) to $\approx0$
+(\texttt{qwen2.5:7b} $-0.029$, \texttt{gemma3:4b} $+0.007$, although the
+latter has $\Delta_B=+0.186$), with no clear relation to model size.
+
+\paragraph{QQ equality.} Pooled over models and pairs, $q=0.012$ with a CI that
+contains 0, even though $\Delta_A\neq0$. This is the pattern the quantum
+question-order model predicts~\cite{wang2013qq}. The result is not uniform,
+however. Two pairs have CIs that exclude 0
+(\textsc{Operability}$|$\textsc{Maintainability} $+0.086$,
+\textsc{Performance}$|$\textsc{Scalability} $-0.036$). Several models
+individually deviate (\texttt{gemma3:4b} $-0.144$, \texttt{phi4-mini}
+$+0.103$, \texttt{qwen2.5:3b} $+0.077$); only \texttt{qwen2.5:7b} ($-0.003$)
+and \texttt{mistral:7b} ($-0.016$) are close to 0.
+
+\paragraph{Conjunction fallacy.} In 72.2\% of CONJ responses the rating of
+``both A and B'' exceeded the smaller of the two single ratings, by 26.7
+points on average (pooled Wilcoxon $p<10^{-10}$ for every pair). The rate ranges
+from 35\% (\texttt{qwen2.5:3b}) to 65\% (\texttt{qwen2.5:7b}), 75\%
+(\texttt{phi4-mini}), 78\% (\texttt{mistral:7b}), 86\% (\texttt{llama3.2:3b})
+and 96\% (\texttt{gemma3:4b}).
+
+\paragraph{Model comparison.} Across 35 fits (5 pairs $\times$ 7 groups:
+pooled and per model), BIC selects the saturated order-dependent classical
+model 25 times and the order-independent classical model 10 times. The 2-D
+quantum model is never selected. In the pooled data its BIC is about
+490--1{,}250 points worse than the best model (e.g.\ 8{,}390 vs 7{,}337 for
+\textsc{Availability}$|$\textsc{Fault tolerance}).
+
+\paragraph{Answer to RQ3.} LLM labelling of NFRs violates classical
+order-independent probability: there are order effects, and conjunction
+fallacies appear in most judgements. The QQ equality, the quantum model's
+parameter-free prediction, holds in aggregate. A single two-dimensional
+quantum state per label pair is nevertheless far too restrictive. The 2-D fit
+pools items whose true states differ widely, and it loses to a classical model
+that is simply allowed to depend on order.
+
+\paragraph{Item-level models.} The pooled fit may be unfair to the quantum
+model, because every requirement has its own state. We therefore refit with
+item-specific parameters. In \emph{quantum\_item}, each item $i$ has its own
+state angle $\theta_i$ and the pair shares the projector angles
+$\varphi_A,\varphi_B$ ($n+2$ parameters for $n$ items). We compare it with four
+classical models. \emph{indep\_item} has per-item endorsement probabilities
+for A and B, independent answers and no order effect ($2n$).
+\emph{indep\_item\_order} is the same plus one shared logit shift for the label
+asked second ($2n+2$). \emph{classical\_item} has one joint distribution per
+item ($3n$), and \emph{saturated\_item} one per item and order ($6n$). On data
+simulated from \emph{quantum\_item}, the fitting procedure selects
+\emph{quantum\_item} by a BIC margin of more than 800, so the procedure can
+detect the quantum model when it is true.
+
+On the LLM data, BIC selects \emph{indep\_item\_order} in 31 of 35 fits,
+\emph{indep\_item} in 3 and \emph{saturated\_item} in 1. AIC selects
+\emph{indep\_item\_order} 29 times and \emph{saturated\_item} 6 times.
+\emph{quantum\_item} is never selected and is the worst model in every pooled
+fit (e.g.\ BIC 6{,}356 vs 4{,}660 for
+\textsc{Availability}$|$\textsc{Fault tolerance}). The estimated shift for
+being asked second is positive for label A in every pair (+0.34 to +0.95
+logits). It is positive for label B in two pairs (+0.91, +1.05) and negative
+in three ($-0.31$ to $-0.88$).
+
+\paragraph{Answer to RQ3.} LLM labelling of NFRs violates classical
+\emph{order-independent} probability: there are order effects, and conjunction
+fallacies appear in most judgements. The QQ equality holds in aggregate. The
+data are, however, best described by a simple classical mechanism: the two
+labels are judged almost independently, from the item's content, and a label
+asked second receives a constant shift (usually towards ``yes''). The
+two-dimensional quantum model, pooled or item-level, explains them worse. For
+LLM annotators, the observed order effect is thus a position bias rather than
+the context-dependent projection that quantum cognition models describe.
+Whether human annotators behave differently is the central open question.
+
+\paragraph{Mixed-effects check.} Because ten samples of one LLM are not
+independent participants, we also fit a logistic mixed model to the 28{,}775
+yes/no answers. The model has random intercepts for each (item, asked label)
+and each participant (model$\times$sample), fixed effects for LLM and pair, and
+a fixed effect for being asked second. It was fitted by variational Bayes;
+intervals are $\pm1.96$ posterior s.d.\ and are likely too narrow. Being asked
+second raises the odds of ``yes'' by a factor of 2.30 (logit $+0.83$
+[$+0.78$, $+0.89$]). The effect is positive in four of five pairs (odds ratio
+1.24--8.56) and negative for \textsc{Performance}$|$\textsc{Scalability}
+(0.59). Per LLM it is positive for five models (1.32 for \texttt{mistral:7b}
+up to 19.2 for \texttt{phi4-mini}) and strongly negative for
+\texttt{gemma3:4b}. This confirms the item-level result: a position bias whose
+size and even sign depend on the LLM.
+\todo{higher-dimensional quantum models.}
+\todo{human data: 24--30 students on the same three forms; compare humans with
+LLMs.}
+
+% ---------------------------------------------------------------------
+\section{Results: Direction C}
+\label{sec:results-c}
+
+\begin{table}[t]
+\centering
+\caption{Output layers on Qwen2.5-0.5B + LoRA (NICE, 5-fold; identical
+backbone, folds and seeds). Erasure: mean absolute change in the erased
+label's probability over all test requirements (target), mean absolute change
+of all other labels (side effect), and the erased label's mean probability on
+the requirements that carry it, before $\to$ after erasure. ERASER at 20\% of
+tokens. Last column: Bayesian correlated $t$-test, log-odds Born vs linear
+(ROPE 0.01).}
+\label{tab:c}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Metric & Born (affine) & Born (log-odds) & Linear & $P(\text{log-odds better})$ \\
+\midrule
+Macro-F1 $\uparrow$          & 0.715 $\pm$ 0.069 & \textbf{0.747} $\pm$ 0.017 & 0.675 $\pm$ 0.066 & 0.88 \\
+Micro-F1 $\uparrow$          & 0.753 & \textbf{0.776} & 0.728 & \\
+Macro-AP $\uparrow$          & 0.807 & \textbf{0.822} & 0.765 & 0.99 \\
+LRAP $\uparrow$              & 0.878 & \textbf{0.883} & 0.859 & \\
+ECE, raw $\downarrow$        & 0.137 & \textbf{0.058} & 0.061 & 0.09 ($P_{\text{ROPE}}=0.88$) \\
+ECE, after Platt $\downarrow$ & \textbf{0.053} & 0.057 & 0.061 & 0.08 ($P_{\text{ROPE}}=0.91$) \\
+Erasure: target change       & 0.115 & 0.093 & 0.475 & \\
+Erasure: side effect $\downarrow$ & \textbf{0.0000} & \textbf{0.0000} & 0.0042 & \\
+Erasure: $p_j$ on positives  & 0.70 $\to$ 0.12 & 0.49 $\to$ \textbf{0.00} & 0.65 $\to$ 0.50 & \\
+ERASER compr.\ $\uparrow$    & 0.136 & 0.118 & \textbf{0.169} & 0.00 ($P_{\text{worse}}=0.99$) \\
+ERASER suff.\ $\downarrow$   & 0.179 & 0.197 & \textbf{0.160} & 0.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:c} summarises Direction~C. The affine Born and linear heads
+are the same runs as in our first experiment. Re-running them reproduced every
+number, which confirms that the three heads are compared on identical folds.
+
+\emph{Accuracy} is not reduced but improved. Over the linear head, the affine
+Born head gains $+0.040$ Macro-F1 and $+0.041$ Macro-AP ($P$ = 0.70 and 0.90),
+and the log-odds Born head $+0.073$ and $+0.056$ ($P$ = 0.88 and 0.99). The
+log-odds head is also much more stable across folds (Macro-F1 s.d.\ 0.017 vs
+0.066--0.069).
+
+\emph{Calibration} depends on how $s_j$ enters the sigmoid. The affine head is
+poorly calibrated (raw ECE 0.137), because $s_j\in[0,1]$ with $\sum_js_j\le1$
+compresses the range on which the sigmoid acts. The log-odds head removes this
+problem: its raw ECE (0.058) is practically equivalent to that of the linear
+head (0.061; $P_{\text{ROPE}}=0.88$). After per-label Platt scaling all three
+heads are equivalent (0.053--0.061). We therefore claim \emph{no loss} of
+calibration, but not reduced overconfidence.
+
+\emph{Erasure} behaves exactly as the proposition predicts. Both Born heads
+have zero side effect on other labels, against 0.0042 for rank-one erasure in
+the linear head. Removing the target label is a different matter. On the
+requirements that carry the erased label, the affine head's probability falls
+from 0.70 to 0.12, the log-odds head's to 0.00, and the linear head's only from
+0.65 to 0.50. Projecting out the label's weight direction moves the linear
+head's probabilities a lot on average (target change 0.475), but it does not
+remove the label where the label is present. The log-odds Born head is the
+only one of the three that removes the label completely while leaving every
+other label untouched.
+
+\emph{Faithfulness} of exact token attributions is lower for both Born heads
+(comprehensiveness 0.118--0.136 vs 0.169 for the linear head). As in
+Direction~A, an exact decomposition is not necessarily faithful under input
+editing.
+
+\paragraph{Answer to RQ4.} With log-odds calibration, the Born-rule layer
+is at least as accurate as a linear layer. It is more accurate with the 0.5B
+backbone on both datasets (NICE Macro-AP $+0.056$, $P=0.99$) and equivalent
+with the 1.5B backbone. It is equally well calibrated. Of the three layers, it
+is the only one whose label erasure is both complete and side-effect-free, on
+both datasets and both backbones. Its token attributions are less faithful than
+the linear head's and about as faithful as an LLM's self-explanations.
+\paragraph{Replication on the ISO corpus.} We repeated the log-odds Born vs
+linear comparison on the ISO sub-characteristic view (27 labels, 4{,}113
+requirements). Because of compute limits we ran 3 of 5 folds and 4 epochs. The
+pattern holds. The log-odds Born head is better in Macro-AP
+(0.710 vs 0.672, $P(\text{better})=0.94$) and raw ECE (0.020 vs 0.034,
+$P=0.97$), and nominally better in Macro-F1 (0.614 vs 0.590, $P=0.60$). Its
+erasure is again complete and side-effect-free (positives $0.44\to0.00$, side
+effect 0 vs 0.0055; linear $0.76\to0.50$). Its token attributions are again
+less comprehensive (0.145 vs 0.244).
+
+\paragraph{A larger backbone.} With Qwen2.5-1.5B on NICE (3 of 5 folds), the
+accuracy advantage disappears. Macro-F1 is 0.721 (log-odds Born) vs 0.734
+(linear) with $P(\text{linear better})=0.54$; Macro-AP is 0.820 vs 0.801 with
+$P(\text{Born better})=0.74$. Calibration is equivalent (raw ECE 0.055 vs 0.049,
+$P_{\text{ROPE}}=0.70$). The erasure result is unchanged: positives fall
+$0.52\to0.00$ with zero side effect for the Born head, against $0.69\to0.50$ and
+a side effect of 0.0033 for the linear head. The accuracy gain seen with the
+0.5B backbone therefore looks like a small-model effect. The exact-erasure
+property, which holds by construction, is the robust advantage.
+
+\paragraph{Comparison with LLM self-explanations.} Our extension plan asked
+whether Born explanations are more faithful than an LLM's explanation of its
+own judgement. We prompted \texttt{qwen2.5:3b} (temperature 0) with every
+(requirement, gold label) pair of the NICE test split (105 pairs). We first
+read its probability of answering ``Yes'' from the first-token log-probabilities.
+We then asked it, in a separate prompt, to list at most 20\% of the
+requirement's words that show the label. Deleting (comprehensiveness) or
+keeping only (sufficiency) the listed words, and re-asking, measures the
+faithfulness of the self-explanation \emph{on the LLM itself}. The same
+word-level protocol, with the same 20\% budget, is applied to the exact Born
+explanation of the Direction~A projector model on its own predictions (word
+scores are sums of token contributions). Each explanation is compared with
+random words for the same model and budget; Table~\ref{tab:self} reports the
+pairs that each model accepts ($p\ge0.5$). The comparison is across models, so
+the informative quantity is the gain over random, not the raw values. The
+fine-tuned Born heads of Table~\ref{tab:c} were not saved and could not be
+included.
+
+\begin{table}[t]
+\centering
+\caption{Word-level ERASER (20\% budget) on NICE test pairs accepted by each
+model. Gain = explanation minus random words of the same number
+(comprehensiveness: higher is better; sufficiency: lower is better; gain
+reported so that positive = better). Wilcoxon signed-rank test on the paired
+gains.}
+\label{tab:self}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Explanation (model) & $n$ & Compr. & Gain [$p$] & Suff. & Gain [$p$] \\
+\midrule
+Self-explanation (\texttt{qwen2.5:3b}) & 40 & 0.400 & $+0.196$ [0.064] & 0.573 & $+0.278$ [$<0.001$] \\
+Born decomposition (projector, Qwen-mean) & 68 & 0.278 & $+0.151$ [$<10^{-5}$] & 0.360 & $+0.250$ [$<10^{-8}$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both kinds of explanation beat random words by a similar margin (sufficiency
+gain $+0.28$ vs $+0.25$; comprehensiveness gain $+0.20$ vs $+0.15$). The Born
+explanation is therefore \emph{not} more faithful than the LLM's
+self-explanation. Its practical advantages lie elsewhere. It is exact and
+costs no extra inference, and it exists for every decision. By contrast, the
+LLM accepted only 40 of 101 gold labels, and in 4 of 105 pairs it listed words
+that do not occur in the requirement.
+
+% ---------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Where the quantum structure does work.}
+Across three directions, the evidence points to two places.
+\begin{enumerate}
+  \item \emph{A structured prior.} A label as a mixture or span of named
+  sub-senses is a natural carrier for domain knowledge (ISO/IEC~25010). That
+  knowledge pays off when there are almost no labelled data, which is common
+  for a new project's quality attributes. The $2\times2$ analysis shows that
+  the subspace form helps \emph{only} together with the prior.
+  \item \emph{Exact subspace operations.} Orthogonal label subspaces make some
+  operations exact by construction. Erasing a label removes it completely and
+  touches no other label, on both datasets and both backbones. Sub-sense
+  attribution is the second such operation, with a caveat: it is meaningful
+  only if refinement is regularised.
+\end{enumerate}
+The formalism does \emph{not} buy accuracy when data are plentiful; the gain of
+the Born layer with a 0.5B backbone vanished with 1.5B. It does not make
+explanations more faithful than those of an equally simple linear model or of
+an LLM's own self-explanation. It does not make probabilities better
+calibrated, although with log-odds calibration it no longer makes them worse.
+
+\paragraph{Labelling as measurement.} Direction~B shows that, at least for
+LLM annotators, the answer to ``is this a security requirement?'' depends on
+what was asked before. For multi-label NFR datasets created by sequential
+question protocols, this means the label distribution is partly an artefact
+of question order. Annotation guidelines should randomise or counterbalance
+the order of label questions. The QQ pattern suggests that quantum probability
+is a reasonable \emph{descriptive} language for this context effect, but our
+minimal quantum model is not yet an adequate \emph{fitted} model.
+
+\paragraph{Reframing relative to our original plan.} Our extension plan
+expected the density-matrix model to beat SVM and SetFit at up to ten examples
+per label, the Born layer to reduce overconfidence, and its explanations to be
+more faithful. The data support the first expectation only at two examples per
+label, and the other two not at all. We consider these negative results
+informative for a field in which quantum-inspired claims are rarely tested
+against equally simple classical controls.
+
+% ---------------------------------------------------------------------
+\section{Threats to validity}
+\label{sec:threats}
+
+\paragraph{Construct validity.} The ISO descriptions are our paraphrases, and
+two NICE labels lie outside the standard. The ISO corpus's own labelling
+procedure determines what ``sub-characteristic'' means in
+Section~\ref{sec:results-a}. \todo{as above.}
+
+\paragraph{Internal validity.} Thresholds are tuned on inner splits and never on
+test folds. Every model shares folds, seeds and decision rule. Few-shot uses a
+fixed threshold for every model, which may favour models whose scores are
+better calibrated at 0.5. The threshold-free Macro-AP shows the same ordering
+at $n\le2$. Ten samples from one LLM are not ten independent participants, so
+per-model CIs in Direction~B are optimistic. We base conclusions on pooled
+estimates.
+
+\paragraph{Statistical conclusion validity.} We use the Bayesian correlated
+$t$-test with the Nadeau--Bengio correction rather than naive paired tests.
+Few-shot comparisons are individually underpowered, so we rely on the
+consistency of the sign across configurations (pending a hierarchical test).
+Direction~C uses 5 folds of one small dataset.
+
+\paragraph{External validity.} Two English multi-label datasets, one 0.5B
+backbone and six LLMs of 3--7B parameters. Results may differ for larger
+models, other languages or industrial requirements. Human annotators are not
+yet included.
+
+% ---------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+We tested whether a quantum-inspired NFR classifier is more than a metaphor.
+Generalising rank-one label directions to ISO-initialised density matrices and
+projectors over LLM embeddings credibly improves on the conference model. It
+matches strong classical models when data are plentiful and leads at two
+examples per label, provided the ISO prior is present. A Born-rule output
+layer with log-odds calibration preserves accuracy and calibration and is the
+only layer that erases a label completely and in isolation, but its
+explanations are not more faithful. LLM annotators show order effects and
+conjunction fallacies when labelling NFRs and satisfy the QQ equality in
+aggregate. Item-level and mixed-effects analyses, however, show a position
+bias that classical models describe better than quantum ones. Future work:
+human annotators on the released protocol, more datasets to make the
+few-shot advantage credible, and regularised sub-senses as the default.
+
+\paragraph{Data and code availability.} Code, configuration, per-fold results
+and the Direction~B materials are available at \todo{repository URL / Zenodo
+DOI}. The third-party datasets are redistributed according to their licences.
+
+\paragraph{Acknowledgements.} \todo{funding, compute, ethics approval for
+the human study.}
+
+\paragraph{Declaration on generative AI.} \todo{state the use of AI assistants
+in code and manuscript preparation, as required by the journal.}
+
+\bibliography{references}
+
+\end{document}
