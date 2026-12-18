@@ -1,0 +1,93 @@
+﻿.\.venv\Scripts\python.exe : 
+At line:1 char:513
++ ... ripts;src"; .\.venv\Scripts\python.exe -u scripts\ext_c_train.py --da ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  20%|██        | 59/290 [00:00<00:00, 472.27it/s]
+Loading weights:  37%|███▋      | 107/290 [00:00<00:01, 94.33it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 289.97it/s]
+{'fold': 0, 'head': 'born_logit', 'macro_f1': 0.5716, 'micro_f1': 0.6884, 'lrap': 0.841, 'macro_ap': 0.6912, 'threshold': 0.25, 'ece': 0.0202, 'ece_platt': 0.0139, 'erase_target_change': 0.0433, 'erase_other_change': 0.0, 'p_pos_before_erase': 0.4306, 'p_pos_after_erase': 0.0, 'eraser_comp': 0.1462, 'eraser_suff': 0.1178, 'seconds': 2979.1232}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   1%|▏         | 4/290 [00:00<00:09, 30.29it/s]
+Loading weights:   4%|▍         | 11/290 [00:00<00:06, 45.03it/s]
+Loading weights:   6%|▌         | 16/290 [00:00<00:08, 31.39it/s]
+Loading weights:   7%|▋         | 21/290 [00:00<00:08, 32.80it/s]
+Loading weights:   9%|▊         | 25/290 [00:00<00:08, 32.89it/s]
+Loading weights:  10%|█         | 29/290 [00:01<00:10, 24.35it/s]
+Loading weights:  11%|█▏        | 33/290 [00:01<00:09, 26.45it/s]
+Loading weights:  12%|█▏        | 36/290 [00:01<00:10, 23.10it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 218.20it/s]
+{'fold': 0, 'head': 'linear', 'macro_f1': 0.6103, 'micro_f1': 0.7009, 'lrap': 0.8383, 'macro_ap': 0.6686, 'threshold': 0.75, 'ece': 0.0327, 'ece_platt': 0.0137, 'erase_target_change': 0.4727, 'erase_other_change': 0.0055, 'p_pos_before_erase': 0.774, 'p_pos_after_erase': 0.4997, 'eraser_comp': 0.2516, 'eraser_suff': 0.1546, 'seconds': 1093.6219}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 12/290 [00:00<00:04, 64.20it/s]
+Loading weights:   7%|▋         | 19/290 [00:00<00:06, 44.17it/s]
+Loading weights:   8%|▊         | 24/290 [00:00<00:07, 34.91it/s]
+Loading weights:  10%|▉         | 28/290 [00:00<00:08, 32.69it/s]
+Loading weights:  12%|█▏        | 34/290 [00:00<00:07, 35.54it/s]
+Loading weights:  13%|█▎        | 38/290 [00:01<00:07, 33.31it/s]
+Loading weights:  14%|█▍        | 42/290 [00:01<00:07, 34.17it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 247.82it/s]
+{'fold': 1, 'head': 'born_logit', 'macro_f1': 0.6181, 'micro_f1': 0.7008, 'lrap': 0.8496, 'macro_ap': 0.7004, 'threshold': 0.2, 'ece': 0.0185, 'ece_platt': 0.0127, 'erase_target_change': 0.0433, 'erase_other_change': 0.0, 'p_pos_before_erase': 0.4376, 'p_pos_after_erase': 0.0, 'eraser_comp': 0.1342, 'eraser_suff': 0.1369, 'seconds': 907.4296}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   3%|▎         | 10/290 [00:00<00:04, 57.84it/s]
+Loading weights:   6%|▌         | 16/290 [00:00<00:14, 18.55it/s]
+Loading weights:  56%|█████▌    | 162/290 [00:00<00:00, 222.71it/s]
+Loading weights:  68%|██████▊   | 197/290 [00:01<00:00, 220.40it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 255.63it/s]
+{'fold': 1, 'head': 'linear', 'macro_f1': 0.5915, 'micro_f1': 0.6696, 'lrap': 0.8239, 'macro_ap': 0.6505, 'threshold': 0.6, 'ece': 0.0329, 'ece_platt': 0.0142, 'erase_target_change': 0.4732, 'erase_other_change': 0.0052, 'p_pos_before_erase': 0.7385, 'p_pos_after_erase': 0.499, 'eraser_comp': 0.2356, 'eraser_suff': 0.1172, 'seconds': 875.2801}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   5%|▍         | 14/290 [00:00<00:03, 83.88it/s]
+Loading weights:  11%|█         | 31/290 [00:00<00:03, 70.21it/s]
+Loading weights:  18%|█▊        | 53/290 [00:00<00:02, 110.13it/s]
+Loading weights:  23%|██▎       | 67/290 [00:00<00:01, 117.16it/s]
+Loading weights:  58%|█████▊    | 167/290 [00:00<00:00, 284.59it/s]
+Loading weights:  81%|████████  | 235/290 [00:00<00:00, 365.01it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 283.90it/s]
+{'fold': 2, 'head': 'born_logit', 'macro_f1': 0.6509, 'micro_f1': 0.7066, 'lrap': 0.8603, 'macro_ap': 0.7389, 'threshold': 0.15, 'ece': 0.0205, 'ece_platt': 0.014, 'erase_target_change': 0.0429, 'erase_other_change': 0.0, 'p_pos_before_erase': 0.4522, 'p_pos_after_erase': 0.0, 'eraser_comp': 0.1537, 'eraser_suff': 0.1378, 'seconds': 856.231}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   3%|▎         | 9/290 [00:00<00:07, 37.84it/s]
+Loading weights:   4%|▍         | 13/290 [00:00<00:08, 33.08it/s]
+Loading weights:   6%|▌         | 17/290 [00:00<00:10, 25.54it/s]
+Loading weights:   7%|▋         | 20/290 [00:00<00:12, 22.13it/s]
+Loading weights:  51%|█████     | 148/290 [00:00<00:00, 298.00it/s]
+Loading weights:  66%|██████▌   | 191/290 [00:01<00:00, 311.71it/s]
+Loading weights:  83%|████████▎ | 240/290 [00:01<00:00, 338.67it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 252.29it/s]
+{'fold': 2, 'head': 'linear', 'macro_f1': 0.5691, 'micro_f1': 0.6239, 'lrap': 0.8402, 'macro_ap': 0.6955, 'threshold': 0.3, 'ece': 0.0354, 'ece_platt': 0.013, 'erase_target_change': 0.4726, 'erase_other_change': 0.006, 'p_pos_before_erase': 0.7712, 'p_pos_after_erase': 0.4995, 'eraser_comp': 0.2458, 'eraser_suff': 0.1138, 'seconds': 871.8013}
+head                      born_logit    linear
+macro_f1_mean                 0.6135    0.5903
+macro_f1_std                  0.0399    0.0206
+micro_f1_mean                 0.6986    0.6648
+micro_f1_std                  0.0093    0.0387
+lrap_mean                     0.8503    0.8342
+lrap_std                      0.0096    0.0089
+macro_ap_mean                 0.7102    0.6715
+macro_ap_std                  0.0253    0.0226
+threshold_mean                0.2000    0.5500
+threshold_std                 0.0500    0.2291
+ece_mean                      0.0197    0.0337
+ece_std                       0.0010    0.0015
+ece_platt_mean                0.0135    0.0137
+ece_platt_std                 0.0007    0.0006
+erase_target_change_mean      0.0432    0.4728
+erase_target_change_std       0.0002    0.0003
+erase_other_change_mean       0.0000    0.0055
+erase_other_change_std        0.0000    0.0004
+p_pos_before_erase_mean       0.4401    0.7612
+p_pos_before_erase_std        0.0110    0.0197
+p_pos_after_erase_mean        0.0000    0.4994
+p_pos_after_erase_std         0.0000    0.0004
+eraser_comp_mean              0.1447    0.2443
+eraser_comp_std               0.0099    0.0081
+eraser_suff_mean              0.1309    0.1285
+eraser_suff_std               0.0113    0.0226
+seconds_mean               1580.9279  946.9011
+seconds_std                1211.1432  127.0759

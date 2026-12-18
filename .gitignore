@@ -11,3 +11,11 @@ outputs/
 tmp/
 artifacts/fisat_2026_overleaf_anonymous_source.zip
 *.log
+
+# journal extension
+checkpoints/
+AGENTS.md
+paper/journal/*.aux
+paper/journal/*.bbl
+paper/journal/*.blg
+paper/journal/*.out

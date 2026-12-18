@@ -1,0 +1,7 @@
+shots,reference,other,mean_diff,p_a_better,p_rope,p_b_better,corrected_t,corrected_p,n_folds
+,dm_k3_iso,dm_k1_fisat,0.0645,0.9885,0.0104,0.0011,2.7335,0.0074,100.0
+,dm_k3_iso,dm_k1_iso,-0.0072,0.1403,0.4283,0.4314,-0.4558,0.6495,100.0
+,dm_k3_iso,dm_k3_data,0.0014,0.2449,0.5768,0.1783,0.1165,0.9075,100.0
+,dm_k3_iso,dm_k3_iso_projector,0.007,0.4386,0.3683,0.1931,0.3577,0.7213,100.0
+,dm_k3_iso,emb_logreg,-0.0196,0.0701,0.2452,0.6847,-0.9845,0.3273,100.0
+,dm_k3_iso,emb_svm,-0.016,0.0973,0.2852,0.6176,-0.803,0.4239,100.0

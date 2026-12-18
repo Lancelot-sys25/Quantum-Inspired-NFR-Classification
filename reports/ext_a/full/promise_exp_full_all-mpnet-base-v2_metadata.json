@@ -1,0 +1,38 @@
+{
+  "dataset": "promise_exp",
+  "n": 525,
+  "labels": [
+    "availability",
+    "fault_tolerance",
+    "legal",
+    "look_and_feel",
+    "maintainability",
+    "operability",
+    "performance",
+    "portability",
+    "scalability",
+    "security",
+    "usability"
+  ],
+  "encoder": "st:sentence-transformers/all-mpnet-base-v2",
+  "args": {
+    "dataset": "promise_exp",
+    "encoder": "st:sentence-transformers/all-mpnet-base-v2",
+    "protocol": "full",
+    "folds": 10,
+    "repeats": 10,
+    "shots": [
+      2,
+      5,
+      10
+    ],
+    "seed": 42,
+    "models": null,
+    "setfit": false,
+    "setfit_model": "sentence-transformers/paraphrase-mpnet-base-v2",
+    "setfit_iterations": 20,
+    "rope": 0.01,
+    "out": "reports\\ext_a\\full"
+  },
+  "seconds_total": 1873.9503543376923
+}

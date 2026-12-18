@@ -1,0 +1,4 @@
+shots,reference,other,mean_diff,p_a_better,p_rope,p_b_better,corrected_t,corrected_p,n_folds
+2,dm_k3_iso,dm_k3_data_projector,0.0162,0.5249,0.0785,0.3966,0.1671,0.871,10.0
+5,dm_k3_iso,dm_k3_data_projector,0.0233,0.6083,0.1433,0.2484,0.4956,0.6321,10.0
+10,dm_k3_iso,dm_k3_data_projector,0.0191,0.6032,0.1919,0.2049,0.5671,0.5845,10.0
