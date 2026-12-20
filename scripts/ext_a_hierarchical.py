@@ -29,16 +29,24 @@ from scipy.special import gammaln
 ROOT = Path(__file__).resolve().parents[1]
 FULL = ROOT / "reports" / "ext_a" / "full"
 EXTRA = ROOT / "reports" / "ext_a" / "extra"
+RERUN = ROOT / "reports" / "ext_a" / "rerun"
 
 CONFIGS = {
-    "NICE/mpnet": "nice_fewshot_all-mpnet-base-v2",
+    "NICE/mpnet": "nice_fewshot_st-all-mpnet-base-v2",
     "NICE/Qwen-mean": "nice_fewshot_mean-Qwen3-Embedding-0.6B",
     "NICE/Qwen-st": "nice_fewshot_st-Qwen3-Embedding-0.6B",
     "ISO-sub/mpnet": "iso25010_subc_fewshot_st-all-mpnet-base-v2",
 }
 
 
-def load(tag: str) -> pd.DataFrame:
+def load(tag: str, source: str = "rerun") -> pd.DataFrame:
+    if source == "rerun":
+        df = pd.read_csv(RERUN / f"{tag}_folds.csv")
+        if tag.startswith("nice") and "setfit" not in df.model.values:  # SetFit splits are identical across encoders
+            s = pd.read_csv(RERUN / "nice_fewshot_setfit_from_gpu_run_folds.csv")  # identical splits
+            df = pd.concat([df, s[s.model == "setfit"]], ignore_index=True)
+        return df
+    tag = tag.replace("nice_fewshot_st-all-mpnet", "nice_fewshot_all-mpnet")
     frames = [pd.read_csv(FULL / f"{tag}_folds.csv")]
     extra = EXTRA / f"{tag}_folds.csv"
     if not extra.exists():  # older main runs had no pooling prefix for mpnet
@@ -94,11 +102,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--shots", type=int, nargs="+", default=[2, 5, 10])
     p.add_argument("--reference", default="dm_k3_iso_projector")
-    p.add_argument("--others", nargs="+", default=["emb_logreg", "setfit", "dm_k3_data", "dm_k3_data_projector", "dm_k1_iso"])
+    p.add_argument("--others", nargs="+", default=["emb_logreg", "emb_logreg_iso", "iso_cosine_platt", "setfit", "dm_k3_data", "dm_k3_data_projector", "dm_k1_iso"])
+    p.add_argument("--source", choices=["rerun", "original"], default="rerun")
     p.add_argument("--rope", type=float, default=0.01)
-    p.add_argument("--out", default=str(ROOT / "reports" / "ext_a" / "hierarchical_fewshot.csv"))
+    p.add_argument("--out", default=str(ROOT / "reports" / "ext_a" / "rerun" / "hierarchical_fewshot.csv"))
     args = p.parse_args()
-    data = {name: load(tag) for name, tag in CONFIGS.items()}
+    data = {name: load(tag, args.source) for name, tag in CONFIGS.items()}
     rng = np.random.default_rng(1)
     rows = []
     for shots in args.shots:

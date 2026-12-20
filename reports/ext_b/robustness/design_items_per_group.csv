@@ -1,0 +1,6 @@
+pair,a_only,b_only,both,neither
+availability|fault_tolerance,7,7,6,4
+operability|maintainability,8,7,4,5
+performance|scalability,7,7,6,4
+security|usability,7,7,5,5
+usability|look_and_feel,6,6,8,4

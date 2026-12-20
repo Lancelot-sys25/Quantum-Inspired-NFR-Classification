@@ -26,7 +26,7 @@ import torch
 from torch import nn
 
 from ext_a_run import best_threshold, metrics
-from quantum_re_nfr.born_head import BornHead, BornLogitHead, LinearHead
+from quantum_re_nfr.born_head import BornHead, BornLogitHead, CosineHead, LinearHead
 from quantum_re_nfr.datasets import load_dataset
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +63,8 @@ def build(args, n_labels, head_kind, device):
         head = BornHead(hidden, n_labels, rank=args.rank)
     elif head_kind == "born_logit":
         head = BornLogitHead(hidden, n_labels, rank=args.rank)
+    elif head_kind == "cosine":
+        head = CosineHead(hidden, n_labels)
     else:
         head = LinearHead(hidden, n_labels)
     return Classifier(base, head).to(device)
@@ -134,7 +136,7 @@ def platt(y_val, p_val, p_test):
 
 
 @torch.no_grad()
-def erasure(model, tok, texts, y, idx, device, n_labels):
+def erasure(model, tok, texts, y, idx, device, n_labels, hidden_level=False):
     """Mean |change| of the erased label and of all other labels, plus, on the
     requirements that carry the erased label, its probability before and after
     erasure (an effective erasure drives the latter to ~0)."""
@@ -144,7 +146,7 @@ def erasure(model, tok, texts, y, idx, device, n_labels):
         base = torch.sigmoid(model.head(h))
         yb = torch.tensor(y[pos], device=base.device, dtype=torch.bool)
         for j in range(n_labels):
-            after = torch.sigmoid(model.head.erase(h, j))
+            after = torch.sigmoid(model.head.erase_hidden(h, j) if hidden_level else model.head.erase(h, j))
             diff = (after - base).abs()
             target.append(diff[:, j].mean().item())
             others = torch.cat([diff[:, :j], diff[:, j + 1 :]], dim=1)
@@ -226,20 +228,27 @@ def main():
             m = metrics(y[te], proba, thr)
             cal = platt(y[iva], val_proba, proba)
             e_target, e_side, p_before, p_after = erasure(model, tok, texts, y, te, device, y.shape[1])
+            h_target, h_side, _, h_after = erasure(model, tok, texts, y, te, device, y.shape[1], hidden_level=True)
             comp, suff = eraser(model, tok, texts, y, te, device)
-            rows.append({"fold": f, "head": head, **m, "ece": ece(y[te], proba), "ece_platt": ece(y[te], cal),
+            rows.append({"seed": args.seed, "fold": f, "head": head, **m, "ece": ece(y[te], proba), "ece_platt": ece(y[te], cal),
                          "erase_target_change": e_target,
-                         "erase_other_change": e_side, "p_pos_before_erase": p_before, "p_pos_after_erase": p_after, "eraser_comp": comp, "eraser_suff": suff, "seconds": time.time() - t0})
+                         "erase_other_change": e_side, "p_pos_before_erase": p_before, "p_pos_after_erase": p_after,
+                         "erase_hidden_target_change": h_target, "erase_hidden_other_change": h_side, "p_pos_after_erase_hidden": h_after,
+                         "eraser_comp": comp, "eraser_suff": suff, "seconds": time.time() - t0})
+            pred_dir = Path(args.out) / "predictions"
+            pred_dir.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(pred_dir / f"{data.name}_{args.model.split('/')[-1]}_s{args.seed}_f{f}_{head}.npz",
+                                test_idx=te, proba=proba, proba_platt=cal, threshold=thr)
             print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in rows[-1].items()}, flush=True)
             del model
             torch.cuda.empty_cache()
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    tag = f"{data.name}_{args.model.split('/')[-1]}"
+    tag = f"{data.name}_{args.model.split('/')[-1]}_s{args.seed}"
     res = pd.DataFrame(rows)
     res.to_csv(out / f"{tag}_folds.csv", index=False)
-    summary = res.drop(columns=["fold"]).groupby("head").agg(["mean", "std"]).round(4)
+    summary = res.drop(columns=["fold", "seed"]).groupby("head").agg(["mean", "std"]).round(4)
     summary.columns = ["_".join(c) for c in summary.columns]
     summary.to_csv(out / f"{tag}_summary.csv")
     (out / f"{tag}_metadata.json").write_text(json.dumps(vars(args), indent=2), encoding="utf-8")

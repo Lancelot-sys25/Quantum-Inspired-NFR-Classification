@@ -28,6 +28,7 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, f1_score, label_ranking_average_precision_score
+from sklearn.model_selection import GridSearchCV
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
@@ -41,6 +42,7 @@ from quantum_re_nfr.stats import correlated_bayesian_ttest
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_MODEL = "dm_k3_iso"
+TUNE_C = [0.01, 0.1, 1.0, 10.0, 100.0]
 
 
 # ----------------------------------------------------------------- models
@@ -60,6 +62,14 @@ def model_specs(args) -> dict:
         "fisat_hybrid_tfidf": ("text", lambda: HybridQuantumSVMNFRClassifier(random_state=seed)),
         "emb_logreg": ("emb", lambda: OneVsRestClassifier(LogisticRegression(max_iter=3000, class_weight="balanced", C=1.0))),
         "emb_svm": ("emb", lambda: OneVsRestClassifier(LinearSVC(class_weight="balanced", dual="auto", random_state=seed))),
+        # review additions: tuned baselines (full protocol only; inner 3-fold CV on the training fold)
+        "emb_logreg_tuned": ("emb", lambda: OneVsRestClassifier(GridSearchCV(
+            LogisticRegression(max_iter=3000, class_weight="balanced"), {"C": TUNE_C}, cv=3, scoring="f1"))),
+        "emb_svm_tuned": ("emb", lambda: OneVsRestClassifier(GridSearchCV(
+            LinearSVC(class_weight="balanced", dual="auto", random_state=seed), {"C": TUNE_C}, cv=3, scoring="f1"))),
+        # same ISO/IEC 25010 descriptions as the ISO-initialised models, given to classical models
+        "emb_logreg_iso": ("emb_iso", lambda: OneVsRestClassifier(LogisticRegression(max_iter=3000, class_weight="balanced", C=1.0))),
+        "iso_cosine_platt": ("iso_cos", None),
         "dm_k1_fisat": dm(k=1, init="data", center=False, anchor=0.0, refine_epochs=0),
         "dm_k1_iso": dm(k=1, init="iso"),
         "dm_k3_iso": dm(k=3, init="iso"),
@@ -81,7 +91,15 @@ def fit_predict(name, spec, data: NFRDataset, X, iso, tr, te, args) -> np.ndarra
     ytr = data.y[tr]
     if kind == "setfit":
         return setfit_scores([data.texts[i] for i in tr], ytr, [data.texts[i] for i in te], args)
+    if kind == "iso_cos":
+        return iso_cosine_scores(X[tr], ytr, X[te], iso)
     model = factory()
+    if kind == "emb_iso":
+        # ISO descriptions as extra positive examples of their own label (negatives for no label)
+        Xa = [X[tr]] + [d for d in iso if len(d)]
+        ya = [ytr] + [np.tile(np.eye(len(iso), dtype=int)[j], (len(d), 1)) for j, d in enumerate(iso) if len(d)]
+        model.fit(np.vstack(Xa), np.vstack(ya))
+        return np.asarray(model.predict_proba(X[te]))
     if kind == "text":
         texts = np.array(data.texts, dtype=object)
         model.fit(list(texts[tr]), ytr)
@@ -96,6 +114,32 @@ def fit_predict(name, spec, data: NFRDataset, X, iso, tr, te, args) -> np.ndarra
         return np.asarray(model.predict_proba(inputs))
     except AttributeError:
         return _sig(np.asarray(model.decision_function(inputs)))
+
+
+def iso_cosine_scores(Xtr, ytr, Xte, iso) -> np.ndarray:
+    """Zero-shot nearest ISO description: score_j = max_m cos(x - mu, d_jm - mu) (mu = training mean),
+    mapped to a probability by a per-label 1-D Platt (logistic) fit on the training fold.
+    Labels without a description fall back to the cosine to their positive centroid."""
+    mu = Xtr.mean(0)
+    unit = lambda a: (a - mu) / np.linalg.norm(a - mu, axis=-1, keepdims=True).clip(1e-12)  # noqa: E731
+    Ztr, Zte = unit(Xtr), unit(Xte)
+
+    def raw(Z):
+        cols = []
+        for j, d in enumerate(iso):
+            D = unit(d) if len(d) else unit(Xtr[ytr[:, j] == 1].mean(0, keepdims=True))
+            cols.append((Z @ D.T).max(1))
+        return np.stack(cols, 1)
+
+    Str, Ste = raw(Ztr), raw(Zte)
+    out = np.zeros_like(Ste)
+    for j in range(Ste.shape[1]):
+        if 0 < ytr[:, j].sum() < len(ytr):
+            lr = LogisticRegression(class_weight="balanced").fit(Str[:, [j]], ytr[:, j])
+            out[:, j] = lr.predict_proba(Ste[:, [j]])[:, 1]
+        else:
+            out[:, j] = _sig(10 * Ste[:, j])
+    return out
 
 
 def setfit_scores(train_texts, ytr, test_texts, args) -> np.ndarray:

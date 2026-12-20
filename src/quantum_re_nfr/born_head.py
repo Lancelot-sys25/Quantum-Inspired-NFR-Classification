@@ -51,6 +51,13 @@ class BornHead(nn.Module):
         psi[:, label * self.rank : (label + 1) * self.rank] = 0.0
         return self.a * self.born(psi) + self.b
 
+    def erase_hidden(self, h: torch.Tensor, label: int) -> torch.Tensor:
+        """Representation-level erasure, the analogue of LinearHead.erase: remove from h the
+        r-dimensional row space of the label's block of W, then apply the full head."""
+        Wj = self.proj.weight[label * self.rank : (label + 1) * self.rank]  # (r, H)
+        Q, _ = torch.linalg.qr(Wj.T)                                        # (H, r)
+        return self.forward(h - (h @ Q) @ Q.T)
+
     def token_contributions(self, tokens_h: torch.Tensor, label: int) -> torch.Tensor:
         """Exact split of s_label over tokens when h is the mean of tokens_h (T, H):
         psi_block = sum_t W h_t / (T * norm) (+ bias share), s = sum_t <psi_block, part_t>."""
@@ -78,8 +85,37 @@ class LinearHead(nn.Module):
         h = h - (h @ w)[:, None] * w[None]
         return self.lin(h)
 
+    erase_hidden = erase
+
     def token_contributions(self, tokens_h, label: int):
         return tokens_h @ self.lin.weight[label] / len(tokens_h)
+
+
+class CosineHead(nn.Module):
+    """Classical control for the normalised Born state: logit_j = softplus(g_j) * cos(h, w_j) + b_j.
+    Like the Born head it only sees the direction of h, but it has no squared amplitudes,
+    no disjoint subspaces and no anchor."""
+
+    def __init__(self, hidden: int, n_labels: int):
+        super().__init__()
+        self.w = nn.Parameter(torch.randn(n_labels, hidden) * hidden ** -0.5)
+        self.g = nn.Parameter(torch.full((n_labels,), 2.3))  # softplus(2.3) ~ 2.4
+        self.b = nn.Parameter(torch.zeros(n_labels))
+
+    def forward(self, h):
+        cos = nn.functional.normalize(h, dim=-1) @ nn.functional.normalize(self.w, dim=-1).T
+        return nn.functional.softplus(self.g) * 10 * cos + self.b
+
+    def erase(self, h, label: int):
+        w = nn.functional.normalize(self.w[label], dim=0)
+        return self.forward(h - (h @ w)[:, None] * w[None])
+
+    erase_hidden = erase
+
+    def token_contributions(self, tokens_h, label: int):
+        h = tokens_h.mean(0)
+        w = nn.functional.normalize(self.w[label], dim=0)
+        return nn.functional.softplus(self.g[label]) * 10 * (tokens_h @ w) / (len(tokens_h) * h.norm())
 
 
 class BornLogitHead(BornHead):

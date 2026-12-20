@@ -79,7 +79,7 @@ def main():
                              "ari": ari_iso(m, data, X, te, iso) if ds == "iso25010_char" else np.nan})
                 print(rows[-1], flush=True)
     res = pd.DataFrame(rows)
-    res.to_csv(ROOT / "reports" / "ext_a" / "subsense_tradeoff.csv", index=False)
+    res.to_csv(ROOT / "reports" / "ext_a" / "rerun" / "subsense_tradeoff.csv", index=False)
     print(res.groupby(["dataset", "variant"])[["macro_f1", "macro_ap", "eff_senses", "ari"]].mean().round(3).to_string())
 
 
