@@ -4,7 +4,7 @@ Phạm vi: đối chiếu số liệu/claim trong `paper/journal/main.tex` với
 
 Kết quả chung: **mọi số trong Table 1–8 và các số chính trong text đều khớp file kết quả** (sai lệch ≤ làm tròn). Điểm yếu không nằm ở "số giả" mà ở (i) thiết kế so sánh (selection bias, baseline không tune, so sánh erasure bất đối xứng, quantum model 2-D bị hạn chế cấu trúc), (ii) khoảng trống tái lập (data thô không có trong repo, mô phỏng recoverability không có script, 2/7 test cần torch, không có script chạy ext_*), (iii) vài câu overclaim so với chính tiêu chí 0.95 của bài.
 
-Ghi chú tiền đề: `paper/journal/main.tex` và `references.bib` **giống hệt** bản scratchpad (diff rỗng). Header comment của main.tex vẫn ghi "DRAFT v0.1 (13 Dec 2026)" trong khi `\date` là v0.3 (lỗi nhỏ).
+Ghi chú tiền đề: `paper/journal/main.tex` và `references.bib` **giống hệt** bản LaTeX v0.3 được gửi kèm (diff rỗng). Header comment của main.tex vẫn ghi "DRAFT v0.1 (13 Dec 2026)" trong khi `\date` là v0.3 (lỗi nhỏ).
 
 ---
 

@@ -53,33 +53,37 @@ our conference model of multi-label non-functional requirement (NFR)
 classification and tests, in three directions, whether the quantum structure
 does any work. \emph{(A)~Label geometry}: every NFR label becomes a low-rank
 density matrix or projector over LLM embeddings, with sub-senses initialised
-from ISO/IEC~25010; the conference model is the special case of one sub-sense.
-\emph{(B)~Is labelling quantum-like?} Six open LLMs judged 120 requirements
-under both question orders and a conjunction condition (50{,}400 responses).
-\emph{(C)~Born-rule output layer}: LoRA-tuned 0.5B and 1.5B LLMs end in
-disjoint label subspaces instead of a linear layer.
+from ISO/IEC~25010. \emph{(B)~Is labelling quantum-like?} Six open LLMs judged
+120 requirements under both question orders and a conjunction condition.
+\emph{(C)~Born-rule output layer}: a LoRA-tuned 0.5B LLM ends in disjoint
+label subspaces instead of a linear layer.
 
-Evaluation used two multi-label datasets, three encoders, repeated
-cross-validation and Bayesian (including hierarchical) tests. In~(A) the
-density-matrix model clearly beats the conference model and equals logistic
-regression on the same embeddings when data are plentiful. With two examples
-per label, the ISO-initialised projector is best in all four configurations
-(pooled $+0.09$ Macro-F1, $P(\delta_0>0)\approx0.9$). That gain comes from ISO
-knowledge encoded as a subspace: without the prior the projector is worse.
-Default training collapses the sub-senses, which carry meaning only under
-regularisation.
+Evaluation used two multi-label datasets, a single-label check, three
+encoders, repeated
+cross-validation, classical controls and Bayesian (including hierarchical)
+tests. In~(A) the density-matrix model credibly beats the conference model
+and equals logistic regression on the same embeddings when data are
+plentiful. With two examples per label the ISO prior helps, but logistic
+regression trained on the ISO descriptions as extra examples is at least as
+good as the projector ($\delta_0=-0.061$, $P(\delta_0>0)=0.19$): the gain comes
+from ISO knowledge, not from the subspace. Default training collapses the
+sub-senses, which carry meaning only under regularisation.
 
-In~(B), order effects and conjunction fallacies are robust, and the QQ
-equality holds in aggregate. Item-level and mixed-effects analyses, however,
-show a simple position bias, and quantum models fit worse than classical ones.
+In~(B), order effects and conjunction fallacies are well above an
+exchangeable null, and the QQ equality holds in aggregate (TOST). The QQ
+equality is, however, also predicted by a classical position-bias model,
+which fits the item-level data far better than a quantum model; a recovery
+simulation shows the comparison can tell the two apart.
 
-In~(C), a Born layer with log-odds calibration is at least as accurate and as
-well calibrated as a linear layer. It is the only layer that removes a label
-completely without changing any other. Its token explanations are no more
+In~(C), over three seeds, a Born layer with log-odds calibration has a
+credible Macro-AP gain over linear and cosine heads ($+0.05$) but no credible
+Macro-F1 gain, and keeps calibration. Its erasure is exact in its own state
+space but not in the representation, and its token explanations are no more
 faithful than a linear model's or an LLM's self-explanations.
 
-Quantum structure helps where a structured prior and exact subspace operations
-matter, not as a general accuracy or explainability advantage.
+Quantum structure does little measurable work here beyond a modest ranking
+gain in the output layer; most apparent advantages are explained by the
+prior knowledge or by classical models.
 \end{abstract}
 
 \noindent\textbf{Keywords:} requirements engineering; non-functional
@@ -171,8 +175,9 @@ correspond to three places where quantum structure could in principle matter.
   LLMs, released as a reusable protocol for human participants
   (Section~\ref{sec:results-b}).
   \item A Born-rule output layer for LoRA-fine-tuned LLMs, with a proof that
-  subspace erasure has no side effects and an empirical comparison with a
-  linear head (Section~\ref{sec:results-c}).
+  subspace erasure is exact in the head's state space, a measurement of its
+  side effects in the representation, and a three-seed comparison with linear
+  and cosine heads (Section~\ref{sec:results-c}).
   \item Negative and mixed results reported as such: where the quantum model is
   equivalent or worse, we say so (Section~\ref{sec:discussion}).
 \end{enumerate}
@@ -222,7 +227,10 @@ Van Rijsbergen~\cite{vanrijsbergen2004geometry} framed information retrieval in
 Hilbert-space terms. Density matrices were used for term dependencies in
 retrieval~\cite{sordoni2013quantum} and for matching and classification in
 neural NLP~\cite{zhang2018quantum,li2019cnm}; Uprety et
-al.~\cite{uprety2020survey} survey the field. A recurring criticism is that
+al.~\cite{uprety2020survey} survey the field. Closest to our Direction~C,
+Guidotti and Ferrara~\cite{guidotti2022born} proposed a text classifier in
+which class probabilities are obtained with Born's rule. A recurring
+criticism is that
 many such models reduce to familiar linear-algebra operations. Our
 Direction~A makes this explicit: we identify exactly which special case
 equals the classical model and measure what the extra structure adds.
@@ -235,9 +243,13 @@ fallacy~\cite{tversky1983conjunction,busemeyer2011conjunction}. Wang and
 Busemeyer~\cite{wang2013qq} derived the QQ equality, a parameter-free
 prediction of the quantum question-order model. It was confirmed in dozens of
 national surveys~\cite{wang2014pnas}. Recent work treats LLMs as participants
-in cognitive experiments~\cite{binz2023gpt3}. To our knowledge, order effects
-and the QQ equality have not been studied for requirement labelling, by humans
-or by LLMs.
+in cognitive experiments~\cite{binz2023gpt3}, and order sensitivity of LLMs
+is well documented outside quantum cognition: LLM judges prefer the answer
+shown in a particular position~\cite{wang2024fair}, and multiple-choice
+accuracy changes with the order of the options~\cite{pezeshkpour2024order}.
+Such position biases are a classical alternative explanation for any order
+effect we observe. To our knowledge, order effects and the QQ equality have not
+been studied for requirement labelling, by humans or by LLMs.
 
 \paragraph{Faithfulness, calibration and erasure.}
 ERASER~\cite{deyoung2020eraser} measures the faithfulness of rationales by
@@ -326,8 +338,9 @@ checked numerically in the test suite.
 \subsection{ISO/IEC 25010 initialisation}
 For every label we wrote short paraphrased descriptions of the ISO/IEC~25010
 sub-characteristics that define it. Examples are \textsc{Security}
-$\to$ confidentiality, integrity, authenticity and
-accountability/non-repudiation, and \textsc{Availability} $\to$ availability, uptime schedule and
+$\to$ confidentiality, integrity, authenticity,
+accountability and non-repudiation, and \textsc{Availability} $\to$ availability,
+uptime schedule and
 recoverability. The descriptions are our own wording, not quotations of the
 standard. The one NICE label that the standard does not cover
 (\textsc{Legal}) received a hand-written description; as in the conference
@@ -464,42 +477,60 @@ $B_j$ of $r$ coordinates:
 \begin{equation}
   \psi=\frac{[\,Wh+b;\ \beta\,]}{\lVert[\,Wh+b;\ \beta\,]\rVert}\in\R^{Lr+1},\qquad
   s_j=\lVert P_j\psi\rVert^2=\sum_{i\in B_j}\psi_i^2,\qquad
-  p_j=\sigma(a_js_j+b_j).
+  p_j=\sigma(a_js_j+c_j).
 \end{equation}
 Since the blocks are orthogonal, $\sum_js_j\le1$, and the remainder is the
 weight of the anchor (``none of the labels'') direction. We study two
 calibrations of $s_j$. The \emph{affine} Born head uses
-$p_j=\sigma(a_js_j+b_j)$, as written above. The \emph{log-odds} Born head uses
+$p_j=\sigma(a_js_j+c_j)$, as written above. The \emph{log-odds} Born head uses
 \begin{equation}
-  p_j=\sigma\!\big(\mathrm{softplus}(a_j)\,\operatorname{logit}(s_j)+b_j\big),
+  p_j=\sigma\!\big(\mathrm{softplus}(a_j)\,\operatorname{logit}(s_j)+c_j\big),
   \label{eq:logodds}
 \end{equation}
 which maps $s_j\to0$ to $p_j\to0$ ($s_j$ is clipped to $[10^{-6},1-10^{-6}]$).
-Under the affine head, an erased label keeps $p_j=\sigma(b_j)$.
+Under the affine head, an erased label keeps $p_j=\sigma(c_j)$.
 
-\begin{proposition}[Exact erasure]
+\begin{proposition}[Exact erasure in the state space]
 Erasing label $j$ by $\psi\mapsto(I-P_j)\psi$ (without renormalisation) sets
 $s_j=0$ and leaves $s_i$, hence $p_i$, unchanged for every $i\neq j$. Under the
 log-odds head (Eq.~\eqref{eq:logodds}) the erased label's probability becomes
-$p_j=\sigma(-13.8\,\mathrm{softplus}(a_j)+b_j)\approx0$.
+$p_j=\sigma(-13.8\,\mathrm{softplus}(a_j)+c_j)\approx0$.
 \end{proposition}
 \begin{proof}
 $P_iP_j=0$ for $i\neq j$, so $P_i(I-P_j)\psi=P_i\psi$.
 \end{proof}
-\noindent A linear head $\ell=Vh$ has no such guarantee. Removing the direction
-of $V_j$ from $h$ changes $\ell_i$ whenever $V_i\not\perp V_j$. Because mean
+\noindent The guarantee is limited to the head's own state space. A linear
+head $\ell=Vh$ can also remove one label without side effects at the output
+(by dropping logit $j$). What differs is erasure in the \emph{representation}
+$h$, the setting of concept-erasure methods~\cite{ravfogel2020inlp,belrose2023leace}.
+For the linear head we remove the direction of $V_j$ from $h$, which changes
+$\ell_i$ whenever $V_i\not\perp V_j$. For the Born heads we remove the span of
+the rows of $W$ that feed block $B_j$; because $\psi$ is renormalised, the
+other $s_i$ can then change too. We report both kinds of erasure. Because mean
 pooling is linear, the Born head also admits an exact token decomposition of
-$s_j$, as in Section~\ref{sec:decomp}. The linear head's logit decomposes
+$s_j$, as in Section~\ref{sec:decomp}; the linear head's logit decomposes
 trivially.
 
-\paragraph{Setup.} Backbone Qwen2.5-0.5B~\cite{qwen2025report} in bfloat16 with
+\paragraph{Control head.} A Born head differs from a linear head in two ways:
+it normalises the state, and it scores labels by squared norms of disjoint
+blocks. To separate the two we add a \emph{cosine} head,
+$p_j=\sigma(\gamma_j\cos(h,v_j)+c_j)$ with a learned per-label scale $\gamma_j>0$, which
+normalises but has neither blocks nor the Born rule.
+
+\paragraph{Setup.} Backbone Qwen2.5-0.5B~\cite{qwen2025report} with
 LoRA~\cite{hu2022lora} (rank 8, on the query/key/value/output projections),
-$r=4$ dimensions per label and $\beta=1$. Training uses BCE with per-label positive weights (capped at 20), learning rate
-$2\times10^{-4}$, batch size 8, 8 epochs and maximum length 96 tokens. The
-heads share the backbone, LoRA configuration, folds and seeds. We use NICE with
-5-fold iterative stratification. All three heads (affine Born, log-odds Born,
-linear) share every other setting. Thresholds and post-hoc per-label Platt
-scaling are fitted on a held-out 15\% of each training fold.
+$r=4$ dimensions per label and $\beta=1$. Training uses BCE with per-label
+positive weights (capped at 20), learning rate $2\times10^{-4}$, batch size 8,
+8 epochs and maximum length 96 tokens. All heads share the backbone, LoRA
+configuration, folds and seeds. We use NICE with 5-fold iterative
+stratification, repeated with three seeds (42, 43, 44); each seed gives a
+different partition and initialisation, i.e.\ a $3\times5$ repeated
+cross-validation, and the Bayesian correlated $t$-test uses $\rho=1/5$.
+Thresholds and post-hoc per-label Platt scaling are fitted on a held-out 15\%
+of each training fold. The log-odds Born, cosine and linear heads were run with
+all three seeds; the affine Born head, which Section~\ref{sec:results-c} shows
+to be poorly calibrated, with seed 42 only. All runs in Table~\ref{tab:c} were
+made on CPU in float32 (our earlier, single-seed run used a GPU in bfloat16).
 
 % ---------------------------------------------------------------------
 \section{Experimental setup}
@@ -754,6 +785,7 @@ prior\} $\times$ \{density, projector\} at $n\le2$ still shows an interaction
 within the density-matrix family.
 \begin{center}
 \footnotesize
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
  & NICE/mpnet & NICE/Qwen-mean & NICE/Qwen-st & ISO sub./mpnet \\
@@ -765,7 +797,7 @@ projector, ISO prior (\texttt{dm\_k3\_iso\_projector}) & 0.472 & 0.484 & 0.486 &
 \midrule
 LR, no prior / LR, ISO prior & 0.356 / 0.567 & 0.398 / 0.544 & 0.378 / 0.567 & 0.262 / 0.369 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
 Without the ISO prior the projector is \emph{worse} than the density matrix in
 all four configurations ($-0.011$ to $-0.045$); with the prior it is better by
@@ -804,6 +836,7 @@ Macro-F1 difference (first model minus second). $P(\delta_0>0)$ and predictive
 probabilities for a new configuration (ROPE 0.01).}
 \label{tab:hier}
 \footnotesize
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lllccccc}
 \toprule
 $n$ & model & vs.\ & $\delta_0$ [95\% interval] & $P(\delta_0>0)$ & $P(\text{better})$ & $P(\text{ROPE})$ & $P(\text{worse})$ \\
@@ -821,7 +854,7 @@ $n$ & model & vs.\ & $\delta_0$ [95\% interval] & $P(\delta_0>0)$ & $P(\text{bet
 \multirow{2}{*}{$\le10$} & projector & LR & $-0.000$ [$-0.065$, $0.065$] & 0.48 & 0.39 & 0.23 & 0.38 \\
  & LR + ISO & LR & $+0.020$ [$-0.015$, $0.057$] & 0.91 & 0.70 & 0.19 & 0.11 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 The pooled analysis is honest about how much four configurations can show. The
@@ -1134,97 +1167,103 @@ The same three forms are released for human participants
 
 \begin{table}[t]
 \centering
-\caption{Output layers on Qwen2.5-0.5B + LoRA (NICE, 5-fold; identical
-backbone, folds and seeds). Erasure: mean absolute change in the erased
-label's probability over all test requirements (target), mean absolute change
-of all other labels (side effect), and the erased label's mean probability on
-the requirements that carry it, before $\to$ after erasure. ERASER at 20\% of
-tokens. Last column: Bayesian correlated $t$-test, log-odds Born vs linear
+\caption{Output layers on Qwen2.5-0.5B + LoRA (NICE, 3 seeds $\times$ 5 folds;
+identical backbone, folds and seeds; affine Born head: seed 42 only, 5 folds).
+Erasure: mean absolute change in the erased label's probability over all test
+requirements (target); mean absolute change of all other labels when erasing
+in the head's state space (output) or in the representation $h$ (hidden); and
+the erased label's mean probability on the requirements that carry it, before
+$\to$ after state-space erasure. ERASER at 20\% of tokens. Last column:
+Bayesian correlated $t$-test, log-odds Born vs linear over the 15 folds
 (ROPE 0.01).}
 \label{tab:c}
-\small
-\begin{tabular}{lcccc}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
 \toprule
-Metric & Born (affine) & Born (log-odds) & Linear & $P(\text{log-odds better})$ \\
+Metric & Born (affine) & Born (log-odds) & Cosine & Linear & $P(\text{log-odds better})$ \\
 \midrule
-Macro-F1 $\uparrow$          & 0.715 $\pm$ 0.069 & \textbf{0.747} $\pm$ 0.017 & 0.675 $\pm$ 0.066 & 0.88 \\
-Micro-F1 $\uparrow$          & 0.753 & \textbf{0.776} & 0.728 & \\
-Macro-AP $\uparrow$          & 0.807 & \textbf{0.822} & 0.765 & 0.99 \\
-LRAP $\uparrow$              & 0.878 & \textbf{0.883} & 0.859 & \\
-ECE, raw $\downarrow$        & 0.137 & \textbf{0.058} & 0.061 & 0.09 ($P_{\text{ROPE}}=0.88$) \\
-ECE, after Platt $\downarrow$ & \textbf{0.053} & 0.057 & 0.061 & 0.08 ($P_{\text{ROPE}}=0.91$) \\
-Erasure: target change       & 0.115 & 0.093 & 0.475 & \\
-Erasure: side effect $\downarrow$ & \textbf{0.0000} & \textbf{0.0000} & 0.0042 & \\
-Erasure: $p_j$ on positives  & 0.70 $\to$ 0.12 & 0.49 $\to$ \textbf{0.00} & 0.65 $\to$ 0.50 & \\
-ERASER compr.\ $\uparrow$    & 0.136 & 0.118 & \textbf{0.169} & 0.00 ($P_{\text{worse}}=0.99$) \\
-ERASER suff.\ $\downarrow$   & 0.179 & 0.197 & \textbf{0.160} & 0.20 \\
+Macro-F1 $\uparrow$          & 0.727 $\pm$ 0.058 & 0.712 $\pm$ 0.042 & 0.665 $\pm$ 0.045 & 0.672 $\pm$ 0.043 & 0.82 \\
+Micro-F1 $\uparrow$          & 0.770 & 0.751 & 0.715 & 0.725 & 0.74 \\
+Macro-AP $\uparrow$          & 0.802 & \textbf{0.806} & 0.762 & 0.756 & 0.99 \\
+LRAP $\uparrow$              & 0.884 & 0.872 & 0.854 & 0.854 & 0.71 \\
+ECE, raw $\downarrow$        & 0.134 & \textbf{0.056} & 0.058 & 0.061 & 0.15 ($P_{\text{ROPE}}=0.85$) \\
+ECE, after Platt $\downarrow$ & \textbf{0.052} & 0.057 & 0.058 & 0.061 & 0.07 ($P_{\text{ROPE}}=0.93$) \\
+Erasure: target change       & 0.115 & 0.093 & 0.446 & 0.474 & \\
+Erasure side effect, output $\downarrow$ & \textbf{0.0000} & \textbf{0.0000} & 0.0052 & 0.0042 & \\
+Erasure side effect, hidden $\downarrow$ & 0.0114 & 0.0097 & 0.0052 & \textbf{0.0042} & \\
+Erasure: $p_j$ on positives  & 0.70 $\to$ 0.12 & 0.48 $\to$ \textbf{0.00} & 0.65 $\to$ 0.50 & 0.66 $\to$ 0.50 & \\
+ERASER compr.\ $\uparrow$    & 0.137 & 0.119 & 0.145 & \textbf{0.174} & 0.00 ($P_{\text{worse}}=0.99$) \\
+ERASER suff.\ $\downarrow$   & 0.178 & 0.183 & \textbf{0.151} & 0.181 & 0.39 ($P_{\text{worse}}=0.42$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-Table~\ref{tab:c} summarises Direction~C. The affine Born and linear heads
-are the same runs as in our first experiment. Re-running them reproduced every
-number, which confirms that the three heads are compared on identical folds.
+Table~\ref{tab:c} summarises Direction~C. It replaces the single-seed results
+of our first experiment with a three-seed re-run that also includes the cosine
+control.
 
-\emph{Accuracy} is not reduced but improved. Over the linear head, the affine
-Born head gains $+0.040$ Macro-F1 and $+0.041$ Macro-AP ($P$ = 0.70 and 0.90),
-and the log-odds Born head $+0.073$ and $+0.056$ ($P$ = 0.88 and 0.99). The
-log-odds head is also much more stable across folds (Macro-F1 s.d.\ 0.017 vs
-0.066--0.069).
+\emph{Accuracy} is not reduced. Over the linear head, the log-odds Born head
+gains $+0.040$ Macro-F1 and $+0.051$ Macro-AP. Only the Macro-AP gain is
+credible: it holds in all 15 folds and has $P(\text{better})=0.99$. The
+Macro-F1 gain holds in 11 of 15 folds and has $P=0.82$; per seed it ranges
+from $+0.012$ to $+0.056$. The fold-to-fold spread is the same for all heads
+(Macro-F1 s.d.\ 0.042--0.045); the much smaller spread of the log-odds head in
+our first, single-seed run (0.017) did not replicate. The cosine head is
+equivalent to the linear head ($-0.007$ Macro-F1, $+0.007$ Macro-AP, every
+$P(\text{better})\le0.44$), and the log-odds Born head is better than the
+cosine head in Macro-AP ($P=0.94$). Normalising the representation alone
+therefore does not explain the ranking gain; the block structure with the
+log-odds calibration does.
 
 \emph{Calibration} depends on how $s_j$ enters the sigmoid. The affine head is
-poorly calibrated (raw ECE 0.137), because $s_j\in[0,1]$ with $\sum_js_j\le1$
+poorly calibrated (raw ECE 0.134), because $s_j\in[0,1]$ with $\sum_js_j\le1$
 compresses the range on which the sigmoid acts. The log-odds head removes this
-problem: its raw ECE (0.058) is practically equivalent to that of the linear
-head (0.061; $P_{\text{ROPE}}=0.88$). After per-label Platt scaling all three
-heads are equivalent (0.053--0.061). We therefore claim \emph{no loss} of
+problem: its raw ECE (0.056) is practically equivalent to that of the linear
+head (0.061; $P_{\text{ROPE}}=0.85$). After per-label Platt scaling all heads
+are equivalent (0.052--0.061). We therefore claim \emph{no loss} of
 calibration, but not reduced overconfidence.
 
-\emph{Erasure} behaves exactly as the proposition predicts. Both Born heads
-have zero side effect on other labels, against 0.0042 for rank-one erasure in
-the linear head. Removing the target label is a different matter. On the
-requirements that carry the erased label, the affine head's probability falls
-from 0.70 to 0.12, the log-odds head's to 0.00, and the linear head's only from
-0.65 to 0.50. Projecting out the label's weight direction moves the linear
-head's probabilities a lot on average (target change 0.475), but it does not
-remove the label where the label is present. The log-odds Born head is the
-only one of the three that removes the label completely while leaving every
-other label untouched.
+\emph{Erasure} in the head's state space behaves exactly as the proposition
+predicts: both Born heads have zero side effect on other labels, against
+0.0042 (linear) and 0.0052 (cosine) for rank-one erasure in $h$. On the
+requirements that carry the erased label, the log-odds head's probability
+falls from 0.48 to 0.00 and the affine head's from 0.70 to 0.12, whereas
+rank-one erasure in $h$ moves the linear and cosine heads only to 0.50, the
+value of their bias. Erasure in the representation tells a different story.
+Removing from $h$ the subspace that feeds a Born block also sets the target to
+0.00, but it changes the other labels by 0.0097 (log-odds) and 0.0114
+(affine), about twice the side effect of the linear head, because the state is
+renormalised. The exactness of Born erasure is therefore a property of the
+head's state space, where a linear head can achieve the same by dropping a
+logit, and not of the LLM representation.
 
 \emph{Faithfulness} of exact token attributions is lower for both Born heads
-(comprehensiveness 0.118--0.136 vs 0.169 for the linear head). As in
-Direction~A, an exact decomposition is not necessarily faithful under input
-editing.
+(comprehensiveness 0.119--0.137 vs 0.174 for the linear head;
+$P(\text{worse})=0.99$ for the log-odds head), and sufficiency is
+inconclusive. As in Direction~A, an exact decomposition is not necessarily
+faithful under input editing.
 
-\paragraph{Answer to RQ4.} With log-odds calibration, the Born-rule layer
-is at least as accurate as a linear layer. It is more accurate with the 0.5B
-backbone on both datasets (NICE Macro-AP $+0.056$, $P=0.99$) and equivalent
-with the 1.5B backbone. It is equally well calibrated. Of the three layers, it
-is the only one whose label erasure is both complete and side-effect-free, on
-both datasets and both backbones. Its token attributions are less faithful than
-the linear head's and about as faithful as an LLM's self-explanations.
-\paragraph{Replication on the ISO corpus.} We repeated the log-odds Born vs
-linear comparison on the ISO sub-characteristic view (27 labels, 4{,}113
-requirements). Because of compute limits we ran 3 of 5 folds and 4 epochs. The
-pattern holds. The log-odds Born head is better in Macro-AP
-(0.710 vs 0.672, $P(\text{better})=0.94$) and raw ECE (0.020 vs 0.034,
-$P=0.97$), and nominally better in Macro-F1 (0.614 vs 0.590, $P=0.60$). Its
-erasure is again complete and side-effect-free (positives $0.44\to0.00$, side
-effect 0 vs 0.0055; linear $0.76\to0.50$). Its token attributions are again
-less comprehensive (0.145 vs 0.244).
+\paragraph{Earlier single-seed runs.} Two further comparisons of the log-odds
+Born and linear heads come from our first, single-seed GPU experiment and were
+not re-run on CPU; they should be read as indicative. On the ISO
+sub-characteristic view (27 labels; the corpus before de-duplication, 4{,}113
+requirements; 3 of 5 folds and 4 epochs), the log-odds Born head was better in
+Macro-AP (0.710 vs 0.672, $P(\text{better})=0.94$) and raw ECE (0.020 vs 0.034,
+$P=0.97$), and nominally in Macro-F1 (0.614 vs 0.590, $P=0.60$); its
+state-space erasure was again complete and side-effect-free (positives
+$0.44\to0.00$; linear $0.76\to0.50$, side effect 0.0055), and its token
+attributions were again less comprehensive (0.145 vs 0.244). With
+Qwen2.5-1.5B on NICE (3 of 5 folds), Macro-F1 was 0.721 (log-odds Born) vs
+0.734 (linear) with $P(\text{linear better})=0.54$, Macro-AP 0.820 vs 0.801
+with $P(\text{Born better})=0.74$, and raw ECE 0.055 vs 0.049
+($P_{\text{ROPE}}=0.70$); the state-space erasure result was unchanged
+(positives $0.52\to0.00$ with zero side effect, against $0.69\to0.50$ and
+0.0033). The ranking gain may therefore shrink with larger backbones.
 
-\paragraph{A larger backbone.} With Qwen2.5-1.5B on NICE (3 of 5 folds), the
-accuracy advantage disappears. Macro-F1 is 0.721 (log-odds Born) vs 0.734
-(linear) with $P(\text{linear better})=0.54$; Macro-AP is 0.820 vs 0.801 with
-$P(\text{Born better})=0.74$. Calibration is equivalent (raw ECE 0.055 vs 0.049,
-$P_{\text{ROPE}}=0.70$). The erasure result is unchanged: positives fall
-$0.52\to0.00$ with zero side effect for the Born head, against $0.69\to0.50$ and
-a side effect of 0.0033 for the linear head. The accuracy gain seen with the
-0.5B backbone therefore looks like a small-model effect. The exact-erasure
-property, which holds by construction, is the robust advantage.
-
-\paragraph{Comparison with LLM self-explanations.} Our extension plan asked
-whether Born explanations are more faithful than an LLM's explanation of its
+\paragraph{Comparison with LLM self-explanations.} We also asked whether
+Born explanations are more faithful than an LLM's explanation of its
 own judgement. We prompted \texttt{qwen2.5:3b} (temperature 0) with every
 (requirement, gold label) pair of the NICE test split (105 pairs). We first
 read its probability of answering ``Yes'' from the first-token log-probabilities.
@@ -1238,8 +1277,8 @@ scores are sums of token contributions). Each explanation is compared with
 random words for the same model and budget; Table~\ref{tab:self} reports the
 pairs that each model accepts ($p\ge0.5$). The comparison is across models, so
 the informative quantity is the gain over random, not the raw values. The
-fine-tuned Born heads of Table~\ref{tab:c} were not saved and could not be
-included.
+fine-tuned Born heads of Table~\ref{tab:c} could not be included, because
+only their predictions, not their weights, were stored.
 
 \begin{table}[t]
 \centering
@@ -1250,6 +1289,7 @@ reported so that positive = better). Wilcoxon signed-rank test on the paired
 gains.}
 \label{tab:self}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 Explanation (model) & $n$ & Compr. & Gain [$p$] & Suff. & Gain [$p$] \\
@@ -1257,7 +1297,7 @@ Explanation (model) & $n$ & Compr. & Gain [$p$] & Suff. & Gain [$p$] \\
 Self-explanation (\texttt{qwen2.5:3b}) & 40 & 0.400 & $+0.196$ [0.064] & 0.573 & $+0.278$ [$<0.001$] \\
 Born decomposition (projector, Qwen-mean) & 68 & 0.278 & $+0.151$ [$<10^{-5}$] & 0.360 & $+0.250$ [$<10^{-8}$] \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Both kinds of explanation beat random words by a similar margin (sufficiency
@@ -1266,15 +1306,25 @@ explanation is therefore \emph{not} more faithful than the LLM's
 self-explanation. Its practical advantages lie elsewhere. It is exact and
 costs no extra inference, and it exists for every decision. By contrast, the
 LLM accepted only 40 of 101 gold labels, and in 4 of 105 pairs it listed words
-that do not occur in the requirement.
+that do not occur in the requirement (these 4 pairs are excluded).
+
+\paragraph{Answer to RQ4.} With log-odds calibration, the Born-rule layer is
+at least as accurate as a linear layer on the 0.5B backbone, credibly better in
+Macro-AP ($+0.051$, $P=0.99$, three seeds) but not credibly in Macro-F1
+($+0.040$, $P=0.82$), and a normalised cosine head does not share the gain. It
+is equally well calibrated, not better. Its label erasure is complete and
+side-effect-free in the head's own state space, but not in the LLM
+representation, where it disturbs other labels more than a linear head does.
+Its token attributions are less faithful than the linear head's and about as
+faithful as an LLM's self-explanations. Indicative single-seed runs suggest
+that the ranking gain may shrink with a 1.5B backbone.
 
 % ---------------------------------------------------------------------
 \section{Discussion}
 \label{sec:discussion}
 
 \paragraph{What the quantum structure does and does not do.}
-Across three directions, the evidence is mostly negative, with one clear
-exception.
+Across three directions, the evidence is mostly negative.
 \begin{enumerate}
   \item \emph{A structured prior, but not a better one.} A label as a span of
   named sub-senses is a natural carrier for domain knowledge (ISO/IEC~25010),
@@ -1285,26 +1335,32 @@ exception.
   zero-shot LLM that sees them as definitions, both beat the ISO-initialised
   projector at $n\le2$. Practitioners with few labels should inject the
   standard's descriptions into whatever classifier they use.
-  \item \emph{Exact subspace operations.} Orthogonal label subspaces make some
-  operations exact by construction. Erasing a label removes it completely and
-  touches no other label, on both datasets and both backbones. Sub-sense
-  attribution is the second such operation, with a caveat: it is meaningful
-  only if refinement is regularised.
+  \item \emph{A ranking gain in the output layer.} The one positive result
+  that survives three seeds and a classical control is the log-odds Born
+  layer's Macro-AP gain over linear and cosine heads on the 0.5B backbone
+  ($+0.051$ and $+0.044$). It is modest, it is not credible in Macro-F1, and
+  indicative single-seed runs suggest it may shrink with a 1.5B backbone.
+  \item \emph{Exact subspace operations, within limits.} Orthogonal label
+  subspaces make erasure in the head's state space exact by construction, but
+  a linear head achieves the same at the output, and in the representation the
+  Born head's erasure has larger side effects. Sub-sense attribution is
+  meaningful only if refinement is regularised.
 \end{enumerate}
-The formalism does \emph{not} buy accuracy when data are plentiful; the gain of
-the Born layer with a 0.5B backbone vanished with 1.5B. It does not make
-explanations more faithful than those of an equally simple linear model or of
-an LLM's own self-explanation. It does not make probabilities better
-calibrated, although with log-odds calibration it no longer makes them worse.
+The formalism does \emph{not} buy accuracy when data are plentiful. It does
+not make explanations more faithful than those of an equally simple linear
+model or of an LLM's own self-explanation. It does not make probabilities
+better calibrated, although with log-odds calibration it no longer makes them
+worse.
 
 \paragraph{Labelling as measurement.} Direction~B shows that, at least for
 LLM annotators, the answer to ``is this a security requirement?'' depends on
 what was asked before. For multi-label NFR datasets created by sequential
 question protocols, this means the label distribution is partly an artefact
 of question order. Annotation guidelines should randomise or counterbalance
-the order of label questions. The QQ pattern suggests that quantum probability
-is a reasonable \emph{descriptive} language for this context effect, but our
-minimal quantum model is not yet an adequate \emph{fitted} model.
+the order of label questions. The aggregate QQ pattern is compatible with
+quantum probability, but a classical position-bias model predicts it equally
+well and fits the item-level data far better, so our data give no reason to
+prefer a quantum account of LLM labelling.
 
 \paragraph{Reframing relative to our original hypotheses.} We expected the
 density-matrix model to beat SVM and SetFit at up to ten examples per label,
@@ -1339,7 +1395,10 @@ $t$-test with the Nadeau--Bengio correction rather than naive paired tests.
 Few-shot comparisons are individually underpowered; the hierarchical model
 pools only four configurations, three of which share one dataset, so its
 posterior intervals are wide.
-Direction~C uses 5 folds of one small dataset.
+Direction~C uses three seeds $\times$ 5 folds of one small dataset on CPU; the
+ISO and 1.5B runs are single-seed GPU runs and only indicative. The re-run of
+unparsed Direction~B responses is partial (one of two models completed) and
+LLM sampling is not reproducible token by token.
 
 \paragraph{External validity.} Two English multi-label datasets, one 0.5B
 backbone and six LLMs of 3--7B parameters. Results may differ for larger
@@ -1352,17 +1411,20 @@ yet included.
 
 We tested whether a quantum-inspired NFR classifier is more than a metaphor.
 Generalising rank-one label directions to ISO-initialised density matrices and
-projectors over LLM embeddings credibly improves on the conference model. It
-matches strong classical models when data are plentiful and leads at two
-examples per label, provided the ISO prior is present. A Born-rule output
-layer with log-odds calibration preserves accuracy and calibration and is the
-only layer that erases a label completely and in isolation, but its
-explanations are not more faithful. LLM annotators show order effects and
+projectors over LLM embeddings credibly improves on the conference model and
+matches, but does not beat, strong classical models when data are plentiful.
+At two examples per label the ISO descriptions help, but a logistic
+regression that uses them as extra training examples does at least as well
+as the projector, so the gain comes from ISO knowledge, not from the subspace.
+A Born-rule output layer with log-odds calibration gives a modest, credible
+Macro-AP gain over linear and cosine heads on a 0.5B backbone (three seeds),
+keeps calibration, and erases a label exactly in its own state space, but
+not in the representation, and its explanations are not more faithful. LLM annotators show order effects and
 conjunction fallacies when labelling NFRs and satisfy the QQ equality in
 aggregate. Item-level and mixed-effects analyses, however, show a position
 bias that classical models describe better than quantum ones. Future work:
-human annotators on the released protocol, more datasets to make the
-few-shot advantage credible, and regularised sub-senses as the default.
+human annotators on the released protocol, more datasets and larger
+backbones for the Born layer, and regularised sub-senses as the default.
 
 \paragraph{Data and code availability.} Code, configuration, per-fold results
 and the Direction~B materials (items, forms and all 50{,}400 LLM responses)

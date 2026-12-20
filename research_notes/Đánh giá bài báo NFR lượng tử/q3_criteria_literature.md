@@ -103,7 +103,7 @@ Literature RE đã có: NoRBERT, PRCBERT, zero-shot (Alhoshan), few-shot (Nayak)
 - ROAR/Recursive ROAR (xem mục 1); Jacovi & Goldberg 2020 (định nghĩa faithfulness) không truy xuất trực tiếp — chỉ thấy được cite trong [arXiv 2110.08412](https://arxiv.org/abs/2110.08412)
 
 ### Inferences
-- Phải so sánh: LR/linear-probe, SetFit, fine-tuned NoRBERT-style, prompt LLM zero/few-shot cùng open models (Qwen/Llama cỡ 0.5B–8B) *và* ít nhất một LLM lớn (GPT-4-class/Claude) làm tham chiếu "ceiling" — trong 2026 gần như được kỳ vọng vì các so sánh 2023–2025 đã phổ biến. Nếu không có tài nguyên, phải giải thích rõ và giảm claim ("regime of small, local, auditable models").
+- Phải so sánh: LR/linear-probe, SetFit, fine-tuned NoRBERT-style, prompt LLM zero/few-shot cùng open models (Qwen/Llama cỡ 0.5B–8B) *và* ít nhất một LLM lớn (cỡ GPT-4) làm tham chiếu "ceiling" — trong 2026 gần như được kỳ vọng vì các so sánh 2023–2025 đã phổ biến. Nếu không có tài nguyên, phải giải thích rõ và giảm claim ("regime of small, local, auditable models").
 - Orthogonal-subspace head có thể bị coi là biến thể của prototype/subspace classifier + concept-erasure; cần ablation so với INLP/LEACE-style projection và với prototype classifier.
 - "Born-rule head" không novel: phải cite Guidotti & Ferrara (2022) và Jafari et al. (2026) và nêu khác biệt.
 

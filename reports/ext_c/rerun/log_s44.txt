@@ -1,0 +1,65 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:06,  4.35it/s]Loading weights:  86%|████████▌ | 248/290 [00:00<00:00, 924.83it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 796.81it/s]
+{'seed': 44, 'fold': 0, 'head': 'born_logit', 'macro_f1': 0.6777, 'micro_f1': 0.7379, 'lrap': 0.8537, 'macro_ap': 0.7672, 'threshold': 0.2, 'ece': 0.0516, 'ece_platt': 0.0573, 'erase_target_change': 0.0929, 'erase_other_change': 0.0, 'p_pos_before_erase': 0.4992, 'p_pos_after_erase': 0.0, 'erase_hidden_target_change': 0.0929, 'erase_hidden_other_change': 0.0096, 'p_pos_after_erase_hidden': 0.0, 'eraser_comp': 0.1074, 'eraser_suff': 0.1818, 'seconds': 762.5774}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:49,  2.64it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 754.09it/s]
+{'seed': 44, 'fold': 0, 'head': 'linear', 'macro_f1': 0.6998, 'micro_f1': 0.759, 'lrap': 0.8751, 'macro_ap': 0.7599, 'threshold': 0.7, 'ece': 0.0563, 'ece_platt': 0.0589, 'erase_target_change': 0.4736, 'erase_other_change': 0.0039, 'p_pos_before_erase': 0.6897, 'p_pos_after_erase': 0.4985, 'erase_hidden_target_change': 0.4736, 'erase_hidden_other_change': 0.0039, 'p_pos_after_erase_hidden': 0.4985, 'eraser_comp': 0.1734, 'eraser_suff': 0.1481, 'seconds': 757.2784}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 113/290 [00:00<00:00, 1089.24it/s]Loading weights:  77%|███████▋  | 222/290 [00:00<00:00, 1046.65it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1094.28it/s]
+{'seed': 44, 'fold': 0, 'head': 'cosine', 'macro_f1': 0.583, 'micro_f1': 0.6667, 'lrap': 0.8283, 'macro_ap': 0.718, 'threshold': 0.3, 'ece': 0.0592, 'ece_platt': 0.0551, 'erase_target_change': 0.4486, 'erase_other_change': 0.0052, 'p_pos_before_erase': 0.6318, 'p_pos_after_erase': 0.4989, 'erase_hidden_target_change': 0.4486, 'erase_hidden_other_change': 0.0052, 'p_pos_after_erase_hidden': 0.4989, 'eraser_comp': 0.1158, 'eraser_suff': 0.0954, 'seconds': 747.0686}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:39,  2.89it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 780.20it/s]
+{'seed': 44, 'fold': 1, 'head': 'born_logit', 'macro_f1': 0.6721, 'micro_f1': 0.7136, 'lrap': 0.8471, 'macro_ap': 0.7758, 'threshold': 0.25, 'ece': 0.0504, 'ece_platt': 0.059, 'erase_target_change': 0.0932, 'erase_other_change': 0.0, 'p_pos_before_erase': 0.4707, 'p_pos_after_erase': 0.0, 'erase_hidden_target_change': 0.0932, 'erase_hidden_other_change': 0.0097, 'p_pos_after_erase_hidden': 0.0, 'eraser_comp': 0.1076, 'eraser_suff': 0.1793, 'seconds': 775.7615}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:16,  3.79it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 809.13it/s]
+{'seed': 44, 'fold': 1, 'head': 'linear', 'macro_f1': 0.6022, 'micro_f1': 0.6557, 'lrap': 0.8356, 'macro_ap': 0.7162, 'threshold': 0.1, 'ece': 0.0631, 'ece_platt': 0.066, 'erase_target_change': 0.4705, 'erase_other_change': 0.0043, 'p_pos_before_erase': 0.6566, 'p_pos_after_erase': 0.4997, 'erase_hidden_target_change': 0.4705, 'erase_hidden_other_change': 0.0043, 'p_pos_after_erase_hidden': 0.4997, 'eraser_comp': 0.211, 'eraser_suff': 0.1165, 'seconds': 779.4682}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:43,  6.63it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1476.35it/s]
+{'seed': 44, 'fold': 1, 'head': 'cosine', 'macro_f1': 0.6962, 'micro_f1': 0.7212, 'lrap': 0.8367, 'macro_ap': 0.7465, 'threshold': 0.45, 'ece': 0.0585, 'ece_platt': 0.0558, 'erase_target_change': 0.4359, 'erase_other_change': 0.0055, 'p_pos_before_erase': 0.6425, 'p_pos_after_erase': 0.4988, 'erase_hidden_target_change': 0.4359, 'erase_hidden_other_change': 0.0055, 'p_pos_after_erase_hidden': 0.4988, 'eraser_comp': 0.1535, 'eraser_suff': 0.1069, 'seconds': 782.251}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:59,  4.84it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1333.63it/s]
+{'seed': 44, 'fold': 2, 'head': 'born_logit', 'macro_f1': 0.693, 'micro_f1': 0.7333, 'lrap': 0.85, 'macro_ap': 0.781, 'threshold': 0.2, 'ece': 0.0604, 'ece_platt': 0.0587, 'erase_target_change': 0.0932, 'erase_other_change': 0.0, 'p_pos_before_erase': 0.4421, 'p_pos_after_erase': 0.0, 'erase_hidden_target_change': 0.0932, 'erase_hidden_other_change': 0.0097, 'p_pos_after_erase_hidden': 0.0, 'eraser_comp': 0.11, 'eraser_suff': 0.1695, 'seconds': 798.135}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:39,  7.36it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1235.87it/s]
+{'seed': 44, 'fold': 2, 'head': 'linear', 'macro_f1': 0.6294, 'micro_f1': 0.6845, 'lrap': 0.8047, 'macro_ap': 0.6964, 'threshold': 0.8, 'ece': 0.0658, 'ece_platt': 0.0626, 'erase_target_change': 0.4709, 'erase_other_change': 0.0048, 'p_pos_before_erase': 0.585, 'p_pos_after_erase': 0.4996, 'erase_hidden_target_change': 0.4709, 'erase_hidden_other_change': 0.0048, 'p_pos_after_erase_hidden': 0.4996, 'eraser_comp': 0.1697, 'eraser_suff': 0.1304, 'seconds': 815.1245}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:37,  7.80it/s]Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 1395.45it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1242.71it/s]
+{'seed': 44, 'fold': 2, 'head': 'cosine', 'macro_f1': 0.6327, 'micro_f1': 0.6796, 'lrap': 0.8229, 'macro_ap': 0.7544, 'threshold': 0.5, 'ece': 0.065, 'ece_platt': 0.0549, 'erase_target_change': 0.449, 'erase_other_change': 0.005, 'p_pos_before_erase': 0.5929, 'p_pos_after_erase': 0.4988, 'erase_hidden_target_change': 0.449, 'erase_hidden_other_change': 0.005, 'p_pos_after_erase_hidden': 0.4988, 'eraser_comp': 0.1597, 'eraser_suff': 0.111, 'seconds': 812.8631}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:45,  6.39it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1273.89it/s]
+{'seed': 44, 'fold': 3, 'head': 'born_logit', 'macro_f1': 0.7497, 'micro_f1': 0.8308, 'lrap': 0.9269, 'macro_ap': 0.8631, 'threshold': 0.25, 'ece': 0.053, 'ece_platt': 0.0523, 'erase_target_change': 0.0928, 'erase_other_change': 0.0, 'p_pos_before_erase': 0.5406, 'p_pos_after_erase': 0.0, 'erase_hidden_target_change': 0.0928, 'erase_hidden_other_change': 0.0097, 'p_pos_after_erase_hidden': 0.0, 'eraser_comp': 0.1375, 'eraser_suff': 0.2056, 'seconds': 811.0565}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:59,  4.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1137.24it/s]
+{'seed': 44, 'fold': 3, 'head': 'linear', 'macro_f1': 0.7366, 'micro_f1': 0.8116, 'lrap': 0.9095, 'macro_ap': 0.7813, 'threshold': 0.3, 'ece': 0.0444, 'ece_platt': 0.0566, 'erase_target_change': 0.4807, 'erase_other_change': 0.0032, 'p_pos_before_erase': 0.7211, 'p_pos_after_erase': 0.501, 'erase_hidden_target_change': 0.4807, 'erase_hidden_other_change': 0.0032, 'p_pos_after_erase_hidden': 0.501, 'eraser_comp': 0.2188, 'eraser_suff': 0.2766, 'seconds': 812.4971}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:55,  5.18it/s]Loading weights:  89%|████████▊ | 257/290 [00:00<00:00, 1089.51it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 933.25it/s] 
+{'seed': 44, 'fold': 3, 'head': 'cosine', 'macro_f1': 0.6888, 'micro_f1': 0.7545, 'lrap': 0.8716, 'macro_ap': 0.792, 'threshold': 0.3, 'ece': 0.0574, 'ece_platt': 0.0562, 'erase_target_change': 0.4473, 'erase_other_change': 0.0044, 'p_pos_before_erase': 0.6754, 'p_pos_after_erase': 0.499, 'erase_hidden_target_change': 0.4473, 'erase_hidden_other_change': 0.0044, 'p_pos_after_erase_hidden': 0.499, 'eraser_comp': 0.1666, 'eraser_suff': 0.2, 'seconds': 864.0987}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:48,  5.93it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1230.71it/s]
+{'seed': 44, 'fold': 4, 'head': 'born_logit', 'macro_f1': 0.6306, 'micro_f1': 0.672, 'lrap': 0.8693, 'macro_ap': 0.8152, 'threshold': 0.1, 'ece': 0.0599, 'ece_platt': 0.0563, 'erase_target_change': 0.093, 'erase_other_change': 0.0, 'p_pos_before_erase': 0.4572, 'p_pos_after_erase': 0.0, 'erase_hidden_target_change': 0.093, 'erase_hidden_other_change': 0.0097, 'p_pos_after_erase_hidden': 0.0, 'eraser_comp': 0.1252, 'eraser_suff': 0.1306, 'seconds': 804.3511}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:34,  8.33it/s]Loading weights:  84%|████████▍ | 245/290 [00:00<00:00, 1291.39it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1169.24it/s]
+{'seed': 44, 'fold': 4, 'head': 'linear', 'macro_f1': 0.6982, 'micro_f1': 0.7196, 'lrap': 0.8734, 'macro_ap': 0.7689, 'threshold': 0.85, 'ece': 0.076, 'ece_platt': 0.0688, 'erase_target_change': 0.4786, 'erase_other_change': 0.0038, 'p_pos_before_erase': 0.5981, 'p_pos_after_erase': 0.5032, 'erase_hidden_target_change': 0.4786, 'erase_hidden_other_change': 0.0038, 'p_pos_after_erase_hidden': 0.5032, 'eraser_comp': 0.176, 'eraser_suff': 0.2501, 'seconds': 816.0668}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:52,  5.53it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1148.87it/s]
+{'seed': 44, 'fold': 4, 'head': 'cosine', 'macro_f1': 0.6477, 'micro_f1': 0.6585, 'lrap': 0.8927, 'macro_ap': 0.8132, 'threshold': 0.15, 'ece': 0.0607, 'ece_platt': 0.0737, 'erase_target_change': 0.4463, 'erase_other_change': 0.0057, 'p_pos_before_erase': 0.6304, 'p_pos_after_erase': 0.4989, 'erase_hidden_target_change': 0.4463, 'erase_hidden_other_change': 0.0057, 'p_pos_after_erase_hidden': 0.4989, 'eraser_comp': 0.1422, 'eraser_suff': 0.1415, 'seconds': 811.5952}
+head                             born_logit    cosine    linear
+macro_f1_mean                        0.6846    0.6497    0.6732
+macro_f1_std                         0.0431    0.0459    0.0555
+micro_f1_mean                        0.7375    0.6961    0.7261
+micro_f1_std                         0.0583    0.0406    0.0615
+lrap_mean                            0.8694    0.8504    0.8596
+lrap_std                             0.0333    0.0303    0.0403
+macro_ap_mean                        0.8004    0.7648    0.7445
+macro_ap_std                         0.0395    0.0378    0.0364
+threshold_mean                       0.2000    0.3400    0.5500
+threshold_std                        0.0612    0.1387    0.3317
+ece_mean                             0.0551    0.0601    0.0611
+ece_std                              0.0047    0.0030    0.0117
+ece_platt_mean                       0.0567    0.0591    0.0626
+ece_platt_std                        0.0027    0.0081    0.0050
+erase_target_change_mean             0.0930    0.4454    0.4749
+erase_target_change_std              0.0002    0.0055    0.0046
+erase_other_change_mean              0.0000    0.0052    0.0040
+erase_other_change_std               0.0000    0.0005    0.0006
+p_pos_before_erase_mean              0.4820    0.6346    0.6501
+p_pos_before_erase_std               0.0389    0.0296    0.0583
+p_pos_after_erase_mean               0.0000    0.4989    0.5004
+p_pos_after_erase_std                0.0000    0.0001    0.0018
+erase_hidden_target_change_mean      0.0930    0.4454    0.4749
+erase_hidden_target_change_std       0.0002    0.0055    0.0046
+erase_hidden_other_change_mean       0.0097    0.0052    0.0040
+erase_hidden_other_change_std        0.0000    0.0005    0.0006
+p_pos_after_erase_hidden_mean        0.0000    0.4989    0.5004
+p_pos_after_erase_hidden_std         0.0000    0.0001    0.0018
+eraser_comp_mean                     0.1175    0.1475    0.1898
+eraser_comp_std                      0.0134    0.0199    0.0232
+eraser_suff_mean                     0.1733    0.1309    0.1843
+eraser_suff_std                      0.0273    0.0422    0.0736
+seconds_mean                       790.3763  803.5753  796.0870
+seconds_std                         20.4300   43.1897   26.5198
