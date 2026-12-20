@@ -78,7 +78,7 @@ def main():
                         for method, a in (("dm_subsense", assign), ("nearest_iso_description", nearest), ("random_k3", rand)):
                             valid.append({"seed": seed, "variant": variant, "label": lab, "method": method, "n": len(gold),
                                           "n_gold": len(set(gold)), "ari": adjusted_rand_score(gold, a), "nmi": normalized_mutual_info_score(gold, a)})
-    out = ROOT / "reports" / "ext_a"
+    out = ROOT / "reports" / "ext_a" / "rerun"
     conc = pd.DataFrame(rows)
     val = pd.DataFrame(valid)
     conc.to_csv(out / "subsense_concentration.csv", index=False)

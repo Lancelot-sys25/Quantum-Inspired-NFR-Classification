@@ -1,0 +1,382 @@
+idx,raw
+0,Performance
+1,Legal
+2,"Operability, Performance, Usability"
+3,Availability
+4,"Operability, Performance, Usability"
+5,Security
+6,"Operability, Usability"
+7,Performance
+8,Look and feel
+9,None
+10,None
+11,None
+12,None
+13,None
+14,None
+15,Look and feel
+16,Look and feel
+17,Look and feel
+18,Look and feel
+19,Usability
+20,Usability
+21,Usability
+22,Look and feel
+23,Performance
+24,Performance
+25,"Performance, Availability"
+26,Performance
+27,"Performance, Usability"
+28,None
+29,Availability
+30,Availability
+31,"Operability, Availability"
+32,"Availability, Fault tolerance, Security"
+33,Scalability
+34,Scalability
+35,None
+36,Operability
+37,Portability
+38,Security
+39,Security
+40,"Fault tolerance, Security"
+41,Usability
+42,Operability
+43,Usability
+44,None
+45,Usability
+46,Usability
+47,Look and feel
+48,"Look and feel, Usability"
+49,None
+50,Performance
+51,Availability
+52,Availability
+53,Availability
+54,"Operability, Availability"
+55,"Performance, Scalability"
+56,None
+57,Operability
+58,Operability
+59,Operability
+60,Operability
+61,Operability
+62,Operability
+63,Portability
+64,Security
+65,Security
+66,Security
+67,Security
+68,Security
+69,Security
+70,"Performance, Security"
+71,"Legal, Security"
+72,Security
+73,Security
+74,Look and feel
+75,Look and feel
+76,Look and feel
+77,None
+78,None
+79,None
+80,Performance
+81,"Performance, Scalability"
+82,Availability
+83,"Operability, Security"
+84,"Operability, Security"
+85,"Portability, Security"
+86,"Operability, Security"
+87,"Operability, Security"
+88,Security
+89,Security
+90,Security
+91,"Availability, Security"
+92,"Fault tolerance, Security"
+93,Security
+94,"Security, Operability"
+95,Legal
+96,Legal
+97,Legal
+98,Legal
+99,"Legal, Maintainability, Security"
+100,None
+101,Operability
+102,Security
+103,"Operability, Usability"
+104,"Security, Operability"
+105,None
+106,"Operability, Security"
+107,"Fault tolerance, Security"
+108,None
+109,"Look and feel, Security"
+110,None
+111,None
+112,None
+113,Operability
+114,Portability
+115,"Legal, Portability"
+116,Look and feel
+117,Look and feel
+118,Look and feel
+119,Usability
+120,None
+121,"Availability, Usability"
+122,"Operability, Usability"
+123,"Look and feel, Operability"
+124,Performance
+125,Performance
+126,Performance
+127,Performance
+128,Availability
+129,Availability
+130,"Scalability, Performance"
+131,Performance
+132,"Scalability, Performance"
+133,Operability
+134,Operability
+135,Availability
+136,Support
+137,Operability
+138,Security
+139,Security
+140,"Role, Security"
+141,Validation
+142,Security
+143,Security
+144,Security
+145,Legal
+146,Legal
+147,Legal
+148,Portability
+149,Portability
+150,Portability
+151,Portability
+152,"Operability, Security"
+153,Look and feel
+154,Look and feel
+155,Usability
+156,Usability
+157,Usability
+158,None
+159,None
+160,"Operability, Usability"
+161,Look and feel
+162,Usability
+163,"Legal, Usability"
+164,Performance
+165,Availability
+166,"Fault tolerance, Security"
+167,Scalability
+168,"Performance, Scalability"
+169,Availability
+170,Operability
+171,"Look and feel, Operability, Performance, Security"
+172,"Performance, Portability"
+173,"Operability, Security"
+174,"Portability, Availability"
+175,Portability
+176,"Portability, Scalability"
+177,"Availability, Performance"
+178,Maintainability
+179,"Operability, Maintainability"
+180,"Operability, Availability"
+181,"Performance, Usability"
+182,Portability
+183,"Portability, Usability"
+184,Portability
+185,Portability
+186,"Legal, Security"
+187,Security
+188,"Fault tolerance, Security"
+189,Security
+190,"Fault tolerance, Security"
+191,"Availability, Security"
+192,Usability
+193,Usability
+194,None
+195,Look and feel
+196,Look and feel
+197,Performance
+198,Scalability
+199,Portability
+200,"Availability, Fault tolerance, Performance, Security"
+201,Security
+202,Security
+203,"Legal, Security"
+204,Legal
+205,None
+206,Look and feel
+207,"Operability, Performance"
+208,"Performance, Availability"
+209,None
+210,"Operability, Usability"
+211,"Performance, Availability"
+212,"Operability, Performance, Security"
+213,"Operability, Security"
+214,None
+215,Operability
+216,"Performance, Usability"
+217,None
+218,Look and feel
+219,"Look and feel, Usability"
+220,Look and feel
+221,Usability
+222,Operability
+223,"Performance, Usability"
+224,None
+225,None
+226,Security
+227,"Operability, Usability"
+228,Look and feel
+229,None
+230,Performance
+231,Performance
+232,Performance
+233,None
+234,Security
+235,Availability
+236,Availability
+237,None
+238,Availability
+239,Availability
+240,"Performance, Scalability"
+241,Scalability
+242,Scalability
+243,Scalability
+244,None
+245,None
+246,Portability
+247,Operability
+248,None
+249,"Availability, Fault tolerance, Security, Usability"
+250,None
+251,None
+252,Availability
+253,Performance
+254,None
+255,Availability
+256,Availability
+257,Portability
+258,Security
+259,"Availability, Fault tolerance, Security"
+260,Security
+261,Security
+262,Security
+263,"Fault tolerance, Security"
+264,Security
+265,"Maintenance, Security"
+266,Legal
+267,Security
+268,Security
+269,Security
+270,Security
+271,None
+272,Legal
+273,None
+274,None
+275,Legal
+276,"Legal, Performance"
+277,None
+278,"Availability, Fault tolerance, Security, Maintainability, Operability, Performance, Scalability, Security"
+279,"Logistics, Maintainability"
+280,None
+281,"Performance, Availability"
+282,Performance
+283,"Performance, Availability"
+284,None
+285,None
+286,Availability
+287,Availability
+288,Look and feel
+289,None
+290,None
+291,None
+292,None
+293,None
+294,None
+295,Availability
+296,"Scalability, Performance"
+297,Performance
+298,Security
+299,Usability
+300,"Operability, Usability"
+301,Security
+302,"Operability, Usability"
+303,"Operability, Usability"
+304,Performance
+305,Performance
+306,Performance
+307,Availability
+308,Availability
+309,None
+310,"Availability, Fault tolerance, Security"
+311,"Security, Operability"
+312,"Security, Operability"
+313,"Look and feel, Usability"
+314,"Look and feel, Usability"
+315,"Operability, Fault tolerance, Maintainability, Security"
+316,"Look and feel, Operability"
+317,Operability
+318,"Fault tolerance, Security"
+319,"Operability, Performance, Security, Usability"
+320,"Performance, Scalability, Usability"
+321,"Performance, Scalability"
+322,"Performance, Scalability, Security"
+323,Performance
+324,Scalability
+325,"Availability, Fault tolerance, Performance, Security"
+326,Fault tolerance
+327,Fault tolerance
+328,"Performance, Scalability"
+329,Portability
+330,"Operability, Security"
+331,"Availability, Fault tolerance, Scalability"
+332,None
+333,"Portability, Scalability"
+334,"Security, Authentication, Authorization"
+335,Security
+336,"Audit, Legal"
+337,Look and feel
+338,Look and feel
+339,"Look and feel, Legal"
+340,"Look and feel, Usability"
+341,Operability
+342,"Look and feel, Usability"
+343,"Operability, Performance"
+344,Usability
+345,Usability
+346,Availability
+347,Portability
+348,"Legal, Operability"
+349,"Operability, Security"
+350,"Look and feel, Usability"
+351,"Performance, Security"
+352,"Legal, Maintainability"
+353,Security
+354,Security
+355,Security
+356,Security
+357,None
+358,Look and feel
+359,Performance
+360,Operability
+361,None
+362,Performance
+363,Availability
+364,Operability
+365,None
+366,None
+367,Availability
+368,None
+369,"Availability, Fault tolerance, Performance, Security"
+370,None
+371,"Availability, Fault tolerance, Security"
+372,"Operability, Performance, Security"
+373,"Availability, Fault tolerance, Security, Usability"
+374,None
+375,"Legal, Security"
+376,Security
+377,"Look and feel, Legal"
+378,"Look and feel, Performance"
+379,"Operability, Usability"
+380,Performance

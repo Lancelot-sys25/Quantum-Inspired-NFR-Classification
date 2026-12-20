@@ -1,0 +1,13 @@
+shots,reference,other,configs,mean_diffs,delta0_mean,delta0_lo,delta0_hi,p_better,p_rope,p_worse,p_delta0_pos
+2,emb_logreg_iso,emb_logreg,4,NICE/mpnet=+0.211; NICE/Qwen-mean=+0.146; NICE/Qwen-st=+0.189; ISO-sub/mpnet=+0.107,0.1547,-0.03,0.34,0.8727,0.02,0.1072,0.9575
+2,emb_logreg_iso,setfit,3,NICE/mpnet=+0.155; NICE/Qwen-mean=+0.132; NICE/Qwen-st=+0.155,0.1327,-0.23,0.44,0.7199,0.0261,0.254,0.7947
+2,emb_logreg_iso,dm_k3_data,4,NICE/mpnet=+0.205; NICE/Qwen-mean=+0.156; NICE/Qwen-st=+0.188; ISO-sub/mpnet=+0.111,0.1633,-0.035,0.3525,0.8736,0.019,0.1075,0.9563
+2,emb_logreg_iso,iso_cosine_platt,4,NICE/mpnet=+0.219; NICE/Qwen-mean=+0.153; NICE/Qwen-st=+0.183; ISO-sub/mpnet=+0.121,0.1574,-0.0775,0.3825,0.8325,0.0238,0.1437,0.9221
+5,emb_logreg_iso,emb_logreg,4,NICE/mpnet=+0.079; NICE/Qwen-mean=+0.049; NICE/Qwen-st=+0.076; ISO-sub/mpnet=+0.037,0.0588,-0.01,0.13,0.8654,0.0469,0.0877,0.9622
+5,emb_logreg_iso,setfit,3,NICE/mpnet=+0.046; NICE/Qwen-mean=+0.017; NICE/Qwen-st=+0.055,0.0375,-0.1475,0.2225,0.6326,0.0804,0.2871,0.7277
+5,emb_logreg_iso,dm_k3_data,4,NICE/mpnet=+0.076; NICE/Qwen-mean=+0.047; NICE/Qwen-st=+0.086; ISO-sub/mpnet=+0.059,0.0649,-0.0225,0.1525,0.8458,0.0489,0.1053,0.9475
+5,emb_logreg_iso,iso_cosine_platt,4,NICE/mpnet=+0.182; NICE/Qwen-mean=+0.117; NICE/Qwen-st=+0.164; ISO-sub/mpnet=+0.167,0.1572,0.02,0.295,0.9193,0.0136,0.0671,0.982
+10,emb_logreg_iso,emb_logreg,4,NICE/mpnet=+0.035; NICE/Qwen-mean=+0.013; NICE/Qwen-st=+0.030; ISO-sub/mpnet=+0.012,0.0204,-0.015,0.0575,0.703,0.1874,0.1096,0.9067
+10,emb_logreg_iso,setfit,3,NICE/mpnet=+0.022; NICE/Qwen-mean=+0.006; NICE/Qwen-st=+0.038,0.0209,-0.1675,0.21,0.5512,0.0912,0.3576,0.6247
+10,emb_logreg_iso,dm_k3_data,4,NICE/mpnet=+0.033; NICE/Qwen-mean=+0.013; NICE/Qwen-st=+0.052; ISO-sub/mpnet=+0.028,0.0282,-0.0325,0.0925,0.706,0.1415,0.1525,0.8649
+10,emb_logreg_iso,iso_cosine_platt,4,NICE/mpnet=+0.185; NICE/Qwen-mean=+0.130; NICE/Qwen-st=+0.170; ISO-sub/mpnet=+0.190,0.1716,0.0925,0.2475,0.9701,0.0053,0.0246,0.9961

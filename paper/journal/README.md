@@ -1,9 +1,14 @@
-# Bản thảo bài tạp chí (draft v0.3, 18/12/2026)
+# Bản thảo bài tạp chí (draft v0.4, 20/12/2026)
 
-- `main.tex` – bản thảo tiếng Anh (~8 400 từ, 8 bảng, 1 hình); `references.bib`; hình `fig_subsense_reg.pdf`.
-- Biên dịch trên Overleaf (pdfLaTeX → BibTeX → pdfLaTeX ×2). Máy này chưa cài LaTeX nên **chưa biên dịch thử**.
-- Trước khi nộp: chuyển sang template EAI Endorsed Transactions. Mọi số liệu lấy từ `reports/ext_*`
-  (xem `docs/journal_extension_pilot_report.md`, mục 5).
+- `main.tex` – bản thảo tiếng Anh; `references.bib`; hình `fig_subsense_reg.pdf`.
+- Biên dịch: pdfLaTeX → BibTeX → pdfLaTeX ×2 (đã biên dịch thử v0.4: 23 trang, không lỗi, không cảnh báo BibTeX).
+- Trước khi nộp: chuyển sang template EAI Endorsed Transactions. Mọi số liệu lấy từ:
+  - Hướng A: `reports/ext_a/rerun/` (chạy lại trên CPU, `scripts/ext_a_rerun.sh`; SetFit few-shot lấy lại từ lần chạy GPU,
+    file `nice_fewshot_setfit_from_gpu_run_folds.csv`, đã kiểm tra trùng split). ERASER hướng A lấy từ lần chạy gốc.
+  - Hướng B: `reports/ext_b/` và `reports/ext_b/robustness/` (`scripts/ext_b_robustness.py`);
+    chạy lại phản hồi lỗi parse: `experiments/direction_b/llm_responses_rerun.csv` (phi4-mini đủ, mistral dở dang).
+  - Hướng C: `reports/ext_c/rerun/` (3 seed × 5 fold, CPU; `scripts/ext_c_summarise.py`).
+    Kết quả ISO và Qwen 1.5B là lần chạy GPU một seed cũ (`reports/ext_c/iso_sub`, `reports/ext_c/qwen15`).
 
 ## Việc còn lại
 

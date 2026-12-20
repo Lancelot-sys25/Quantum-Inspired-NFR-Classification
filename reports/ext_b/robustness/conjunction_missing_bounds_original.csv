@@ -1,0 +1,8 @@
+scope,name,trials,incomplete,rate_dropped,rate_lower,rate_upper
+ALL,ALL,7200,332,0.7219,0.6886,0.7347
+model,gemma3:4b,1200,0,0.9625,0.9625,0.9625
+model,llama3.2:3b,1200,0,0.8617,0.8617,0.8617
+model,mistral:7b,1200,207,0.7795,0.645,0.8175
+model,phi4-mini,1200,125,0.7451,0.6675,0.7717
+model,qwen2.5:3b,1200,0,0.3492,0.3492,0.3492
+model,qwen2.5:7b,1200,0,0.6458,0.6458,0.6458

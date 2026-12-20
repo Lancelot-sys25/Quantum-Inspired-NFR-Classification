@@ -1,0 +1,18 @@
+{
+  "dataset": "nice",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "heads": [
+    "born_logit",
+    "linear",
+    "cosine"
+  ],
+  "folds": 5,
+  "max_folds": null,
+  "epochs": 8,
+  "batch": 8,
+  "lr": 0.0002,
+  "lora_r": 8,
+  "rank": 4,
+  "seed": 44,
+  "out": "reports/ext_c/rerun"
+}

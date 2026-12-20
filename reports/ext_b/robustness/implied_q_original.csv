@@ -1,0 +1,6 @@
+pair,observed_q,classical_indep_order_implied_q,delta_a_logit,delta_b_logit
+availability|fault_tolerance,0.016,-0.0158,0.638,-0.3085
+operability|maintainability,0.0864,0.0503,0.9218,0.9135
+performance|scalability,-0.0357,-0.0745,0.3378,-0.881
+security|usability,-0.0355,-0.0309,0.8858,1.0502
+usability|look_and_feel,0.0284,0.0213,0.9549,-0.4767

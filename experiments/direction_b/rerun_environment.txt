@@ -1,0 +1,5 @@
+ollama version is 0.40.25
+NAME                ID              SIZE      MODIFIED       
+qwen2.5:3b          357c53fb659c    1.9 GB    17 minutes ago    
+mistral:7b          6577803aa9a0    4.4 GB    17 minutes ago    
+phi4-mini:latest    78fad5d182a7    2.5 GB    17 minutes ago    

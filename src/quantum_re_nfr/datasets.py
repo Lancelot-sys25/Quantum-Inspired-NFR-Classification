@@ -106,7 +106,7 @@ ISO_CHARACTERISTICS = {
 }
 
 
-def load_iso25010(view: str = "characteristic", min_count: int = 20,
+def load_iso25010(view: str = "characteristic", min_count: int = 20, dedup: bool = True,
                   path: str | Path = "data/raw/ISO25010_hierarchical_processed_requirements.xlsx",
                   taxonomy: str | Path = "data/raw/ISO25010_taxonomy_nodes.csv") -> NFRDataset:
     """Hierarchical ISO/IEC 25010 dataset (Mendeley Data 10.17632/2k7fkxxwbt.1, CC BY 4.0).
@@ -128,6 +128,15 @@ def load_iso25010(view: str = "characteristic", min_count: int = 20,
     norm = lambda t: re.sub(r"[^a-z0-9]", "", str(t).lower())  # noqa: E731
     nice_texts = {norm(t) for t in load_nice().texts}
     frame = frame[~frame["requirement_text"].map(lambda t: norm(t) in nice_texts)].reset_index(drop=True)
+    if dedup:
+        # 22 texts occur more than once (45 rows; 4 with differing labels). Keep one row per
+        # normalised text with the union of its NFR codes, so that no text can be in both
+        # the training and the test part of a split.
+        frame["_key"] = frame["requirement_text"].map(norm)
+        frame = (frame.groupby("_key", sort=False)
+                 .agg({"requirement_text": "first", "source": "first",
+                       "nfr": lambda rows: sorted({c for r in rows for c in r})})
+                 .reset_index(drop=True))
     texts = frame["requirement_text"].map(_clean).tolist()
 
     if view == "characteristic":
