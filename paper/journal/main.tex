@@ -5,13 +5,12 @@
 %  Every number in this draft comes from reports/ext_a/rerun, reports/ext_b,
 %  reports/ext_b/robustness and reports/ext_c (see paper/journal/README.md).
 % =====================================================================
-\documentclass[11pt,a4paper]{article}
+\documentclass[runningheads]{llncs}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{graphicx}
@@ -19,28 +18,27 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
-\usepackage{natbib}
-\bibliographystyle{plainnat}
-\setcitestyle{numbers,square}
+\usepackage[numbers,square]{natbib}
+\bibliographystyle{splncs04}
 
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
 \newcommand{\braket}[2]{\langle #1 \vert #2\rangle}
 \newcommand{\R}{\mathbb{R}}
-\newtheorem{proposition}{Proposition}
 
 \title{Beyond Metaphor: Testing Quantum Label Geometry and Born-Rule Output
 Layers for Multi-label Classification of Non-Functional Requirements}
+\titlerunning{Beyond Metaphor: Quantum Label Geometry and Born-Rule Layers}
 
-\author{Nguyen Hoang Phuc$^{1,*}$ \and Nguyen Le Quynh Giang$^{1}$ \and
-Le Doan Gia Hung$^{1}$ \and Lai Duc Hung$^{1}$\\[2pt]
-{\small $^{1}$FPT University, Ho Chi Minh City, 700000, Vietnam}\\
-{\small \texttt{nphuc4748@gmail.com}, \texttt{nguyengiang14012005@gmail.com},}\\
-{\small \texttt{lhung291005@gmail.com}, \texttt{hungld@fpt.edu.vn}}\\
-{\small ORCID (Lai Duc Hung): 0009-0000-6774-8046}\\
-{\small $^{*}$Corresponding author}}
+\author{Nguyen Hoang Phuc\inst{1}\thanks{Corresponding author.} \and
+Nguyen Le Quynh Giang\inst{1} \and
+Le Doan Gia Hung\inst{1} \and
+Lai Duc Hung\inst{1}}
+\authorrunning{N. H. Phuc et al.}
 
-\date{Draft v0.4 -- 20 December 2026}
+\institute{FPT University, Ho Chi Minh City, 700000, Vietnam \\
+\email{nphuc4748@gmail.com, nguyengiang14012005@gmail.com,\\
+lhung291005@gmail.com, hungld@fpt.edu.vn}}
 
 \begin{document}
 \maketitle
