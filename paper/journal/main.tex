@@ -23,7 +23,6 @@
 \bibliographystyle{plainnat}
 \setcitestyle{numbers,square}
 
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
 \newcommand{\braket}[2]{\langle #1 \vert #2\rangle}
@@ -47,43 +46,32 @@ Le Doan Gia Hung$^{1}$ \and Lai Duc Hung$^{1}$\\[2pt]
 \maketitle
 
 \begin{abstract}
-Quantum-inspired classifiers of software requirements often use quantum
-vocabulary for what is mathematically a cosine similarity. This paper extends
-our conference model of multi-label non-functional requirement (NFR)
-classification and tests, in three directions, whether the quantum structure
-does any work. \emph{(A)~Label geometry}: every NFR label becomes a low-rank
-density matrix or projector over LLM embeddings, with sub-senses initialised
-from ISO/IEC~25010. \emph{(B)~Is labelling quantum-like?} Six open LLMs judged
-120 requirements under both question orders and a conjunction condition.
+Quantum-inspired classifiers of software requirements often wrap cosine
+similarity in quantum vocabulary. We extend our conference model for
+multi-label non-functional requirement (NFR) classification and test, in three
+directions, whether quantum structure does measurable work.
+\emph{(A)~Label geometry}: each NFR label becomes a low-rank density matrix or
+projector over LLM embeddings, initialised from ISO/IEC~25010 sub-senses.
+\emph{(B)~Labelling dynamics}: six open LLMs judged 120 requirements under both
+question orders and a conjunction condition.
 \emph{(C)~Born-rule output layer}: a LoRA-tuned 0.5B LLM ends in disjoint
 label subspaces instead of a linear layer.
 
-Evaluation used two multi-label datasets, a single-label check, three
-encoders, repeated
-cross-validation, classical controls and Bayesian (including hierarchical)
-tests. In~(A) the density-matrix model credibly beats the conference model
-and equals logistic regression on the same embeddings when data are
-plentiful. With two examples per label the ISO prior helps, but logistic
-regression trained on the ISO descriptions as extra examples is at least as
-good as the projector ($\delta_0=-0.061$, $P(\delta_0>0)=0.19$): the gain comes
-from ISO knowledge, not from the subspace. Default training collapses the
-sub-senses, which carry meaning only under regularisation.
-
-In~(B), order effects and conjunction fallacies are well above an
-exchangeable null, and the QQ equality holds in aggregate (TOST). The QQ
-equality is, however, also predicted by a classical position-bias model,
-which fits the item-level data far better than a quantum model; a recovery
-simulation shows the comparison can tell the two apart.
-
-In~(C), over three seeds, a Born layer with log-odds calibration has a
-credible Macro-AP gain over linear and cosine heads ($+0.05$) but no credible
-Macro-F1 gain, and keeps calibration. Its erasure is exact in its own state
-space but not in the representation, and its token explanations are no more
-faithful than a linear model's or an LLM's self-explanations.
-
-Quantum structure does little measurable work here beyond a modest ranking
-gain in the output layer; most apparent advantages are explained by the
-prior knowledge or by classical models.
+Across two multi-label datasets, a single-label control, three encoders,
+repeated cross-validation, classical controls and Bayesian (including
+hierarchical) tests, the evidence is largely negative. In~(A), the
+density-matrix model credibly beats the conference model and matches logistic
+regression with full data. At two examples per label, the ISO prior helps, but
+logistic regression given the ISO descriptions as extra examples is at least as
+strong ($\delta_0=-0.061$, $P(\delta_0>0)=0.19$); default training also
+collapses sub-senses unless regularised. In~(B), order effects and conjunction
+fallacies exceed an exchangeable null and aggregate QQ equality holds (TOST),
+yet a classical position-bias model predicts small~$q$ and fits item-level data
+far better than quantum models. In~(C), over three seeds, a log-odds Born layer
+gives a credible Macro-AP gain ($+0.05$) over linear and cosine heads, keeps
+calibration, and erases labels exactly in state space, but yields no credible
+Macro-F1 gain, noisier representation erasure, and less faithful explanations.
+Most apparent gains stem from prior knowledge or classical mechanisms.
 \end{abstract}
 
 \noindent\textbf{Keywords:} requirements engineering; non-functional
@@ -407,7 +395,7 @@ of ``both A and B''). For human participants the conditions are
 counterbalanced across three Latin-square forms. The materials and instructions
 are released with this paper.
 
-\subsection{LLM participants}
+\subsection{LLM runs}
 We queried six open instruction-tuned models locally through Ollama:
 \texttt{qwen2.5:3b}, \texttt{qwen2.5:7b}, \texttt{llama3.2:3b},
 \texttt{phi4-mini}, \texttt{gemma3:4b} and \texttt{mistral:7b}. The system
@@ -440,7 +428,7 @@ that the two answers agree,
 $q=[\Pr_{AB}(yy)+\Pr_{AB}(nn)]-[\Pr_{BA}(yy)+\Pr_{BA}(nn)]$. The quantum
 question-order model predicts $q=0$ for any state and any pair of projectors,
 even when $\Delta\neq0$~\cite{wang2013qq}. Confidence intervals are 95\%
-bootstrap intervals (1{,}000 resamples) over participants (model$\times$sample).
+bootstrap intervals (1{,}000 resamples) over model$\times$sample runs.
 A CI that contains 0 does not show that $q=0$; we therefore also run an
 equivalence test (TOST) with bounds $\pm0.05$, which is equivalent to the 90\%
 bootstrap CI lying inside $[-0.05,0.05]$.
@@ -453,7 +441,7 @@ would exceed the minimum of the other two in up to 2/3 of trials, and less when
 ratings are tied. We therefore compare the observed rate with an
 \emph{exchangeable null}, the expected rate over the six assignments of the
 trial's own three ratings to the three slots, and report the difference with a
-participant-cluster bootstrap CI. Because \texttt{mistral:7b} and
+run-cluster bootstrap CI. Because \texttt{mistral:7b} and
 \texttt{phi4-mini} left some CONJ ratings unparseable, we also bound the rate by
 counting every incomplete trial as a non-fallacy (lower bound) or as a fallacy
 (upper bound).
@@ -782,8 +770,14 @@ descriptions and above every density-matrix model.
 
 \paragraph{Where the gain comes from.} The $2\times2$ design \{ISO prior, no
 prior\} $\times$ \{density, projector\} at $n\le2$ still shows an interaction
-within the density-matrix family.
-\begin{center}
+within the density-matrix family (Table~\ref{tab:fewshot2x2}).
+
+\begin{table}[t]
+\centering
+\caption{Few-shot Macro-F1 ($n\le2$) in the $2\times2$ design \{no prior, ISO
+prior\} $\times$ \{density matrix, projector\}, compared with logistic
+regression (LR) with and without the same ISO descriptions.}
+\label{tab:fewshot2x2}
 \footnotesize
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccc}
@@ -798,7 +792,7 @@ projector, ISO prior (\texttt{dm\_k3\_iso\_projector}) & 0.472 & 0.484 & 0.486 &
 LR, no prior / LR, ISO prior & 0.356 / 0.567 & 0.398 / 0.544 & 0.378 / 0.567 & 0.262 / 0.369 \\
 \bottomrule
 \end{tabular}}
-\end{center}
+\end{table}
 Without the ISO prior the projector is \emph{worse} than the density matrix in
 all four configurations ($-0.011$ to $-0.045$); with the prior it is better by
 $+0.059$ to $+0.069$. A projector weighs its $k$ sub-senses equally, which
@@ -1026,7 +1020,7 @@ users, since it costs at most 0.004 Macro-F1 (Table~\ref{tab:subsense}).
 \begin{table}[t]
 \centering
 \caption{Question-order effects and QQ statistic in LLM labelling (all six
-LLMs pooled; 95\% bootstrap CI over model$\times$sample participants).
+LLMs pooled; 95\% bootstrap CI over model$\times$sample runs).
 $\Delta<0$: a label is endorsed more often when asked second.}
 \label{tab:order}
 \small
@@ -1034,13 +1028,13 @@ $\Delta<0$: a label is endorsed more often when asked second.}
 \toprule
 Pair (A$|$B) & $n$ & $\Delta_A$ [95\% CI] & $\Delta_B$ & $q$ [95\% CI] \\
 \midrule
-Security$|$Usability             & 2{,}861 & $-0.100$ [$-0.123$, $-0.078$] & $-0.168$ & $-0.036$ [$-0.072$, $0.002$] \\
-Performance$|$Scalability        & 2{,}877 & $-0.036$ [$-0.061$, $-0.008$] & $+0.112$ & $-0.036$ [$-0.064$, $-0.005$] \\
+Security$|$Usability             & 2{,}861 & $-0.100$ [$-0.123$, $-0.078$] & $-0.168$ & $-0.036$ [$-0.071$, $0.002$] \\
+Performance$|$Scalability        & 2{,}877 & $-0.036$ [$-0.061$, $-0.008$] & $+0.112$ & $-0.036$ [$-0.068$, $-0.004$] \\
 Availability$|$Fault tol.        & 2{,}880 & $-0.074$ [$-0.104$, $-0.042$] & $+0.040$ & $+0.016$ [$-0.011$, $0.042$] \\
-Usability$|$Look \& feel         & 2{,}878 & $-0.160$ [$-0.200$, $-0.122$] & $+0.066$ & $+0.028$ [$-0.026$, $0.080$] \\
-Operability$|$Maintainab.        & 2{,}879 & $-0.203$ [$-0.256$, $-0.148$] & $-0.191$ & $+0.086$ [$0.029$, $0.145$] \\
+Usability$|$Look \& feel         & 2{,}878 & $-0.160$ [$-0.200$, $-0.122$] & $+0.066$ & $+0.028$ [$-0.025$, $0.081$] \\
+Operability$|$Maintainab.        & 2{,}879 & $-0.203$ [$-0.256$, $-0.148$] & $-0.191$ & $+0.086$ [$0.023$, $0.148$] \\
 \midrule
-All pairs                        & 14{,}375 & $\mathbf{-0.115}$ [$-0.138$, $-0.092$] & $-0.028$ & $\mathbf{0.012}$ [$-0.009$, $0.032$] \\
+All pairs                        & 14{,}375 & $\mathbf{-0.115}$ [$-0.138$, $-0.092$] & $-0.028$ & $\mathbf{0.012}$ [$-0.010$, $0.033$] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1148,7 +1142,7 @@ Whether human annotators behave differently is the central open question.
 \paragraph{Mixed-effects check.} Because ten samples of one LLM are not
 independent participants, we also fit a logistic mixed model to the 28{,}775
 yes/no answers. The model has random intercepts for each (item, asked label)
-and each participant (model$\times$sample), fixed effects for LLM and pair, and
+and each run (model$\times$sample), fixed effects for LLM and pair, and
 a fixed effect for being asked second. It was fitted by variational Bayes;
 intervals are $\pm1.96$ posterior s.d.\ and are likely too narrow. Being asked
 second raises the odds of ``yes'' by a factor of 2.30 (logit $+0.83$
